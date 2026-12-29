@@ -471,6 +471,7 @@ class FilenameMappingDefinition:
             ``custom_file_name_search_funcs.py`` in their configs folder, then
             the built-ins "{{is_id_filename}}", "{{is_id}}",
             "{{is_short_integer_filename}}", "{{is_short_alpha_filename}}",
+            "{{is_long_path}}" (full path over the Windows limit),
             "{{any_file}}", "{{random_selection}}". These are matcher FUNCTIONS, not string
             templates: use one as the entire search_patterns value (or one
             list entry), not embedded inside a larger pattern string.

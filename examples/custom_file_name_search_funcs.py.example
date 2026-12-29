@@ -11,8 +11,8 @@
 #
 # A function defined here overrides a built-in one of the same name
 # (any_file, random_selection, is_short_integer_filename,
-# is_short_alpha_filename, is_id_filename, is_id). Names starting with "_"
-# are ignored, so use them for helpers.
+# is_short_alpha_filename, is_long_path, is_id_filename, is_id). Names
+# starting with "_" are ignored, so use them for helpers.
 #
 # Modules always available, in a compiled build too: re, os, datetime,
 # fnmatch, string, math, random, collections, hashlib, pathlib. Others may be

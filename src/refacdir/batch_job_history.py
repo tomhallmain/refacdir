@@ -16,6 +16,7 @@ from typing import Any, Iterator, Optional
 
 from lib.logger import setup_logger
 from lib.translations import LocalizedText
+from lib.utils import Utils
 
 logger = setup_logger("batch_job_history")
 
@@ -447,7 +448,7 @@ def _operation_can_reverse(op: dict[str, Any]) -> bool:
             context,
         )
         return False
-    if not os.path.isfile(dest):
+    if not os.path.isfile(Utils.long_path(dest)):
         logger.warning(
             "Skipping: dest does not exist as a file (may already be reversed outside this tool, "
             "moved, or renamed again since): %s",
@@ -499,7 +500,7 @@ def reverse_job(
         dest = op["dest"]
         result.attempted += 1
 
-        if os.path.exists(source):
+        if os.path.exists(Utils.long_path(source)):
             msg = f"Cannot reverse: destination already exists: {source}"
             logger.warning(msg)
             result.failed += 1
@@ -513,8 +514,8 @@ def reverse_job(
         try:
             parent = os.path.dirname(source)
             if parent:
-                os.makedirs(parent, exist_ok=True)
-            os.rename(dest, source)
+                os.makedirs(Utils.long_path(parent), exist_ok=True)
+            os.rename(Utils.long_path(dest), Utils.long_path(source))
             op["reversed"] = True
             result.succeeded += 1
             logger.info("Reversed: %s -> %s", dest, source)

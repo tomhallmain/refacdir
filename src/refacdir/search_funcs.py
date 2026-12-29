@@ -12,11 +12,14 @@ import random
 import re
 from collections import Counter
 
+from lib.utils import Utils, WINDOWS_MAX_PATH_LENGTH
 from refacdir.utils.persistent_pattern_cache import persistent_cache
 
 
 _VOWELS = frozenset('aeiouAEIOU')
 _HEX_CHARS = frozenset('0123456789abcdefABCDEF')
+# Room for a renamed file's stem: a 17-digit timestamp and a rename_tag of up to 15.
+_RENAMED_STEM_LENGTH = 32
 
 
 def _get_runs(s):
@@ -68,6 +71,21 @@ def is_short_alpha_filename(filename, max_length=2):
     file_basename = os.path.basename(filename)
     filename_part = os.path.splitext(file_basename)[0]
     return filename_part.isalpha() and 1 <= len(filename_part) <= max_length
+
+
+def is_long_path(filename, max_length=WINDOWS_MAX_PATH_LENGTH):
+    """True if the file's full path is over max_length and renaming the file can fix that.
+
+    A relative filename is resolved against the cwd, which is the scan root
+    during a scan. A file whose folder leaves no room for a timestamped name is
+    not matched: it would lose its name and still be over the limit.
+    """
+    path = os.path.abspath(filename)
+    if Utils.path_length(path) <= max_length:
+        return False
+    extension = os.path.splitext(path)[1]
+    shortened = os.path.join(os.path.dirname(path), "x" * _RENAMED_STEM_LENGTH + extension)
+    return Utils.path_length(shortened) <= max_length
 
 
 @persistent_cache

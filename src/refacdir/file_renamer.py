@@ -64,7 +64,8 @@ class FileRenamer:
         return False
 
     def _is_ineligible_file(self, filepath):
-        return os.path.isdir(filepath) or (self.check_exclusions and self._is_excluded(filepath))
+        # Without long_path, isdir is False for a directory over the length limit.
+        return os.path.isdir(Utils.long_path(filepath)) or (self.check_exclusions and self._is_excluded(filepath))
 
     def rename_file(self, filename, new_filename, count, target_dir, failures):
         rename_dir = target_dir if target_dir else os.path.dirname(filename)
@@ -79,7 +80,8 @@ class FileRenamer:
             return count
         try:
             if not self.test:
-                os.rename(filename, new_filename_full_path)
+                # Only the source: a target over the length limit should fail.
+                os.rename(Utils.long_path(filename), new_filename_full_path)
                 from refacdir.batch_job_history import record_file_operation
 
                 op_type = "move" if target_dir is not None else "rename"
@@ -220,7 +222,7 @@ class FileRenamer:
                 rest = basename[rest_start:] if rest_start < len(basename) else ""
             else:
                 # Use current behavior with os.stat
-                time_str = str(getattr(os.stat(filename), attr)).replace(".", "")
+                time_str = str(getattr(os.stat(Utils.long_path(filename)), attr)).replace(".", "")
                 while len(time_str) < 17:
                     time_str += "0"
                 rest = ""

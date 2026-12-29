@@ -27,6 +27,10 @@ class MissingDirectoryError(Exception):
     """
 
 
+# Longest path Windows accepts by default: MAX_PATH (260) less the terminating null.
+WINDOWS_MAX_PATH_LENGTH = 259
+
+
 class Utils:
     @staticmethod
     def extract_substring(text, pattern):
@@ -81,6 +85,32 @@ class Utils:
         else:
             path = path.replace("\\", "/")
         return os.path.normpath(path)
+
+    @staticmethod
+    def path_length(path):
+        """Length of path in UTF-16 units, which is how Windows counts it."""
+        return len(path.encode("utf-16-le", "surrogatepass")) // 2
+
+    @staticmethod
+    def extended_length_path(abs_path):
+        r"""An absolute, normalized Windows path with the \\?\ prefix that lifts the length limit."""
+        if abs_path.startswith(("\\\\?\\", "\\\\.\\")):
+            return abs_path
+        if abs_path.startswith("\\\\"):
+            return "\\\\?\\UNC\\" + abs_path[2:]
+        return "\\\\?\\" + abs_path
+
+    @staticmethod
+    def long_path(path):
+        """path in a form that file system calls accept even if it is over the
+        Windows length limit. Returned unchanged when within the limit, and on
+        other systems. A relative path is resolved against the cwd."""
+        if sys.platform != "win32":
+            return path
+        abs_path = os.path.abspath(path)
+        if Utils.path_length(abs_path) <= WINDOWS_MAX_PATH_LENGTH:
+            return path
+        return Utils.extended_length_path(abs_path)
 
     @staticmethod
     def string_distance(s, t):

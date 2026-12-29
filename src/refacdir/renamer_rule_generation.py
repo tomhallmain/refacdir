@@ -93,6 +93,20 @@ _COMMON_PATTERN_PRESETS = [
         ),
     },
     {
+        "name": LocalizedText("Path Too Long for Windows"),
+        "search_patterns": "{{is_long_path}}",
+        "rename_tag": "long_",
+        "function_hint": "rename_by_ctime",
+        "reason": LocalizedText(
+            "Files whose full path (folders plus filename) is over the 259 characters "
+            "Windows allows by default, which many programs cannot open, copy or delete. "
+            "Renaming replaces the original name with the tag and a timestamp, so any "
+            "description in the name is lost. Files in folders so deep that a shorter "
+            "name would not be enough are left alone. Keep the rename_tag to 15 "
+            "characters or fewer."
+        ),
+    },
+    {
         "name": LocalizedText("Notorious Default/Generic Filenames"),
         # Each basename gets a literal "." appended so it only ever matches
         # as a whole basename ("imgproxy.png") — not as a prefix of some
