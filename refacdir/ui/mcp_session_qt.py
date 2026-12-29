@@ -27,7 +27,7 @@ from refacdir.batch import BatchArgs
 from refacdir.batch_job_history import JOB_OPERATION_SAMPLE, history_summaries, job_detail
 
 if TYPE_CHECKING:
-    from app_qt import MainWindow
+    from refacdir.ui.main_window import MainWindow
 
 class QtMainWindowMCPSession:
     """Session backed by one open ``MainWindow``."""

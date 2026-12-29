@@ -7,7 +7,7 @@ from PySide6.QtCore import QEvent, Qt
 from PySide6.QtGui import QKeyEvent
 from PySide6.QtWidgets import QApplication, QWidget
 
-import app_qt
+from refacdir import app
 import refacdir.utils.persistent_pattern_cache as pattern_cache_module
 from refacdir.ui.inactivity_shutdown import InactivityShutdown
 
@@ -24,7 +24,7 @@ def test_exit_flushes_the_pattern_cache_then_exits(monkeypatch):
     monkeypatch.setattr(pattern_cache_module.persistent_pattern_cache, "flush", lambda: flushed.append(1))
 
     with pytest.raises(SystemExit) as excinfo:
-        app_qt._exit_process(3)
+        app._exit_process(3)
 
     assert flushed == [1]
     assert excinfo.value.code == 3

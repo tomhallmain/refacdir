@@ -7,7 +7,7 @@ import threading
 import pytest
 from PySide6.QtWidgets import QMessageBox
 
-import app_qt
+from refacdir.ui import main_window as main_window_module
 from refacdir.utils.translations import _
 
 pytestmark = pytest.mark.ui
@@ -72,13 +72,13 @@ def test_a_failing_dialog_answers_no(qtbot, main_window, dialog_answers):
 
 
 def _message_box_without_exec(monkeypatch, on_exec):
-    """Swap app_qt's QMessageBox for a subclass whose exec() runs *on_exec* instead."""
+    """Swap the main window module's QMessageBox for a subclass whose exec() runs *on_exec* instead."""
 
     class _Box(QMessageBox):
         def exec(self):
             return on_exec(self)
 
-    monkeypatch.setattr(app_qt, "QMessageBox", _Box)
+    monkeypatch.setattr(main_window_module, "QMessageBox", _Box)
 
 
 def test_acknowledgement_gates_the_yes_button(main_window, monkeypatch):

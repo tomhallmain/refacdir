@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import pytest
 
-from app_qt import MainWindow
+from refacdir.ui.main_window import MainWindow
 
 pytestmark = pytest.mark.ui
 

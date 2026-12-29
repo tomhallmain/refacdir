@@ -151,11 +151,11 @@ def test_closing_the_main_window_detaches_the_log(main_window):
 
 
 def test_the_chosen_level_is_stored_with_the_operation_settings(main_window, monkeypatch):
-    import app_qt
+    from refacdir.ui import main_window as main_window_module
 
     stored = {}
-    monkeypatch.setattr(app_qt.app_info_cache, "set_operation_settings", stored.update)
-    monkeypatch.setattr(app_qt.app_info_cache, "store", lambda: None)
+    monkeypatch.setattr(main_window_module.app_info_cache, "set_operation_settings", stored.update)
+    monkeypatch.setattr(main_window_module.app_info_cache, "store", lambda: None)
     main_window.log_panel.set_level(logging.DEBUG)
     main_window.store_ui_settings()
     assert stored["log_panel_level"] == logging.DEBUG

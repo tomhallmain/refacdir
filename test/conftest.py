@@ -86,7 +86,7 @@ def repoint_singleton_bindings(monkeypatch, attr_name, old_obj, new_obj) -> None
     are touched, and modules imported later get the new object naturally via
     the patched source module.
 
-    Call it once per attribute name a singleton is bound under — ``app_qt``
+    Call it once per attribute name a singleton is bound under — ``refacdir.ui.main_window``
     imports the config singleton as ``_config``, so ``config`` alone would
     leave that binding stale.
     """

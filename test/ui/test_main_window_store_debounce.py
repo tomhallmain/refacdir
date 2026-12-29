@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import pytest
 
-import app_qt
+from refacdir.ui import main_window as main_window_module
 
 pytestmark = pytest.mark.ui
 
 
 def test_schedule_store_ui_settings_debounces_disk_writes(qtbot, main_window, monkeypatch):
     store_calls: list[int] = []
-    monkeypatch.setattr(app_qt.app_info_cache, "store", lambda: store_calls.append(1))
+    monkeypatch.setattr(main_window_module.app_info_cache, "store", lambda: store_calls.append(1))
 
     main_window.schedule_store_ui_settings()
     main_window.schedule_store_ui_settings()
@@ -20,7 +20,7 @@ def test_schedule_store_ui_settings_debounces_disk_writes(qtbot, main_window, mo
     assert store_calls == []
     assert main_window._ui_settings_store_timer.isActive()
 
-    qtbot.wait(app_qt._UI_SETTINGS_STORE_DEBOUNCE_MS + 100)
+    qtbot.wait(main_window_module._UI_SETTINGS_STORE_DEBOUNCE_MS + 100)
 
     assert store_calls == [1]
 
@@ -30,13 +30,13 @@ def test_debounced_flush_snapshots_latest_config_checkbox_state(qtbot, main_wind
     store_calls: list[int] = []
 
     monkeypatch.setattr(
-        app_qt.app_info_cache,
+        main_window_module.app_info_cache,
         "set_selected_configs",
         lambda configs: captured.append(dict(configs)),
     )
-    monkeypatch.setattr(app_qt.app_info_cache, "store", lambda: store_calls.append(1))
-    monkeypatch.setattr(app_qt.app_info_cache, "set_ui_theme", lambda _theme: None)
-    monkeypatch.setattr(app_qt.app_info_cache, "set_operation_settings", lambda _settings: None)
+    monkeypatch.setattr(main_window_module.app_info_cache, "store", lambda: store_calls.append(1))
+    monkeypatch.setattr(main_window_module.app_info_cache, "set_ui_theme", lambda _theme: None)
+    monkeypatch.setattr(main_window_module.app_info_cache, "set_operation_settings", lambda _settings: None)
 
     main_window.batch_args.configs = {"configs/alpha.yaml": True}
     main_window.schedule_store_ui_settings()
@@ -53,19 +53,19 @@ def test_debounced_timer_snapshots_latest_config_checkbox_state(qtbot, main_wind
     store_calls: list[int] = []
 
     monkeypatch.setattr(
-        app_qt.app_info_cache,
+        main_window_module.app_info_cache,
         "set_selected_configs",
         lambda configs: captured.append(dict(configs)),
     )
-    monkeypatch.setattr(app_qt.app_info_cache, "store", lambda: store_calls.append(1))
-    monkeypatch.setattr(app_qt.app_info_cache, "set_ui_theme", lambda _theme: None)
-    monkeypatch.setattr(app_qt.app_info_cache, "set_operation_settings", lambda _settings: None)
+    monkeypatch.setattr(main_window_module.app_info_cache, "store", lambda: store_calls.append(1))
+    monkeypatch.setattr(main_window_module.app_info_cache, "set_ui_theme", lambda _theme: None)
+    monkeypatch.setattr(main_window_module.app_info_cache, "set_operation_settings", lambda _settings: None)
 
     main_window.batch_args.configs = {"configs/alpha.yaml": True}
     main_window.schedule_store_ui_settings()
     main_window.batch_args.configs = {"configs/alpha.yaml": False}
 
-    qtbot.wait(app_qt._UI_SETTINGS_STORE_DEBOUNCE_MS + 100)
+    qtbot.wait(main_window_module._UI_SETTINGS_STORE_DEBOUNCE_MS + 100)
 
     assert store_calls == [1]
     assert captured == [{"configs/alpha.yaml": False}]

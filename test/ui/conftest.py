@@ -99,15 +99,15 @@ def main_window(qtbot, monkeypatch):
     """MainWindow with network/server and restore paths stubbed out. Not
     registered with qtbot: its teardown would close the already deleted
     window."""
-    import app_qt
+    from refacdir.ui import main_window as main_window_module
 
-    monkeypatch.setattr(app_qt.MainWindow, "setup_server", lambda self: None)
-    monkeypatch.setattr(app_qt.MainWindow, "load_configs", lambda self: None)
-    monkeypatch.setattr(app_qt.MainWindow, "restore_ui_settings", lambda self: None)
-    monkeypatch.setattr(app_qt.MainWindow, "restore_window_geometry", lambda self: None)
-    monkeypatch.setattr(app_qt, "InactivityShutdown", _InactivityShutdownStub)
+    monkeypatch.setattr(main_window_module.MainWindow, "setup_server", lambda self: None)
+    monkeypatch.setattr(main_window_module.MainWindow, "load_configs", lambda self: None)
+    monkeypatch.setattr(main_window_module.MainWindow, "restore_ui_settings", lambda self: None)
+    monkeypatch.setattr(main_window_module.MainWindow, "restore_window_geometry", lambda self: None)
+    monkeypatch.setattr(main_window_module, "InactivityShutdown", _InactivityShutdownStub)
 
-    window = app_qt.MainWindow()
+    window = main_window_module.MainWindow()
     yield window
     destroy_widget(window)
 

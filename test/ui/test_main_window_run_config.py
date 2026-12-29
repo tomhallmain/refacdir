@@ -6,7 +6,7 @@ import pytest
 from PySide6.QtCore import QEvent, Qt
 from PySide6.QtGui import QKeyEvent
 
-import app_qt
+from refacdir.ui import main_window as main_window_module
 from refacdir.utils.translations import _
 
 pytestmark = pytest.mark.ui
@@ -18,8 +18,8 @@ def run_window(main_window, monkeypatch):
     window = main_window
     window.started_args = []
     window.alerts = []
-    monkeypatch.setattr(app_qt, "main", lambda args: window.started_args.append(args))
-    monkeypatch.setattr(app_qt.Utils, "start_thread", staticmethod(lambda func: func()))
+    monkeypatch.setattr(main_window_module, "run_batch", lambda args: window.started_args.append(args))
+    monkeypatch.setattr(main_window_module.Utils, "start_thread", staticmethod(lambda func: func()))
     monkeypatch.setattr(
         window, "alert", lambda title, message, kind="info": window.alerts.append((title, message, kind))
     )

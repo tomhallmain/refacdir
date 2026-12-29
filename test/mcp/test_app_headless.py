@@ -11,7 +11,7 @@ import threading
 import pytest
 import yaml
 
-from app_headless import HeadlessMCPSession, _parse_configs, main
+from refacdir.headless import HeadlessMCPSession, _parse_configs, main
 from refacdir.config import Config
 from refacdir.utils.headless_app_actions import HeadlessActionUnavailable
 
@@ -24,7 +24,7 @@ def session(monkeypatch):
     def fake_execute(args):
         started.append(args)
 
-    monkeypatch.setattr("app_headless._execute_batch", fake_execute)
+    monkeypatch.setattr("refacdir.headless._execute_batch", fake_execute)
     return HeadlessMCPSession(configs={"configs/a.yaml": True}), started
 
 
@@ -128,7 +128,7 @@ class TestRuns:
             started.append(args)
             release.wait(5)
 
-        monkeypatch.setattr("app_headless._execute_batch", blocking_execute)
+        monkeypatch.setattr("refacdir.headless._execute_batch", blocking_execute)
         adapter, _ = session
 
         first = adapter.run_batch(test=True, only_observers=False)
@@ -160,7 +160,7 @@ class TestRuns:
             started.append(args)
             release.wait(5)
 
-        monkeypatch.setattr("app_headless._execute_batch", blocking_execute)
+        monkeypatch.setattr("refacdir.headless._execute_batch", blocking_execute)
         adapter, _ = session
 
         adapter.run_batch(test=True, only_observers=False)
@@ -179,7 +179,7 @@ class TestRuns:
             started.append(args)
             args.cancel_event.wait(5)
 
-        monkeypatch.setattr("app_headless._execute_batch", execute_until_cancelled)
+        monkeypatch.setattr("refacdir.headless._execute_batch", execute_until_cancelled)
         adapter, _ = session
 
         first = adapter.run_batch(test=True, only_observers=False)
@@ -197,7 +197,7 @@ class TestRuns:
 
     def test_cancel_does_not_carry_over_to_the_next_run(self, session, monkeypatch):
         started = []
-        monkeypatch.setattr("app_headless._execute_batch", lambda args: started.append(args))
+        monkeypatch.setattr("refacdir.headless._execute_batch", lambda args: started.append(args))
         adapter, _ = session
 
         adapter.cancel_batch()
@@ -241,25 +241,25 @@ class TestArgumentParsing:
 class TestEntryPoint:
     def test_a_refusal_to_serve_is_fatal(self, monkeypatch):
         """Serving is all this process does, so it exits rather than idling."""
-        monkeypatch.setattr("app_headless._execute_batch", lambda args: None)
+        monkeypatch.setattr("refacdir.headless._execute_batch", lambda args: None)
         assert main(["--port", "0"]) == 2
 
     def test_non_loopback_is_refused(self, monkeypatch):
-        monkeypatch.setattr("app_headless._execute_batch", lambda args: None)
+        monkeypatch.setattr("refacdir.headless._execute_batch", lambda args: None)
         assert main(["--port", "6200", "--host", "0.0.0.0"]) == 2
 
     def test_a_configured_token_is_refused(self, monkeypatch):
-        monkeypatch.setattr("app_headless._execute_batch", lambda args: None)
+        monkeypatch.setattr("refacdir.headless._execute_batch", lambda args: None)
         assert main(["--port", "6200", "--token", "hunter2"]) == 2
 
 
 def test_smoke_test_flag_runs_the_checks_without_serving(monkeypatch):
-    import app_headless
+    from refacdir import headless
 
     calls = []
-    monkeypatch.setattr(app_headless, "_smoke_test", lambda expect_oqs: calls.append(expect_oqs) or 0)
+    monkeypatch.setattr(headless, "_smoke_test", lambda expect_oqs: calls.append(expect_oqs) or 0)
     monkeypatch.setattr(
-        app_headless, "MCPServerExtension", lambda **kwargs: pytest.fail("server built")
+        headless, "MCPServerExtension", lambda **kwargs: pytest.fail("server built")
     )
     assert main(["--smoke-test"]) == 0
     assert main(["--smoke-test", "--expect-oqs"]) == 0

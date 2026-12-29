@@ -36,15 +36,29 @@ def _offenders(paths, is_forbidden):
             for path in paths for name in _imports(path) if is_forbidden(name)]
 
 
-def test_only_the_ui_package_imports_the_ui():
-    paths = [p for p in _PACKAGE.rglob("*.py") if p.relative_to(_PACKAGE).parts[0] != "ui"]
+def test_only_the_ui_package_and_the_windowed_app_import_the_ui():
+    paths = [p for p in _PACKAGE.rglob("*.py") if p.relative_to(_PACKAGE).parts[0] not in ("ui", "app.py")]
     assert len(paths) > 50
     assert _offenders(paths, lambda name: _within(name, "refacdir.ui")) == []
 
 
-def test_headless_entry_point_does_not_import_the_ui():
-    paths = [Path(REPO_ROOT) / "app_headless.py"]
-    assert _offenders(paths, lambda name: _within(name, "refacdir.ui")) == []
+def test_the_package_imports_no_entry_point():
+    """Neither a launcher nor ``refacdir.app``, which would bring in the UI."""
+    paths = list(_PACKAGE.rglob("*.py"))
+    entry_points = ("refacdir.app", "app_qt", "app_headless", "run")
+    assert _offenders(paths, lambda name: any(_within(name, entry) for entry in entry_points)) == []
+
+
+@pytest.mark.parametrize("launcher, module", [
+    ("app_qt.py", "refacdir.app"),
+    ("app_headless.py", "refacdir.headless"),
+    ("run.py", "refacdir.cli"),
+])
+def test_a_launcher_imports_only_its_module(launcher, module):
+    """Anything else it held would be a second copy of a name tests patch."""
+    imported = list(_imports(Path(REPO_ROOT) / launcher))
+    assert imported
+    assert [name for name in imported if not _within(name, module)] == []
 
 
 def test_extensions_import_only_logging_and_translations_from_the_app():

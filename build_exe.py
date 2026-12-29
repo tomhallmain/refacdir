@@ -455,7 +455,7 @@ def _gui_args() -> list:
         "--include-package=pytestqt",
         "--include-module=PySide6.QtTest",
         # Test modules import it; the app itself never does.
-        "--include-module=app_headless",
+        "--include-module=refacdir.headless",
     ]
     args += [f"--include-data-files={f}={f}" for f in GUI_DATA_FILES]
     args += [f"--include-data-files={f}={f}" for f in _test_tree_files()]
