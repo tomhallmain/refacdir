@@ -7,7 +7,7 @@ import pickle
 
 import pytest
 
-from refacdir.utils.translations import I18N, LocalizedText, as_localized_text, localized_str
+from lib.translations import I18N, LocalizedText, as_localized_text, localized_str
 
 _CATALOG = {"Invalid directory provided: {0}": "Ungültiges Verzeichnis: {0}"}
 

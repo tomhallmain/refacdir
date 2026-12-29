@@ -12,8 +12,8 @@ import contextlib
 import io
 import os
 
-from refacdir.utils.app_paths import resource_path
-from refacdir.utils.logger import setup_logger
+from lib.app_paths import resource_path
+from lib.logger import setup_logger
 
 logger = setup_logger("smoke_test")
 
@@ -47,7 +47,7 @@ class SmokeTest:
 
     def check_version(self) -> None:
         """VERSION is bundled and, in a build, build_info.json names the same version."""
-        from refacdir.utils.app_paths import IS_BUILD
+        from lib.app_paths import IS_BUILD
         from refacdir.utils.version import BUILD_INFO_FILE, VERSION_FILE, app_version, build_info, describe
 
         logger.info(f"smoke test: {describe()}")
@@ -115,7 +115,7 @@ class SmokeTest:
 
             self.check("config", os.path.isfile(config.config_path), config.config_path)
         with self.guarded("locale"):
-            from refacdir.utils.translations import I18N
+            from lib.translations import I18N
 
             self.check("locale", os.path.isdir(I18N.localedir), I18N.localedir)
         self.check("example configs", os.path.isfile(resource_path("examples", "config_example.yaml")))
@@ -140,7 +140,7 @@ class SmokeTest:
                 f"{type(backend).__module__}.{type(backend).__name__}",
             )
         with self.guarded("OQS key encapsulation"):
-            from refacdir.utils import encryptor
+            from lib import encryptor
 
             oqs_available = encryptor.KeyEncapsulation is not None
             if expect_oqs:

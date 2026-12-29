@@ -27,8 +27,8 @@ from refacdir.batch_job_history import (
     rescue_legacy_relative_paths,
     reverse_job,
 )
-from refacdir.lib.multi_display import SmartWindow
-from refacdir.utils.translations import _, localized_str
+from lib.multi_display import SmartWindow
+from lib.translations import _, localized_str
 
 
 def _format_job_summary(job: dict) -> str:

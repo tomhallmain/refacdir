@@ -15,7 +15,7 @@ Either way, the build stops before compiling if the build interpreter lacks
 anything requirements.txt lists, since the executable would otherwise fail
 only once that import is reached.
 
-Builds dist/RefacDir (``.exe`` on Windows) from app_qt.py. ``--with-headless``
+Builds dist/RefacDir (``.exe`` on Windows) from app.py. ``--with-headless``
 also builds RefacDirHeadless from app_headless.py, the MCP server with no
 window and no Qt; it is a second full Nuitka compile. Both serve MCP. At its
 first start each unpacks its runtime to ``unpacked/<prefix>-<build id>`` in
@@ -70,7 +70,7 @@ REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 VENV_DIR = os.path.join(REPO_ROOT, ".venv-build")
 BUILD_DIR = os.path.join(REPO_ROOT, "build", "nuitka")
 DIST_DIR = os.path.join(REPO_ROOT, "dist")
-# refacdir.utils.app_paths.app_data_dir() spelled for Nuitka. On Windows,
+# lib.app_paths.app_data_dir() spelled for Nuitka. On Windows,
 # Nuitka's {CACHE_DIR} is %LOCALAPPDATA%, the base app_data_dir() uses there.
 APP_DATA_SPEC = "{CACHE_DIR}/refacdir" if sys.platform == "win32" else "{HOME}/.local/share/refacdir"
 VERSION_FILE = "VERSION"
@@ -92,8 +92,8 @@ RUNTIME_REQUIREMENTS = os.path.join(REPO_ROOT, "requirements.txt")
 ICON_SVG = os.path.join("refacdir", "ui", "assets", "refacdir_icon.svg")
 ICON_ICO = os.path.join(BUILD_DIR, "refacdir_icon.ico")
 
-# Shipped files, at the same relative paths resource_path() and package_path() in
-# refacdir.utils.app_paths resolve them under.
+# Shipped files, at the same relative paths lib.app_paths.resource_path() and
+# refacdir.utils.package_files.package_path() resolve them under.
 DATA_DIRS = ("locale", "examples")
 DATA_FILES = (VERSION_FILE,)
 GUI_DATA_FILES = (ICON_SVG, "pytest.ini")
@@ -468,7 +468,7 @@ def _gui_args() -> list:
 
 def _headless_args() -> list:
     return [
-        # Only window-bound code (refacdir/lib/position_data.py) imports Qt,
+        # Only window-bound code (lib/position_data.py) imports Qt,
         # inside functions a headless process never calls.
         "--nofollow-import-to=PySide6",
     ]
@@ -489,7 +489,7 @@ def _oqs_args(python: str, with_oqs: bool) -> list:
             "compiler) or set OQS_INSTALL_PATH to an existing install, then rebuild."
         )
     # The layout liboqs-python searches under OQS_INSTALL_PATH, which
-    # refacdir/utils/encryptor.py points at this folder in the build.
+    # lib/encryptor.py points at this folder in the build.
     lib_dir = "bin" if sys.platform == "win32" else "lib"
     logger.info(f"Bundling liboqs: {library}")
     return [
@@ -569,7 +569,7 @@ def _smoke_test(exe_path: str, with_oqs: bool) -> None:
 
 # exe base name, entry script, unpack folder prefix, target-specific args
 TARGETS = (
-    ("RefacDir", "app_qt.py", "refacdir", _gui_args),
+    ("RefacDir", "app.py", "refacdir", _gui_args),
     ("RefacDirHeadless", "app_headless.py", "refacdir-headless", _headless_args),
 )
 HEADLESS_TARGET = "RefacDirHeadless"

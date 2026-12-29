@@ -9,13 +9,14 @@ from pathlib import Path
 
 import pytest
 
-from refacdir.utils.app_paths import IS_BUILD, PACKAGE_ROOT, REPO_ROOT
+from lib.app_paths import IS_BUILD, REPO_ROOT
+from refacdir.utils.package_files import PACKAGE_ROOT
 
 pytestmark = pytest.mark.skipif(IS_BUILD, reason="a compiled build has no source files to read")
 
 _PACKAGE = Path(PACKAGE_ROOT)
 _EXTENSIONS = Path(REPO_ROOT) / "extensions"
-_UTILS_FOR_EXTENSIONS = ("refacdir.utils.logger", "refacdir.utils.translations")
+_LIB = Path(REPO_ROOT) / "lib"
 
 
 def _imports(path):
@@ -45,12 +46,12 @@ def test_only_the_ui_package_and_the_windowed_app_import_the_ui():
 def test_the_package_imports_no_entry_point():
     """Neither a launcher nor ``refacdir.app``, which would bring in the UI."""
     paths = list(_PACKAGE.rglob("*.py"))
-    entry_points = ("refacdir.app", "app_qt", "app_headless", "run")
+    entry_points = ("refacdir.app", "app", "app_headless", "run")
     assert _offenders(paths, lambda name: any(_within(name, entry) for entry in entry_points)) == []
 
 
 @pytest.mark.parametrize("launcher, module", [
-    ("app_qt.py", "refacdir.app"),
+    ("app.py", "refacdir.app"),
     ("app_headless.py", "refacdir.headless"),
     ("run.py", "refacdir.cli"),
 ])
@@ -61,8 +62,13 @@ def test_a_launcher_imports_only_its_module(launcher, module):
     assert [name for name in imported if not _within(name, module)] == []
 
 
-def test_extensions_import_only_logging_and_translations_from_the_app():
+def test_extensions_import_nothing_from_the_package():
     paths = list(_EXTENSIONS.rglob("*.py"))
     assert paths
-    assert _offenders(paths, lambda name: _within(name, "refacdir") and not any(
-        _within(name, allowed) for allowed in _UTILS_FOR_EXTENSIONS)) == []
+    assert _offenders(paths, lambda name: _within(name, "refacdir")) == []
+
+
+def test_lib_imports_no_project_module():
+    paths = list(_LIB.rglob("*.py"))
+    assert paths
+    assert _offenders(paths, lambda name: _within(name, "refacdir") or _within(name, "extensions")) == []

@@ -22,8 +22,8 @@ from PySide6.QtWidgets import (
 )
 
 from refacdir import path_replace
-from refacdir.lib.multi_display import SmartDialog
-from refacdir.utils.translations import _, localized_str
+from lib.multi_display import SmartDialog
+from lib.translations import _, localized_str
 
 _HIT_ID_ROLE = Qt.ItemDataRole.UserRole
 _MISSING_PATH_ROLE = Qt.ItemDataRole.UserRole + 1

@@ -14,8 +14,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Iterator, Optional
 
-from refacdir.utils.logger import setup_logger
-from refacdir.utils.translations import LocalizedText
+from lib.logger import setup_logger
+from lib.translations import LocalizedText
 
 logger = setup_logger("batch_job_history")
 

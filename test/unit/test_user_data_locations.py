@@ -10,7 +10,7 @@ import yaml
 import refacdir.config as config_module
 from refacdir.batch import BatchJob
 from refacdir.config import Config
-from refacdir.utils import app_paths
+from lib import app_paths
 from refacdir.utils.app_info_cache import AppInfoCache
 
 
@@ -80,7 +80,7 @@ def test_app_info_cache_defaults_to_app_data_cache_dir(tmp_path, monkeypatch):
 
 
 def test_translations_read_the_shipped_locale_dir():
-    from refacdir.utils.translations import I18N
+    from lib.translations import I18N
 
     assert I18N.localedir == app_paths.resource_path("locale")
 
@@ -106,7 +106,7 @@ def test_tests_log_to_session_app_data_dir():
     """
     import logging
 
-    from refacdir.utils.logger import get_log_directory
+    from lib.logger import get_log_directory
 
     def norm(path):
         return os.path.normcase(os.path.realpath(path))

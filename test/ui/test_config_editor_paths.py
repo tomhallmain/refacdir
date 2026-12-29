@@ -10,7 +10,7 @@ from PySide6.QtWidgets import QFileDialog, QMessageBox
 
 from refacdir.batch import BatchArgs
 from refacdir.config import Config
-from refacdir.utils.translations import _
+from lib.translations import _
 from refacdir.ui.config_editor_window import ConfigEditorWindow
 
 from test.ui.conftest import read_config_file, write_config_content, write_runnable_config

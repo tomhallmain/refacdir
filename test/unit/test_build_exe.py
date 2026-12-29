@@ -7,7 +7,7 @@ import sys
 
 import pytest
 
-from refacdir.utils import app_paths
+from lib import app_paths
 
 _BUILD_EXE = os.path.join(app_paths.REPO_ROOT, "build_exe.py")
 

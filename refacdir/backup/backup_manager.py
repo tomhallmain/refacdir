@@ -1,6 +1,6 @@
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 from refacdir.utils.confirm import confirm_action
-from refacdir.utils.translations import _
+from lib.translations import _
 
 # Set up logger for backup manager
 logger = setup_logger('backup_manager')

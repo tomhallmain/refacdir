@@ -7,7 +7,8 @@ import os
 
 import pytest
 
-from refacdir.utils import app_paths, unpack_cleanup
+from lib import app_paths
+from refacdir.utils import unpack_cleanup
 
 CURRENT = "refacdir-20261009-120000"
 

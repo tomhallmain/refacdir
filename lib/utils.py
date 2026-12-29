@@ -8,7 +8,7 @@ import sys
 
 import yaml
 import threading
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 
 # Set up logger for utils
 logger = setup_logger('utils')

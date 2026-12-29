@@ -15,8 +15,8 @@ import pytest
 
 from refacdir.batch_renamer import BatchRenamer, Location
 from refacdir.filename_ops import FilenameMappingDefinition
-from refacdir.utils.translations import _
-from refacdir.utils.utils import Utils
+from lib.translations import _
+from lib.utils import Utils
 
 
 def _counting_matcher(matching_names):

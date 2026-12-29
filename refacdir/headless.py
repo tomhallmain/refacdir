@@ -4,7 +4,7 @@ No QApplication, no window: this process holds one set of configs open for its
 lifetime and serves it over MCP (refacdir/server/mcp_server.py), for an agent to
 drive with no GUI involved.
 
-It implements the same session interface refacdir/ui/mcp_session_qt.py does for a live
+It implements the same session interface refacdir/ui/mcp_session.py does for a live
 window, so the server is unchanged between the two. The differences are all
 below the interface: there is no GUI thread to marshal onto, so nothing is, and
 the AppActions behind a run is the Qt-free build -- which logs instead of
@@ -36,11 +36,11 @@ from refacdir.batch_job_history import (
     history_summaries,
     job_detail,
 )
-from refacdir.job_queue import JobQueue
-from refacdir.utils.background_runner import ThreadedTaskRunner
+from lib.job_queue import JobQueue
+from lib.background_runner import ThreadedTaskRunner
 from refacdir.utils.headless_app_actions import build_headless_app_actions
-from refacdir.utils.logger import setup_logger
-from refacdir.utils.translations import _
+from lib.logger import setup_logger
+from lib.translations import _
 from refacdir.utils.build_maintenance import start_build_maintenance
 from refacdir.utils.crash_log import enable_fault_log
 from refacdir.utils.unpack_cleanup import HEADLESS_UNPACK_DIR_PREFIX

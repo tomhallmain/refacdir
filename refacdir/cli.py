@@ -3,8 +3,8 @@ import getopt
 import sys
 
 from refacdir.batch import BatchArgs, BatchJob
-from refacdir.utils.translations import _
-from refacdir.utils.utils import Utils
+from lib.translations import _
+from lib.utils import Utils
 
 
 def _help_text():

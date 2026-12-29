@@ -35,8 +35,8 @@ from PySide6.QtWidgets import (
 )
 
 from refacdir.batch import ActionType
-from refacdir.lib.multi_display import SmartDialog
-from refacdir.utils.translations import _, localized_str
+from lib.multi_display import SmartDialog
+from lib.translations import _, localized_str
 
 from refacdir.llm.config_schema import supported_action_types
 from refacdir.llm.conversation import DEFAULT_MAX_ATTEMPTS, draft_action

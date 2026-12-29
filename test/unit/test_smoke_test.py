@@ -40,7 +40,7 @@ def test_common_checks_pass_in_a_working_checkout():
 
 
 def test_expect_oqs_fails_when_oqs_is_unavailable(monkeypatch):
-    from refacdir.utils import encryptor
+    from lib import encryptor
 
     monkeypatch.setattr(encryptor, "KeyEncapsulation", None)
     smoke = SmokeTest()
@@ -49,7 +49,7 @@ def test_expect_oqs_fails_when_oqs_is_unavailable(monkeypatch):
 
 
 def test_expect_oqs_passes_when_oqs_is_available(monkeypatch):
-    from refacdir.utils import encryptor
+    from lib import encryptor
 
     monkeypatch.setattr(encryptor, "KeyEncapsulation", object)
     smoke = SmokeTest()
@@ -60,7 +60,8 @@ def test_expect_oqs_passes_when_oqs_is_available(monkeypatch):
 @pytest.fixture
 def build_resources(monkeypatch, tmp_path):
     """Run check_version as a build would, against a resource root holding VERSION 1.2.3."""
-    from refacdir.utils import app_paths, version
+    from lib import app_paths
+    from refacdir.utils import version
 
     monkeypatch.setattr(app_paths, "IS_BUILD", True)
     monkeypatch.setattr(app_paths, "RESOURCE_ROOT", str(tmp_path))

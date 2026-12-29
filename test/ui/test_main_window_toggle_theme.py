@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from refacdir.utils.translations import _
+from lib.translations import _
 
 pytestmark = pytest.mark.ui
 

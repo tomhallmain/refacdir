@@ -14,8 +14,8 @@ from extensions.llm import LLMClient, LLMSettings, LLMUnavailable, reset_shared_
 from extensions.llm.settings import BACKEND_ANTHROPIC, BACKEND_OLLAMA, BACKEND_OPENAI_COMPATIBLE
 from refacdir.config import config
 from refacdir.llm.api_key import get_api_key
-from refacdir.utils.cache_paths import refacdir_cache_dir
-from refacdir.utils.translations import _
+from lib.cache_paths import refacdir_cache_dir
+from lib.translations import _
 
 # The backends that answer text prompts; the package's audio backend does not.
 TEXT_BACKENDS = (BACKEND_OLLAMA, BACKEND_OPENAI_COMPATIBLE, BACKEND_ANTHROPIC)

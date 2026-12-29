@@ -1,7 +1,7 @@
 import json
 import os
-from refacdir.utils.app_paths import EXAMPLES_DIR, user_configs_dir
-from refacdir.utils.logger import setup_logger
+from lib.app_paths import EXAMPLES_DIR, user_configs_dir
+from lib.logger import setup_logger
 
 # Set up logger for config
 logger = setup_logger('config')

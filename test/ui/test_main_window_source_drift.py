@@ -7,7 +7,7 @@ import threading
 
 import pytest
 
-from refacdir.utils.translations import _
+from lib.translations import _
 
 pytestmark = pytest.mark.ui
 

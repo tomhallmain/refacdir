@@ -23,10 +23,10 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QFont, QColor, QTextCharFormat, QTextCursor
 from PySide6.QtCore import Signal, QObject, Qt
 
-from refacdir.utils.app_paths import resource_path
-from refacdir.lib.multi_display import SmartWindow
-from refacdir.utils.logger import setup_logger
-from refacdir.utils.translations import _
+from lib.app_paths import resource_path
+from lib.multi_display import SmartWindow
+from lib.logger import setup_logger
+from lib.translations import _
 
 # Set up logger for test results
 logger = setup_logger('test_results')

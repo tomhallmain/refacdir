@@ -1,6 +1,6 @@
 """Tests for the batch job queue."""
 
-from refacdir.job_queue import JobQueue
+from lib.job_queue import JobQueue
 
 
 def test_job_queue_add_and_take_fifo():

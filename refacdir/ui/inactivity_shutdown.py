@@ -9,7 +9,7 @@ keyboard, mouse, wheel, touch, or shortcut activity is observed.
 from PySide6.QtCore import QObject, QTimer, QEvent
 from PySide6.QtWidgets import QApplication
 
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 
 logger = setup_logger("inactivity_shutdown")
 

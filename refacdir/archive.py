@@ -19,7 +19,7 @@ import patoolib
 import subprocess
 from subprocess import DEVNULL, Popen, PIPE
 import sys
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 
 # Set up logger for archive operations
 logger = setup_logger('archive')

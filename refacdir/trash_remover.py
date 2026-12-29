@@ -31,11 +31,11 @@ import sys
 import time
 from dataclasses import dataclass
 
-from refacdir.utils.app_paths import RESOURCE_ROOT, app_data_dir
+from lib.app_paths import RESOURCE_ROOT, app_data_dir
 from refacdir.utils.confirm import confirm_action
-from refacdir.utils.logger import setup_logger
-from refacdir.utils.translations import LocalizedText, _
-from refacdir.utils.utils import Utils
+from lib.logger import setup_logger
+from lib.translations import LocalizedText, _
+from lib.utils import Utils
 
 logger = setup_logger("trash_remover")
 

@@ -24,12 +24,12 @@ from PySide6.QtWidgets import (
 )
 
 from refacdir.batch import ActionType
-from refacdir.lib.multi_display import SmartDialog
+from lib.multi_display import SmartDialog
 from refacdir.llm.config_schema import supported_action_types
 from refacdir.trash_remover import protected_directory_reason
-from refacdir.utils.translations import localized_str
-from refacdir.utils.translations import _
-from refacdir.utils.utils import Utils
+from lib.translations import localized_str
+from lib.translations import _
+from lib.utils import Utils
 from .llm_config_chat_dialog import LLMConfigChatDialog
 from .renamer_rule_suggester_dialog import RenamerRuleSuggesterDialog
 

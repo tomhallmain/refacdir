@@ -1,6 +1,6 @@
 from multiprocessing.connection import Listener
 import time
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 
 # Set up logger for server
 logger = setup_logger('refacdir_server')

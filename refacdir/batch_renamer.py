@@ -2,10 +2,10 @@ import os
 
 from refacdir.file_renamer import FileRenamer
 from refacdir.filename_ops import FilenameMappingDefinition
-from refacdir.utils.utils import Utils
+from lib.utils import Utils
 from refacdir.utils.confirm import confirm_action
-from refacdir.utils.translations import LocalizedText, _
-from refacdir.utils.logger import setup_logger
+from lib.translations import LocalizedText, _
+from lib.logger import setup_logger
 
 # Set up logger for batch renamer
 logger = setup_logger('batch_renamer')

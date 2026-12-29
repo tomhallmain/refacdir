@@ -2,5 +2,5 @@
 git+https://github.com/open-quantum-safe/liboqs-python.git
 
 # Model Context Protocol server, for refacdir/server/mcp_server.py (agent-driven
-# control of a running app, via app_qt.py or the headless entry point).
+# control of a running app, via app.py or the headless entry point).
 mcp

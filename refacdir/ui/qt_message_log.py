@@ -11,7 +11,7 @@ import logging
 
 from PySide6.QtCore import QtMsgType, qInstallMessageHandler
 
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 
 logger = setup_logger("qt")
 

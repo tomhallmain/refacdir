@@ -52,7 +52,7 @@ def test_fault_log_starts_afresh_past_the_size_limit(fault_log, tmp_path, monkey
 
 
 def test_fault_log_name_is_outside_the_log_cleanup_pattern():
-    """refacdir/utils/logger.py deletes old files matching refacdir_*.log."""
+    """lib/logger.py deletes old files matching refacdir_*.log."""
     import fnmatch
 
     assert not fnmatch.fnmatch(crash_log.FAULT_LOG_NAME, "refacdir_*.log")

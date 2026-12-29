@@ -9,10 +9,10 @@ import sys
 from typing import Iterable
 
 from refacdir.utils.app_info_cache import app_info_cache
-from refacdir.utils.utils import MissingDirectoryError, Utils
+from lib.utils import MissingDirectoryError, Utils
 from refacdir.utils.confirm import confirm_action
-from refacdir.utils.translations import LocalizedText, _
-from refacdir.utils.logger import setup_logger
+from lib.translations import LocalizedText, _
+from lib.logger import setup_logger
 
 # Set up logger for duplicate remover
 logger = setup_logger('duplicate_remover')

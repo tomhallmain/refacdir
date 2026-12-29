@@ -1,6 +1,6 @@
 import traceback
 
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 
 logger = setup_logger('position_data')
 

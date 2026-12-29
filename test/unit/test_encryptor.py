@@ -1,4 +1,4 @@
-"""Unit tests for the consolidated key store in refacdir/utils/encryptor.py.
+"""Unit tests for the consolidated key store in lib/encryptor.py.
 
 macOS prompts per keychain item on first access, so the acceptance criterion
 is the number of distinct keyring reads -- these count them directly against a
@@ -11,8 +11,8 @@ import sys
 
 import pytest
 
-import refacdir.utils.encryptor as enc
-from refacdir.utils.utils import Utils
+import lib.encryptor as enc
+from lib.utils import Utils
 
 
 SERVICE = "TestService"
@@ -777,16 +777,20 @@ class TestPortabilityFallbacks:
     def test_host_util_returns_none_for_a_missing_method(self):
         assert enc._host_util("no_such_method_on_utils") is None
 
+    def test_the_host_utils_are_found(self):
+        """A wrong module name would only show as the fallbacks being used."""
+        assert enc._host_util("user_data_dir") is Utils.user_data_dir
+
     def test_host_util_returns_none_when_utils_is_absent(self, monkeypatch):
-        monkeypatch.setitem(sys.modules, "refacdir.utils.utils", None)
+        monkeypatch.setitem(sys.modules, "lib.utils", None)
         assert enc._host_util("user_data_dir") is None
 
     def test_user_data_dir_falls_back_without_utils(self, monkeypatch):
-        monkeypatch.setitem(sys.modules, "refacdir.utils.utils", None)
+        monkeypatch.setitem(sys.modules, "lib.utils", None)
         assert enc.user_data_dir() == enc._fallback_user_data_dir()
 
     def test_drives_fall_back_without_utils(self, monkeypatch, tmp_path):
-        monkeypatch.setitem(sys.modules, "refacdir.utils.utils", None)
+        monkeypatch.setitem(sys.modules, "lib.utils", None)
         monkeypatch.setattr(
             enc, "_fallback_available_external_drives", lambda: [str(tmp_path)]
         )
@@ -808,7 +812,7 @@ class TestPortabilityFallbacks:
         )
 
     def test_key_store_path_still_resolves_without_utils(self, monkeypatch):
-        monkeypatch.setitem(sys.modules, "refacdir.utils.utils", None)
+        monkeypatch.setitem(sys.modules, "lib.utils", None)
         monkeypatch.delenv(enc.KEY_STORE_DIR_ENV_VAR, raising=False)
         path = enc.key_store_path(SERVICE, APP)
         assert os.path.dirname(path) == os.path.join(

@@ -6,8 +6,8 @@ daemon thread."""
 import threading
 from typing import Callable, Optional
 
-from refacdir.utils import app_paths
-from refacdir.utils.logger import setup_logger
+from lib import app_paths
+from lib.logger import setup_logger
 
 logger = setup_logger("build_maintenance")
 

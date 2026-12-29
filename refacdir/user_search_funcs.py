@@ -15,9 +15,9 @@ from typing import Callable, Optional
 
 from refacdir import search_funcs
 from refacdir.config import Config
-from refacdir.utils.app_paths import resource_path
-from refacdir.utils.logger import setup_logger
-from refacdir.utils.translations import _
+from lib.app_paths import resource_path
+from lib.logger import setup_logger
+from lib.translations import _
 
 logger = setup_logger("user_search_funcs")
 

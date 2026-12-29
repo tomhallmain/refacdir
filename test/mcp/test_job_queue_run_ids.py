@@ -2,7 +2,7 @@
 
 import pytest
 
-from refacdir.job_queue import JobQueue
+from lib.job_queue import JobQueue
 
 
 def test_new_run_id_is_unique():

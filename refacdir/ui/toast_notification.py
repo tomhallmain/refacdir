@@ -4,7 +4,7 @@ from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QTimer
 from PySide6.QtGui import QFont
 
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 
 # Set up logger for toast notifications
 logger = setup_logger('toast')

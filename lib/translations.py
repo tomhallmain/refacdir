@@ -1,12 +1,12 @@
 import gettext
 import os
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 
 # Set up logger for translations
 logger = setup_logger('translations')
 
-from refacdir.utils.app_paths import resource_path
-from refacdir.utils.utils import Utils
+from lib.app_paths import resource_path
+from lib.utils import Utils
 
 _locale = os.environ['LANG'] if "LANG" in os.environ else None
 if not _locale or _locale == '':
@@ -94,7 +94,7 @@ class I18N:
     '''
 
 
-# Module-level alias for ``from refacdir.utils.translations import _``. Binding the
+# Module-level alias for ``from lib.translations import _``. Binding the
 # function object here stays correct across a locale switch: ``I18N._`` resolves
 # ``I18N.translate`` on every call, and ``install_locale`` rebinds that attribute.
 _ = I18N._

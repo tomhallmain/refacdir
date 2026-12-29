@@ -4,11 +4,11 @@ import shutil
 import tempfile
 import threading
 
-from refacdir.lib.position_data import PositionData
-from refacdir.utils.cache_paths import refacdir_cache_dir
+from lib.position_data import PositionData
+from lib.cache_paths import refacdir_cache_dir
 from refacdir.utils.constants import AppInfo
-from refacdir.utils.encryptor import encrypt_data_to_file, decrypt_data_from_file
-from refacdir.utils.logger import setup_logger
+from lib.encryptor import encrypt_data_to_file, decrypt_data_from_file
+from lib.logger import setup_logger
 
 logger = setup_logger('app_info_cache')
 

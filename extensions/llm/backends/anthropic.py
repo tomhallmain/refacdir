@@ -40,8 +40,8 @@ from extensions.llm.types import (
     Message,
     Usage,
 )
-from refacdir.utils.logger import setup_logger
-from refacdir.utils.translations import _
+from lib.logger import setup_logger
+from lib.translations import _
 
 logger = setup_logger("llm.anthropic")
 

@@ -9,7 +9,7 @@ import threading
 
 import pytest
 
-from refacdir.utils.translations import _
+from lib.translations import _
 from test.ui.conftest import destroy_widget
 from refacdir.ui.log_panel import LogPanel, QueueingLogHandler
 
@@ -136,7 +136,7 @@ def test_header_text_is_translated(panel):
 def test_main_window_shows_the_log_beside_the_file_handler(main_window):
     root = logging.getLogger()
     assert main_window.log_panel._handler in root.handlers
-    # The file handler refacdir/utils/logger.py installs is still there.
+    # The file handler lib/logger.py installs is still there.
     assert any(isinstance(h, logging.FileHandler) for h in root.handlers)
 
     logging.getLogger("refacdir.ui").info("visible in the window")

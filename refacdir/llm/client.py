@@ -14,8 +14,8 @@ from extensions.llm import (
     Message,
 )
 from refacdir.llm.settings import get_llm_client
-from refacdir.utils.logger import setup_logger
-from refacdir.utils.translations import _
+from lib.logger import setup_logger
+from lib.translations import _
 
 __all__ = ["LLM", "LLMResponseException", "LLMResult", "LLMUnavailable"]
 

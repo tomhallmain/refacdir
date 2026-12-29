@@ -4,7 +4,8 @@ import os
 
 import pytest
 
-from refacdir.utils import app_paths
+from lib import app_paths
+from refacdir.utils.package_files import package_path
 
 
 @pytest.fixture
@@ -117,7 +118,7 @@ def test_app_data_dir_elsewhere_uses_local_share(monkeypatch):
 
 
 def test_logs_dir_is_under_app_data_dir(fake_layout):
-    from refacdir.utils.logger import get_log_directory
+    from lib.logger import get_log_directory
 
     _repo, data = fake_layout
     assert str(get_log_directory()) == str(data / "logs")
@@ -125,7 +126,7 @@ def test_logs_dir_is_under_app_data_dir(fake_layout):
 
 
 def test_cache_dir_env_override_is_created(tmp_path, monkeypatch):
-    from refacdir.utils.cache_paths import refacdir_cache_dir
+    from lib.cache_paths import refacdir_cache_dir
 
     target = tmp_path / "nested" / "cache"
     monkeypatch.setenv("REFACDIR_CACHE_DIR", str(target))
@@ -134,7 +135,7 @@ def test_cache_dir_env_override_is_created(tmp_path, monkeypatch):
 
 
 def test_cache_dir_defaults_to_app_data_cache_and_migrates(fake_layout, monkeypatch):
-    from refacdir.utils.cache_paths import refacdir_cache_dir, resolve_cache_file
+    from lib.cache_paths import refacdir_cache_dir, resolve_cache_file
 
     repo, data = fake_layout
     (repo / "refacdir" / "filename_pattern_cache.enc").write_text("x")
@@ -167,8 +168,14 @@ def test_resource_path_resolves_under_resource_root():
     assert app_paths.resource_path() == os.path.join(app_paths.RESOURCE_ROOT)
 
 
+@pytest.mark.skipif(app_paths.IS_BUILD, reason="a compiled build has no build_exe.py")
+def test_resource_root_is_the_repo_root():
+    assert os.path.isfile(app_paths.resource_path("build_exe.py"))
+    assert os.path.isfile(app_paths.resource_path("VERSION"))
+
+
 def test_shipped_resources_exist():
     for parts in (("locale",), ("refacdir", "ui", "assets", "refacdir_icon.svg"),
                   ("examples", "config_example.json"), ("test",), ("pytest.ini",)):
         assert os.path.exists(app_paths.resource_path(*parts)), parts
-    assert os.path.isfile(app_paths.package_path("ui", "assets", "refacdir_icon.svg"))
+    assert os.path.isfile(package_path("ui", "assets", "refacdir_icon.svg"))

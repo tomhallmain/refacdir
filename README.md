@@ -6,7 +6,7 @@ RefacDir runs scripted file management from YAML configs: renaming, moving, dedu
 
 1. Copy `examples/config_example.yaml` into your user configs directory under a new name.
 2. Edit it to set up your file management actions.
-3. Start the UI with `python app_qt.py`, or run the actions directly with `python run.py`.
+3. Start the UI with `python app.py`, or run the actions directly with `python run.py`.
 
 Each config file becomes one batch job. Jobs run in order of config file name, and the actions in a file run in the order they are listed. `python run.py --help` lists the command line options.
 

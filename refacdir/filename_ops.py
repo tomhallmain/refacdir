@@ -2,8 +2,8 @@ from enum import Enum
 import fnmatch
 import os
 import re
-from refacdir.utils.logger import setup_logger
-from refacdir.utils.translations import LocalizedText
+from lib.logger import setup_logger
+from lib.translations import LocalizedText
 
 from refacdir import user_search_funcs
 

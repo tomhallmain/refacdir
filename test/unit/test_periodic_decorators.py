@@ -5,8 +5,8 @@ where every decorated method named ``wrapper`` made connected actions all run
 the last one connected; ``functools.wraps`` fixed it.
 """
 
-from refacdir.running_tasks_registry import periodic
-from refacdir.utils.utils import Utils
+from lib.running_tasks_registry import periodic
+from lib.utils import Utils
 
 
 def test_registry_periodic_keeps_the_name():

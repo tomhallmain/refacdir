@@ -15,7 +15,7 @@ BUILD_INFO_FILE = "build_info.json"
 
 def app_version() -> str:
     """RefacDir's version, read from VERSION_FILE."""
-    from refacdir.utils.app_paths import resource_path
+    from lib.app_paths import resource_path
 
     with open(resource_path(VERSION_FILE), "r", encoding="utf-8") as f:
         return f.read().strip()
@@ -27,7 +27,7 @@ def build_info() -> dict:
     import json
     import os
 
-    from refacdir.utils.app_paths import resource_path
+    from lib.app_paths import resource_path
 
     path = resource_path(BUILD_INFO_FILE)
     if not os.path.isfile(path):

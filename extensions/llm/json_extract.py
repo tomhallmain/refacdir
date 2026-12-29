@@ -13,7 +13,7 @@ from typing import Any, Optional
 
 from extensions.llm.errors import LLMResponseException
 from extensions.llm.postprocess import clean_response
-from refacdir.utils.translations import _
+from lib.translations import _
 
 KEY_MATCH_CUTOFF = 0.8
 

@@ -1,7 +1,6 @@
 """Client for local LLM servers (Basalt, Ollama, llama.cpp, LM Studio, vLLM).
 
-Imports from the host application only refacdir.utils.logger and
-refacdir.utils.translations, and takes its configuration as LLMSettings, so it
+Imports from the host application only lib.logger and lib.translations, and takes its configuration as LLMSettings, so it
 runs in the GUI and headless apps alike and can move into a package of its own.
 """
 

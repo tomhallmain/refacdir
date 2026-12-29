@@ -13,8 +13,8 @@ from typing import List
 from refacdir.batch import ActionType, BatchArgs, BatchJob
 from refacdir.batch_renamer import BatchRenamer
 from refacdir.llm.config_schema import SUPPORTED_ACTION_CONSTRUCTORS
-from refacdir.utils.translations import LocalizedText, as_localized_text, localized_str
-from refacdir.utils.utils import MissingDirectoryError
+from lib.translations import LocalizedText, as_localized_text, localized_str
+from lib.utils import MissingDirectoryError
 
 
 def require_supported(action_type: ActionType) -> None:

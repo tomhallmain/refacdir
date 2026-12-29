@@ -4,7 +4,7 @@ import threading
 
 import pytest
 
-from refacdir.utils.background_runner import ThreadedTaskRunner
+from lib.background_runner import ThreadedTaskRunner
 
 
 class _Cancelled(Exception):

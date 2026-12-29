@@ -11,9 +11,10 @@ This module provides functionality to:
 from PySide6.QtWidgets import QWidget, QApplication, QMainWindow, QDialog
 from PySide6.QtCore import Qt, QRect
 import platform
-import logging
 
-logger = logging.getLogger(__name__)
+from lib.logger import setup_logger
+
+logger = setup_logger("multi_display")
 
 # Module-level constants
 BUFFER_DISTANCE_FROM_SCREEN_BOTTOM = 20  # Buffer from bottom of screen
@@ -683,36 +684,37 @@ class SmartMainWindow(QMainWindow):
         # With state persistence
         class MyMainWindow(SmartMainWindow):
             def __init__(self):
-                super().__init__(restore_geometry=True, settings_key="MyApp/MainWindow")
+                super().__init__(geometry_store=app_info_cache)
                 # ... setup UI ...
     """
     
-    def __init__(self, parent=None, restore_geometry=False, **kwargs):
+    def __init__(self, parent=None, geometry_store=None, **kwargs):
         """
         Initialize a SmartMainWindow.
         
         Args:
             parent: Parent widget (usually None for main window)
-            restore_geometry: If True, save/restore window geometry across sessions using app_info_cache
+            geometry_store: Saves and restores the window geometry across sessions when given. Needs
+                get_display_position(), set_display_position(window), set_virtual_screen_info(window)
+                and store().
             **kwargs: Additional arguments passed to QMainWindow constructor
         """
         super().__init__(parent, **kwargs)
         
-        self._restore_geometry = restore_geometry
+        self._geometry_store = geometry_store
         self._geometry_restored = False
     
     def restore_window_geometry(self):
         """
-        Restore window geometry from app_info_cache.
+        Restore window geometry from the geometry store.
         Call this after setup_ui() to ensure the window has its default size first.
         """
         if self._geometry_restored:
             return  # Already restored
             
         try:
-            from refacdir.utils.app_info_cache import app_info_cache
-            
-            position_data = app_info_cache.get_display_position()
+            store = self._geometry_store
+            position_data = store.get_display_position() if store is not None else None
             
             if position_data and position_data.is_valid():
                 x = position_data.x
@@ -736,7 +738,7 @@ class SmartMainWindow(QMainWindow):
                 if position_valid:
                     # Restore both position and size
                     self.setGeometry(QRect(x, y, width, height))
-                    logger.debug(f"Restored window geometry from app_info_cache: {x}, {y}, {width}, {height}")
+                    logger.debug(f"Restored window geometry: {x}, {y}, {width}, {height}")
                     self._geometry_restored = True
                     return
                 else:
@@ -773,24 +775,21 @@ class SmartMainWindow(QMainWindow):
     
     def closeEvent(self, event):
         """Handle window close event - save geometry if enabled"""
-        if self._restore_geometry:
+        if self._geometry_store is not None:
             try:
-                from refacdir.utils.app_info_cache import app_info_cache
-                
-                # Save window position using app_info_cache
-                app_info_cache.set_display_position(self)
+                self._geometry_store.set_display_position(self)
                 
                 # Also save virtual screen info for multi-display validation
                 try:
-                    app_info_cache.set_virtual_screen_info(self)
+                    self._geometry_store.set_virtual_screen_info(self)
                 except Exception as e:
                     logger.debug(f"Could not save virtual screen info: {e}")
                 
                 # Store the cache to disk
-                app_info_cache.store()
+                self._geometry_store.store()
                 
                 geometry = self.geometry()
-                logger.debug(f"Saved window geometry to app_info_cache: {geometry.x()}, {geometry.y()}, {geometry.width()}, {geometry.height()}")
+                logger.debug(f"Saved window geometry: {geometry.x()}, {geometry.y()}, {geometry.width()}, {geometry.height()}")
             except Exception as e:
                 logger.error(f"Error saving window geometry: {e}")
         

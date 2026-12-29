@@ -27,10 +27,10 @@ from typing import Optional
 import yaml as pyyaml
 
 from refacdir.batch import ActionType, BatchArgs
-from refacdir.utils.cache_paths import refacdir_cache_dir
-from refacdir.utils.logger import setup_logger
-from refacdir.utils.translations import LocalizedText, _
-from refacdir.utils.utils import Utils
+from lib.cache_paths import refacdir_cache_dir
+from lib.logger import setup_logger
+from lib.translations import LocalizedText, _
+from lib.utils import Utils
 
 logger = setup_logger("path_replace")
 

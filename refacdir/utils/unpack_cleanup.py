@@ -17,8 +17,8 @@ import shutil
 import sys
 from typing import Optional
 
-from refacdir.utils.app_paths import IS_BUILD, RESOURCE_ROOT
-from refacdir.utils.logger import setup_logger
+from lib.app_paths import IS_BUILD, RESOURCE_ROOT
+from lib.logger import setup_logger
 
 logger = setup_logger("unpack_cleanup")
 

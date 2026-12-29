@@ -3,9 +3,9 @@ import os
 import re
 import sys
 from refacdir.filename_ops import FilenameMappingDefinition
-from refacdir.utils.logger import setup_logger
-from refacdir.utils.translations import LocalizedText, _
-from refacdir.utils.utils import Utils
+from lib.logger import setup_logger
+from lib.translations import LocalizedText, _
+from lib.utils import Utils
 
 # Set up logger for file renamer
 logger = setup_logger('file_renamer')

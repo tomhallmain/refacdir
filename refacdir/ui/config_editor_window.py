@@ -23,10 +23,10 @@ from PySide6.QtWidgets import (
 
 from refacdir.batch import ActionType, BatchArgs
 from refacdir.config import Config
-from refacdir.lib.multi_display import SmartWindow
-from refacdir.utils.translations import _
+from lib.multi_display import SmartWindow
+from lib.translations import _
 
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 from .config_action_dialogs import create_action_dialog
 from .llm_settings_dialog import LLMSettingsDialog
 

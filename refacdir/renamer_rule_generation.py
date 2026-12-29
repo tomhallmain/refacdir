@@ -3,7 +3,7 @@ import re
 import fnmatch
 from collections import Counter, defaultdict
 
-from refacdir.utils.translations import LocalizedText
+from lib.translations import LocalizedText
 
 
 _SEPARATOR_RE = re.compile(r"[_\-\s]+")

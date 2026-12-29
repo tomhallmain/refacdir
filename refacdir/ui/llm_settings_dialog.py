@@ -26,10 +26,10 @@ from extensions.llm.settings import (
     DEFAULT_BASE_URLS,
 )
 from refacdir.config import config
-from refacdir.lib.multi_display import SmartDialog
+from lib.multi_display import SmartDialog
 from refacdir.llm.api_key import get_api_key, set_api_key
 from refacdir.llm.settings import DEFAULT_OLLAMA_MODEL, llm_settings_from_config, server_id
-from refacdir.utils.translations import _
+from lib.translations import _
 
 _DEFAULTS = {
     "llm_backend": BACKEND_OLLAMA,

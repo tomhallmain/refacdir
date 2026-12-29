@@ -23,7 +23,7 @@ import threading
 import traceback
 from typing import Any, Callable, Optional, Sequence
 
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 
 logger = setup_logger("background_runner")
 

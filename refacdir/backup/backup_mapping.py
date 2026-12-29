@@ -8,9 +8,9 @@ from .backup_source_data import BackupSourceData
 from .backup_state import BackupState
 from .hash_manager import HashManager
 from .safe_file_ops import SafeFileOps
-from refacdir.utils.cache_paths import refacdir_cache_dir
-from refacdir.utils.logger import setup_logger
-from refacdir.utils.translations import LocalizedText, _
+from lib.cache_paths import refacdir_cache_dir
+from lib.logger import setup_logger
+from lib.translations import LocalizedText, _
 
 # Set up logger for backup mapping
 logger = setup_logger('backup_mapping')

@@ -2,7 +2,7 @@
 
 import os
 
-from refacdir.utils.app_paths import user_cache_dir
+from lib.app_paths import user_cache_dir
 
 
 def refacdir_cache_dir() -> str:

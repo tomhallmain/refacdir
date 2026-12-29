@@ -15,14 +15,14 @@ from PySide6.QtGui import QFont, QPalette, QColor
 from refacdir.batch import BatchArgs
 from refacdir.cli import run_batch
 from refacdir.config import config as _config
-from refacdir.job_queue import JobQueue
-from refacdir.lib.multi_display import SmartMainWindow
-from refacdir.running_tasks_registry import start_thread, periodic, RecurringActionConfig
+from lib.job_queue import JobQueue
+from lib.multi_display import SmartMainWindow
+from lib.running_tasks_registry import start_thread, periodic, RecurringActionConfig
 from refacdir.server.refacdir_server import RefacDirServer
 from refacdir.utils.app_info_cache import app_info_cache
-from refacdir.utils.logger import setup_logger
-from refacdir.utils.translations import _, localized_str
-from refacdir.utils.utils import Utils
+from lib.logger import setup_logger
+from lib.translations import _, localized_str
+from lib.utils import Utils
 from refacdir.ui import (
     AppActions,
     ThemeManager,
@@ -71,12 +71,12 @@ class MainWindow(FramelessWindowMixin, SmartMainWindow):
     mcp_call_signal = Signal(object)
     # A build's startup check found its source checkout has changed; carries the detail.
     source_drift_signal = Signal(str)
-    # Emitted once the window has accepted its close; __main__ quits the app on it.
+    # Emitted once the window has accepted its close; refacdir/app.py quits the app on it.
     closed_signal = Signal()
     
     def __init__(self):
         # Initialize SmartMainWindow with geometry persistence using app_info_cache
-        super().__init__(restore_geometry=True)
+        super().__init__(geometry_store=app_info_cache)
         
         # Set up frameless window with custom title bar
         self.setup_frameless_window(title=_("RefacDir"))
@@ -139,7 +139,7 @@ class MainWindow(FramelessWindowMixin, SmartMainWindow):
         self.restore_ui_settings()
         
         # Restore window geometry after UI is set up
-        if self._restore_geometry:
+        if self._geometry_store is not None:
             self.restore_window_geometry()
         
     def setup_ui(self):

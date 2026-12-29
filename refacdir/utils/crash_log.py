@@ -13,7 +13,7 @@ import faulthandler
 import os
 import time
 
-from refacdir.utils.app_paths import user_logs_dir
+from lib.app_paths import user_logs_dir
 from refacdir.utils.version import describe
 
 # Not refacdir_<date>.log: the logger deletes old files matching that pattern.

@@ -12,7 +12,7 @@ import threading
 from typing import Optional, Tuple
 
 from refacdir.utils.constants import AppInfo
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 
 logger = setup_logger("llm_api_key")
 
@@ -25,7 +25,7 @@ _cached: Optional[Tuple[str, str]] = None
 
 
 def _read_store() -> Tuple[str, str]:
-    from refacdir.utils.encryptor import retrieve_encrypted_password
+    from lib.encryptor import retrieve_encrypted_password
 
     stored = retrieve_encrypted_password(AppInfo.SERVICE_NAME, AppInfo.APP_IDENTIFIER, _PASSWORD_ID)
     if not stored:
@@ -53,7 +53,7 @@ def set_api_key(server: str, key: str) -> bool:
     """Store *key* for *server*, replacing any stored key; an empty *key*
     deletes it. False if the store could not be written."""
     global _cached
-    from refacdir.utils.encryptor import delete_stored_password, store_encrypted_password
+    from lib.encryptor import delete_stored_password, store_encrypted_password
 
     key = key.strip()
     with _lock:

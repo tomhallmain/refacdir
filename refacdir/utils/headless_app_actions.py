@@ -25,7 +25,7 @@ import copy
 from typing import Any, Callable, Dict, Optional
 
 from refacdir.utils.app_actions import AppActions
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 
 logger = setup_logger("headless_app_actions")
 

@@ -8,7 +8,7 @@ prompt += "When you are done, please also provide me with a context object detai
 
 import json
 import os
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 
 # Set up logger for project refactoring
 logger = setup_logger('project_refactoring')

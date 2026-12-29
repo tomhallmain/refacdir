@@ -1,7 +1,7 @@
 import asyncio
 import functools
 import threading
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 
 # Set up logger for running tasks registry
 logger = setup_logger('running_tasks')

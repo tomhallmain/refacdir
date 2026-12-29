@@ -31,7 +31,7 @@ from typing import Any, Callable, Dict, Optional
 from refacdir.batch import ActionType
 from refacdir.llm.validation import construct_for_action_type, require_supported
 from refacdir.trash_remover import format_size
-from refacdir.utils.translations import _, as_localized_text
+from lib.translations import _, as_localized_text
 
 
 @dataclass

@@ -8,7 +8,7 @@ than the small settings ``AppInfoCache`` holds, and re-encrypting/rewriting
 that whole blob on every save would slow down unrelated UI settings
 persistence. It's still encrypted, though — filenames can incidentally carry
 sensitive information — via the same symmetric passphrase-based encryptor
-used elsewhere in ``refacdir.utils.encryptor``, keyed off the same
+used elsewhere in ``lib.encryptor``, keyed off the same
 (service, app identifier) pair as ``AppInfoCache``. Flushed explicitly rather
 than on every write (batch renamer scans can test thousands of files per run).
 """
@@ -18,14 +18,14 @@ import json
 import os
 import threading
 
-from refacdir.utils.cache_paths import refacdir_cache_dir
+from lib.cache_paths import refacdir_cache_dir
 from refacdir.utils.constants import AppInfo
-from refacdir.utils.encryptor import (
+from lib.encryptor import (
     PassphraseManager,
     symmetric_decrypt_data_from_file,
     symmetric_encrypt_data_to_file,
 )
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 
 logger = setup_logger("persistent_pattern_cache")
 

@@ -11,7 +11,7 @@ from typing import Callable, Dict, Iterable, Iterator, Optional
 
 from extensions.llm.cancel import CancelToken
 from extensions.llm.errors import LLMGenerationCancelled, LLMResponseException, LLMUnavailable
-from refacdir.utils.translations import _
+from lib.translations import _
 
 # Error bodies are cut to this length in exception messages.
 MAX_ERROR_BODY_CHARS = 500

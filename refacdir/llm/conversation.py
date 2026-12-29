@@ -29,7 +29,7 @@ from refacdir.llm.client import LLM, LLMResponseException, LLMUnavailable
 from refacdir.llm.config_schema import get_full_schema_description
 from refacdir.llm.safety import apply_safety_defaults
 from refacdir.llm.validation import ValidationResult, validate_action
-from refacdir.utils.translations import LocalizedText, as_localized_text, localized_str
+from lib.translations import LocalizedText, as_localized_text, localized_str
 
 DEFAULT_MAX_ATTEMPTS = 3
 

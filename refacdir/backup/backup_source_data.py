@@ -30,7 +30,7 @@ import shutil
 from collections import defaultdict
 from typing import Dict, List, Optional, Tuple, Any, Set
 import zlib
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 
 # Set up logger for backup source data
 logger = setup_logger('backup_source_data')

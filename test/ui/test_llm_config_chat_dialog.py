@@ -19,7 +19,7 @@ from refacdir.batch import ActionType
 from refacdir.llm.validation import ValidationResult
 from refacdir.llm.conversation import DraftResult
 from refacdir.llm.preview import PreviewResult
-from refacdir.utils.translations import _
+from lib.translations import _
 import refacdir.ui.llm_config_chat_dialog as llm_config_chat_dialog
 from refacdir.ui.llm_config_chat_dialog import LLMConfigChatDialog
 

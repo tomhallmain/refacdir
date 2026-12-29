@@ -10,7 +10,7 @@ from unittest.mock import patch
 from refacdir.backup.backup_manager import BackupManager
 from refacdir.backup.backup_mapping import BackupMapping, BackupMode, BackupTransaction, FileMode, HashMode
 from refacdir.backup.backup_source_data import BackupSourceData
-from refacdir.utils.translations import _
+from lib.translations import _
 from .test_backup_helper import create_test_structure, compare_directories, clean_test_dirs
 
 # Test directory structure

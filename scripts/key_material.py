@@ -9,7 +9,7 @@ anything that contains a key.
 ``backup`` writes a full copy, passphrase included, for the cases automatic
 backup cannot cover: seeding a new machine, or capturing state before a
 change. Routine backups happen on their own whenever the key store is
-written (AUTO_BACKUP_KEY_STORE in refacdir/utils/encryptor.py).
+written (AUTO_BACKUP_KEY_STORE in lib/encryptor.py).
 
 Usage:
   python scripts/key_material.py                       # status
@@ -32,7 +32,7 @@ REPO_ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from refacdir.utils.constants import AppInfo  # noqa: E402
-from refacdir.utils.encryptor import (  # noqa: E402
+from lib.encryptor import (  # noqa: E402
     AUTO_BACKUP_KEY_STORE,
     ENCRYPTOR_TYPE_KEY,
     KEY_BACKUP_DIR_ENV_VAR,
@@ -211,7 +211,7 @@ def cmd_backup(args: argparse.Namespace) -> int:
             print(f"  {path}")
         print(
             "\nEach contains the keychain passphrase in the clear. Restore with:\n"
-            "  from refacdir.utils.encryptor import import_key_material\n"
+            "  from lib.encryptor import import_key_material\n"
             "  import_key_material(json.load(open(<path>)))"
         )
     return 0

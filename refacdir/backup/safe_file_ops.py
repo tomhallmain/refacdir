@@ -5,7 +5,7 @@ import tempfile
 import datetime
 import sys
 from typing import Optional, Tuple
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 
 if sys.platform == "win32":
     import win32file

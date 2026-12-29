@@ -75,7 +75,7 @@ def test_empty_api_key_deletes_the_stored_one():
 
 
 def test_unreadable_stored_key_counts_as_none(monkeypatch):
-    monkeypatch.setattr("refacdir.utils.encryptor.retrieve_encrypted_password", lambda *_args: "not json")
+    monkeypatch.setattr("lib.encryptor.retrieve_encrypted_password", lambda *_args: "not json")
     assert api_key_module.get_api_key("server") == ""
 
 

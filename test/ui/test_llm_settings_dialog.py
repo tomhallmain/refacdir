@@ -11,7 +11,7 @@ from extensions.llm import HealthStatus
 from refacdir.batch import ActionType
 from refacdir.config import Config
 from refacdir.llm.api_key import get_api_key, set_api_key
-from refacdir.utils.translations import _
+from lib.translations import _
 from refacdir.ui.config_editor_window import ConfigEditorWindow
 from refacdir.ui.llm_config_chat_dialog import LLMConfigChatDialog
 from refacdir.ui.llm_settings_dialog import LLMSettingsDialog, server_lists_model

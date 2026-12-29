@@ -8,7 +8,7 @@ import keyring
 
 from refacdir.utils.app_info_cache import AppInfoCache
 from refacdir.utils.constants import AppInfo
-from refacdir.utils.encryptor import KEY_STORE_DIR_ENV_VAR, PassphraseManager, key_store_path
+from lib.encryptor import KEY_STORE_DIR_ENV_VAR, PassphraseManager, key_store_path
 
 
 def test_keyring_backend_is_per_test_in_memory(isolated_keyring):

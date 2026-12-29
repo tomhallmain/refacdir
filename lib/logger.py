@@ -6,7 +6,7 @@ import glob
 from datetime import datetime, timedelta
 from typing import List
 
-from refacdir.utils.app_paths import user_logs_dir
+from lib.app_paths import user_logs_dir
 
 # Global variable to track if the root logger has been configured
 _root_logger_configured = False

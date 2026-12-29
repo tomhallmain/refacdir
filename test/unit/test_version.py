@@ -4,7 +4,8 @@ import json
 
 import pytest
 
-from refacdir.utils import app_paths, version
+from lib import app_paths
+from refacdir.utils import version
 
 
 @pytest.fixture

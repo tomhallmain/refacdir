@@ -1,9 +1,9 @@
 import glob
 import os
 
-from refacdir.utils.utils import MissingDirectoryError, Utils
-from refacdir.utils.logger import setup_logger
-from refacdir.utils.translations import LocalizedText, _
+from lib.utils import MissingDirectoryError, Utils
+from lib.logger import setup_logger
+from lib.translations import LocalizedText, _
 
 # Set up logger for directory observer
 logger = setup_logger('directory_observer')

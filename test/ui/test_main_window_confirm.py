@@ -8,7 +8,7 @@ import pytest
 from PySide6.QtWidgets import QMessageBox
 
 from refacdir.ui import main_window as main_window_module
-from refacdir.utils.translations import _
+from lib.translations import _
 
 pytestmark = pytest.mark.ui
 

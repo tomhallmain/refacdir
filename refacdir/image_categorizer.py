@@ -3,9 +3,9 @@ import sys
 
 from refacdir.config import config
 from refacdir.utils.confirm import confirm_action
-from refacdir.utils.translations import LocalizedText, _
-from refacdir.utils.utils import MissingDirectoryError, Utils
-from refacdir.utils.logger import setup_logger
+from lib.translations import LocalizedText, _
+from lib.utils import MissingDirectoryError, Utils
+from lib.logger import setup_logger
 
 # Set up logger for image categorizer
 logger = setup_logger('image_categorizer')

@@ -10,13 +10,13 @@ from pathlib import Path
 
 import pytest
 
-from refacdir.utils.app_paths import IS_BUILD
+from lib.app_paths import IS_BUILD
 
 pytestmark = pytest.mark.skipif(IS_BUILD, reason="a compiled build has no source files to read")
 
 _ROOT = Path(__file__).resolve().parents[2]
 _PACKAGE = _ROOT / "extensions" / "llm"
-_ALLOWED_MODULES = {"refacdir.utils.logger", "refacdir.utils.translations"}
+_ALLOWED_MODULES = {"lib.logger", "lib.translations"}
 
 
 def _imported_modules(path):

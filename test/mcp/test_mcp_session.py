@@ -12,8 +12,8 @@ import pytest
 import yaml
 
 from refacdir.config import Config
-from refacdir.job_queue import JobQueue
-from refacdir.ui.mcp_session_qt import JOB_OPERATION_SAMPLE, QtMainWindowMCPSession
+from lib.job_queue import JobQueue
+from refacdir.ui.mcp_session import JOB_OPERATION_SAMPLE, QtMainWindowMCPSession
 
 
 class FakeCheckbox:

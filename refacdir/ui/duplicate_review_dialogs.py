@@ -10,8 +10,8 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import Qt
 
-from refacdir.lib.multi_display import SmartDialog
-from refacdir.utils.translations import _
+from lib.multi_display import SmartDialog
+from lib.translations import _
 
 
 class DuplicateDetailsDialog(SmartDialog):

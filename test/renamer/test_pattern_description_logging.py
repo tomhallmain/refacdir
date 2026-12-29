@@ -11,7 +11,7 @@ when present.
 """
 
 from refacdir.filename_ops import FilenameMappingDefinition
-from refacdir.utils.utils import Utils
+from lib.utils import Utils
 
 
 # ---------------------------------------------------------------------------

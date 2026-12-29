@@ -4,10 +4,9 @@ Per-user data sits in one app data dir, ``%LOCALAPPDATA%\\refacdir`` on Windows
 and ``~/.local/share/refacdir`` elsewhere (``REFACDIR_APP_DATA_DIR`` overrides
 it), holding ``configs/``, ``cache/`` and ``logs/``. ``configs/`` sits directly
 under it so ``configs/<name>.yaml`` keys joined onto ``BatchJob.BASE_DIR`` reach
-``Config.configs_dir()``. Bundled read-only files resolve through ``resource_path``,
-those inside the package through ``package_path``.
+``Config.configs_dir()``. Bundled read-only files resolve through ``resource_path``.
 Files at the legacy repo locations move in when each dir is first resolved,
-never overwriting, and not under the override. No ``refacdir`` imports at load
+never overwriting, and not under the override. No first-party imports at load
 time: the logger resolves its directory here.
 """
 
@@ -23,9 +22,7 @@ IS_BUILD = "__compiled__" in globals()
 
 # The repo checkout, or the folder a compiled build runs from; the build
 # places bundled files at the same relative paths.
-RESOURCE_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-# The refacdir package folder.
-PACKAGE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESOURCE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Where earlier versions wrote user files. Nothing is found there in a build.
 REPO_ROOT = RESOURCE_ROOT
 # Tracked templates for config.json and the YAML action configs.
@@ -49,11 +46,6 @@ _migrated = set()
 def resource_path(*parts: str) -> str:
     """Absolute path of a bundled, read-only file: locale, examples, tests."""
     return os.path.join(RESOURCE_ROOT, *parts)
-
-
-def package_path(*parts: str) -> str:
-    """Absolute path of a read-only file inside the package, such as the icon."""
-    return os.path.join(PACKAGE_ROOT, *parts)
 
 
 def app_data_dir() -> str:
@@ -117,7 +109,7 @@ def _migrate_once(kind: str, target_dir: str, sources: list) -> None:
         return
 
     # Imported here: the logger resolves its directory through this module.
-    from refacdir.utils.logger import setup_logger
+    from lib.logger import setup_logger
     logger = setup_logger("app_paths")
 
     for src in sorted(sources):

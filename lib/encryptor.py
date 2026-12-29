@@ -15,7 +15,7 @@ from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 import keyring
 
-from refacdir.utils.app_paths import resource_path
+from lib.app_paths import resource_path
 
 # Same flag as AppInfoCache: pytest sets it so imports (e.g. batch → duplicate_remover)
 # do not load liboqs or touch persisted cache. Unset in the environment for full crypto.
@@ -87,7 +87,7 @@ def _host_util(method_name: str):
     method later, and so tests can substitute one.
     """
     try:
-        from refacdir.utils.utils import Utils
+        from lib.utils import Utils
         return getattr(Utils, method_name)
     except (ImportError, AttributeError):
         return None

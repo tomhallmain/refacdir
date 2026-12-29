@@ -5,7 +5,7 @@ import mimetypes
 import os
 import re
 import sys
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 
 # Set up logger for tag gathering
 logger = setup_logger('gather_tags')

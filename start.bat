@@ -1,2 +1,2 @@
 CALL TITLE RefacDir
-python %~dp0\app_qt.py
+python %~dp0\app.py

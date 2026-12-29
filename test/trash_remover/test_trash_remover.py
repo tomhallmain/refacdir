@@ -77,7 +77,7 @@ def test_symlink_is_removed_and_its_target_kept(tmp_path):
 
 
 def test_protected_directories_are_refused_at_construction(tmp_path):
-    from refacdir.utils.app_paths import app_data_dir
+    from lib.app_paths import app_data_dir
 
     home = os.path.expanduser("~")
     root = os.path.abspath(os.sep)

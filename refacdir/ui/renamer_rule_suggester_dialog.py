@@ -16,8 +16,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from refacdir.lib.multi_display import SmartDialog
-from refacdir.utils.translations import _, localized_str
+from lib.multi_display import SmartDialog
+from lib.translations import _, localized_str
 
 from refacdir.renamer_rule_generation import common_pattern_presets, suggest_renamer_rules
 

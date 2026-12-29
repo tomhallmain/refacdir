@@ -1,8 +1,8 @@
 import threading
 import uuid
 
-from refacdir.utils.logger import setup_logger
-from refacdir.utils.translations import LocalizedText
+from lib.logger import setup_logger
+from lib.translations import LocalizedText
 
 # Set up logger for job queue
 logger = setup_logger('job_queue')

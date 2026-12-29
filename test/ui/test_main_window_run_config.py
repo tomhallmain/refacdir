@@ -7,7 +7,7 @@ from PySide6.QtCore import QEvent, Qt
 from PySide6.QtGui import QKeyEvent
 
 from refacdir.ui import main_window as main_window_module
-from refacdir.utils.translations import _
+from lib.translations import _
 
 pytestmark = pytest.mark.ui
 

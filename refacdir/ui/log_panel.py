@@ -1,7 +1,7 @@
 """A live view of the app's log in the main window.
 
 ``LogPanel.attach`` adds one more handler to the root logger, beside the file
-and console handlers ``refacdir/utils/logger.py`` installs; those are left as
+and console handlers ``lib/logger.py`` installs; those are left as
 they are, so the log file is written exactly as without the panel.
 
 Records arrive on any thread (a batch runs on a background thread). The
@@ -26,8 +26,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from refacdir.utils.logger import setup_logger
-from refacdir.utils.translations import _
+from lib.logger import setup_logger
+from lib.translations import _
 
 # Configures the root logger's file and console handlers before attach() can
 # add a handler there: _configure_root_logger skips its setup when the root

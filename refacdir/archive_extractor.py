@@ -38,10 +38,10 @@ import unicodedata
 import zipfile
 
 from refacdir.backup.backup_mapping import remove_file
-from refacdir.utils.logger import setup_logger
+from lib.logger import setup_logger
 from refacdir.utils.confirm import confirm_action
-from refacdir.utils.translations import LocalizedText, _
-from refacdir.utils.utils import Utils
+from lib.translations import LocalizedText, _
+from lib.utils import Utils
 
 logger = setup_logger("archive_extractor")
 

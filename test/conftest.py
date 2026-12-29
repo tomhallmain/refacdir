@@ -146,7 +146,7 @@ def isolated_keyring(monkeypatch, tmp_path):
     per (service, app) for the life of the process, so that cache is cleared
     on both sides of each test.
     """
-    import refacdir.utils.encryptor as encryptor_module
+    import lib.encryptor as encryptor_module
 
     monkeypatch.setenv(encryptor_module.KEY_STORE_DIR_ENV_VAR, str(tmp_path / "key_store"))
     monkeypatch.setenv(encryptor_module.KEY_BACKUP_DIR_ENV_VAR, str(tmp_path / "key_backup"))

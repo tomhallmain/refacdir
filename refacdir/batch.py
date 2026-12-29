@@ -16,10 +16,10 @@ from refacdir.image_categorizer import ImageCategorizer
 from refacdir.named_subdir_collector import NamedSubdirCollector
 from refacdir.trash_remover import TrashRemover
 from refacdir import user_search_funcs
-from refacdir.utils.app_paths import app_data_dir
-from refacdir.utils.translations import LocalizedText, _, localized_str
-from refacdir.utils.utils import Utils
-from refacdir.utils.logger import setup_logger
+from lib.app_paths import app_data_dir
+from lib.translations import LocalizedText, _, localized_str
+from lib.utils import Utils
+from lib.logger import setup_logger
 
 # Set up logger for batch operations
 logger = setup_logger('batch')

@@ -9,8 +9,8 @@ console has nothing to read from.
 import sys
 from typing import Optional
 
-from refacdir.utils.logger import setup_logger
-from refacdir.utils.translations import _
+from lib.logger import setup_logger
+from lib.translations import _
 
 logger = setup_logger("confirm")
 

@@ -2,7 +2,8 @@
 
 import pytest
 
-from refacdir.utils import app_paths, build_maintenance, unpack_cleanup, version
+from lib import app_paths
+from refacdir.utils import build_maintenance, unpack_cleanup, version
 
 
 @pytest.fixture

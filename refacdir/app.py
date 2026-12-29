@@ -10,10 +10,11 @@ from PySide6.QtWidgets import QApplication
 
 from refacdir.ui.main_window import MainWindow
 from refacdir.ui.qt_message_log import install_qt_message_handler, qt_message_reaches_logging
-from refacdir.utils.app_paths import package_path, resource_path
+from lib.app_paths import resource_path
 from refacdir.utils.build_maintenance import start_build_maintenance
 from refacdir.utils.crash_log import enable_fault_log
-from refacdir.utils.logger import setup_logger
+from refacdir.utils.package_files import package_path
+from lib.logger import setup_logger
 from refacdir.utils.unpack_cleanup import UNPACK_DIR_PREFIX
 from refacdir.utils.version import describe
 
@@ -34,7 +35,7 @@ def _start_mcp_server(window):
     reference would go on answering for something that no longer exists.
     """
     from refacdir.server.mcp_server import MCPServerExtension
-    from refacdir.ui.mcp_session_qt import QtMainWindowMCPSession
+    from refacdir.ui.mcp_session import QtMainWindowMCPSession
 
     def resolve_session():
         return QtMainWindowMCPSession(window) if window is not None else None
