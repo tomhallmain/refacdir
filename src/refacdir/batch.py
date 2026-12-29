@@ -670,7 +670,10 @@ class BatchJob:
         Required keys:
           - ``name`` (str): group label, used in logs/history.
           - ``function`` (str): one of "rename_by_ctime", "rename_by_mtime",
-            "move_files".
+            "rename_by_name_hash", "move_files". "rename_by_name_hash"
+            shortens a name to its start plus a hash of the whole name, e.g.
+            "Invoice_Miller_3f9a1c07be.pdf"; the same name always gives the
+            same result.
           - ``mappings`` (list): pattern rules — see
             ``FilenameMappingDefinition.construct_mappings`` for their shape.
           - ``locations`` (list): one or more location entries — see
@@ -689,7 +692,10 @@ class BatchJob:
             false, the whole group is skipped before construction.
         """
         name = yaml_dict["name"]
-        mappings = FilenameMappingDefinition.construct_mappings(yaml_dict["mappings"])
+        mappings = FilenameMappingDefinition.construct_mappings(
+            yaml_dict["mappings"],
+            tag_optional=BatchRenamer.rename_tag_is_optional(yaml_dict.get("function")),
+        )
         locations = [Location.construct(location) for location in yaml_dict["locations"]]
         renamer_function = yaml_dict["function"]
         test = Utils.get_from_dict(yaml_dict, "test", self.test)

@@ -1,8 +1,10 @@
 import glob
+import hashlib
 import os
 import re
 import sys
-from refacdir.filename_ops import FilenameMappingDefinition
+from refacdir.filename_ops import FilenameMappingDefinition, _strip_parenthetical_index
+from refacdir.search_funcs import RENAMED_STEM_LENGTH
 from refacdir.utils.confirm import ask_yes_no
 from lib.logger import setup_logger
 from lib.translations import LocalizedText, _
@@ -35,6 +37,39 @@ def alpha_basename_part(basename):
     file_basename = basename[last_slash_index+1:]
     alpha_str = find_alpha_substring(file_basename)
     return "" if alpha_str == "" else "_" + alpha_str
+
+_NAME_HASH_LENGTH = 10
+_COLLISION_INDEX_LENGTH = len(" (99)")
+_NAME_HASH_REGEX = re.compile(r"(?:^|_)[0-9a-f]{%d}$" % _NAME_HASH_LENGTH)
+
+
+def hashed_name(basename, prefix=""):
+    """
+    ``prefix`` + the start of the name + "_" + a hash of the whole name + extension.
+
+    The result depends only on the name, so a file downloaded again gets the
+    name its first copy got. A download index such as " (1)" is not part of the
+    name. A name already in this form is returned unchanged.
+    """
+    stem, extension = os.path.splitext(_strip_parenthetical_index(basename))
+    max_length = RENAMED_STEM_LENGTH - _COLLISION_INDEX_LENGTH
+    if (stem.startswith(prefix) and _NAME_HASH_REGEX.search(stem)
+            and Utils.path_length(stem) <= max_length):
+        return basename
+
+    room = max(0, max_length - _NAME_HASH_LENGTH - 1 - Utils.path_length(prefix))
+    start = stem
+    while Utils.path_length(start) > room:
+        start = start[:-1]
+    if len(start) < len(stem) and stem[len(start)].isalnum():
+        # Cut inside a word: go back to the last separator unless that costs over half.
+        separators = [match.start() for match in re.finditer(r"[\W_]", start)]
+        if separators and separators[-1] >= room / 2:
+            start = start[:separators[-1]]
+    start = start.rstrip(" ._-")
+    digest = hashlib.sha256(stem.encode("utf-8", "surrogatepass")).hexdigest()[:_NAME_HASH_LENGTH]
+    return prefix + (start + "_" if start else "") + digest + extension
+
 
 class FileRenamer:
     TIMESTAMP_REGEX = r'_(\d{17})(?=_|$)'
@@ -263,6 +298,44 @@ class FileRenamer:
         """
         self.rename_by_func(glob_exp, rename_base, recursive=recursive, rename_func=self.os_stat_rename_func("st_mtime", rename_base), filenames=filenames)
 
+    def rename_by_name_hash(self, glob_exp, rename_base, recursive=False, filenames=None):
+        """
+        Rename all files matching given glob expression to a short name made by
+        hashed_name. If that name is taken, " (1)", " (2)" ... is added, the form
+        DuplicateRemover treats as the same name.
+        """
+        if os.getcwd() != self.root:
+            os.chdir(self.root)
+        if filenames is None:
+            filenames = self.find_matches(glob_exp, recursive=recursive)
+
+        count = 0
+        failures = []
+        taken = set()  # so that a test run, which renames nothing, shows the same names
+        for filename in filenames:
+            directory, basename = os.path.split(filename)
+            new_name = hashed_name(basename, rename_base)
+            if new_name == basename:
+                continue
+            stem, extension = os.path.splitext(new_name)
+            index = 0
+            while True:
+                candidate = f"{stem} ({index}){extension}" if index else new_name
+                target = os.path.join(directory, candidate)
+                index += 1
+                # Checked here because os.rename replaces an existing file on Linux and macOS.
+                if os.path.normcase(target) in taken or os.path.lexists(Utils.long_path(target)):
+                    continue
+                try:
+                    count = self.rename_file(filename, candidate, count, None, failures)
+                except FileExistsError:
+                    continue
+                taken.add(os.path.normcase(target))
+                break
+        if self.log_changes:
+            self.print_summary(count, "name hash", glob_exp, rename_base, recursive)
+        self.print_failures(failures)
+
     def move_files(self, glob_exp, target_dir, recursive=False, make_dirs=False, filenames=None):
         """
         Move all files matching given glob expression to target directory
@@ -333,6 +406,18 @@ class FileRenamer:
         for pattern in mappings:
             filenames = scanned[pattern] if scanned is not None else None
             self.rename_by_ctime(pattern, mappings[pattern], recursive=recursive, filenames=filenames)
+
+    def batch_rename_by_name_hash(self, mappings={}, recursive=False, make_dirs=False, scanned=None):
+        """
+        Provide a dictionary of str mappings between glob expressions and name prefixes.
+
+        ``scanned``, if given, is a pre-computed {pattern: [filenames]} from a prior
+        ``scan_mappings`` call — pass it through to skip re-scanning per pattern.
+        """
+        self.log_pre_change(mappings)
+        for pattern in mappings:
+            filenames = scanned[pattern] if scanned is not None else None
+            self.rename_by_name_hash(pattern, mappings[pattern], recursive=recursive, filenames=filenames)
 
     def batch_move_files(self, mappings={}, recursive=False, make_dirs=False, scanned=None):
         """

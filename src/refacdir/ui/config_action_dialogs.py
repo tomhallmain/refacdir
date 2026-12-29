@@ -24,6 +24,7 @@ from PySide6.QtWidgets import (
 )
 
 from refacdir.batch import ActionType
+from refacdir.batch_renamer import BatchRenamer
 from lib.multi_display import SmartDialog
 from refacdir.llm.config_schema import supported_action_types
 from refacdir.trash_remover import protected_directory_reason
@@ -422,7 +423,7 @@ class RenamerActionDialog(BaseActionDialog):
 
         self.function_combo = QComboBox()
         self.function_combo.setEditable(True)
-        self.function_combo.addItems(["rename_by_ctime", "move_files"])
+        self.function_combo.addItems(["rename_by_ctime", "rename_by_mtime", "rename_by_name_hash", "move_files"])
         self.detail_form.addRow(_("Function"), self.function_combo)
         self.detail_layout.addLayout(self.detail_form)
 
@@ -642,7 +643,9 @@ class RenamerActionDialog(BaseActionDialog):
         else:
             patterns = patterns_text
 
-        if not rename_tag:
+        if not rename_tag and not BatchRenamer.rename_tag_is_optional(
+            self.function_combo.currentText().strip()
+        ):
             # Blank is only valid when every pattern is a plain literal string:
             # FilenameMappingDefinition.construct_mappings then auto-derives a
             # tag per pattern (see its rename_tag docstring). A "{{...}}"
@@ -728,8 +731,8 @@ class RenamerActionDialog(BaseActionDialog):
         and clicking OK in the suggester dialog — never automatically. Only
         fills ``rename_tag`` (and checks ``chain_parenthetical_indices``) when
         not already set, so it can't clobber something the user already chose;
-        the (mapping-level) function is never touched here, only shown as a
-        hint in the suggester's details pane.
+        the (mapping-level) function applies to every rule, so it is set only for
+        a suggestion that requires one, and only while the mapping has no rules.
         """
         pattern = str(payload.get("search_patterns", "")).strip()
         if not pattern:
@@ -745,6 +748,9 @@ class RenamerActionDialog(BaseActionDialog):
         rename_tag = str(payload.get("rename_tag", "")).strip()
         if rename_tag and not self.rule_tag_edit.text().strip():
             self.rule_tag_edit.setText(rename_tag)
+
+        if payload.get("function") and not self._rules:
+            self.function_combo.setCurrentText(payload["function"])
 
         if payload.get("chain_parenthetical_indices") and not self.rule_chain_check.isChecked():
             self.rule_chain_check.setChecked(True)

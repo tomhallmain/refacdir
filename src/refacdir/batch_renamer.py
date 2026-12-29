@@ -75,6 +75,7 @@ class BatchRenamer:
         "batch_move_files": "move files to target specified in mappings from",
         "batch_rename_by_ctime": "rename files by ctime at",
         "batch_rename_by_mtime": "rename files by mtime at",
+        "batch_rename_by_name_hash": "rename files by name hash at",
     }
 
     def __init__(self, name, mappings, locations, test=True, skip_confirm=False, recursive=True,
@@ -148,6 +149,14 @@ class BatchRenamer:
 
     def rename_by_mtime(self):
         self.execute(_func="batch_rename_by_mtime")
+
+    def rename_by_name_hash(self):
+        self.execute(_func="batch_rename_by_name_hash")
+
+    @staticmethod
+    def rename_tag_is_optional(func):
+        """True if a config's ``function`` makes complete names without a rename_tag."""
+        return func in ("rename_by_name_hash", "batch_rename_by_name_hash")
 
     def scan(self) -> dict:
         """

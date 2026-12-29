@@ -95,15 +95,17 @@ _COMMON_PATTERN_PRESETS = [
     {
         "name": LocalizedText("Path Too Long for Windows"),
         "search_patterns": "{{is_long_path}}",
-        "rename_tag": "long_",
-        "function_hint": "rename_by_ctime",
+        # No rename_tag: the function makes complete names.
+        "function_hint": "rename_by_name_hash",
+        "requires_function": True,
         "reason": LocalizedText(
             "Files whose full path (folders plus filename) is over the 259 characters "
             "Windows allows by default, which many programs cannot open, copy or delete. "
-            "Renaming replaces the original name with the tag and a timestamp, so any "
-            "description in the name is lost. Files in folders so deep that a shorter "
-            "name would not be enough are left alone. Keep the rename_tag to 15 "
-            "characters or fewer."
+            "The new name keeps the start of the original and ends in a hash of the whole "
+            'original name, e.g. "Invoice_Miller_January_3f9a1c07be.pdf". Downloading the '
+            "same file again therefore gives the same name, with an index such as "
+            '" (1)" if the first copy is still there. Files in folders so deep that a '
+            "shorter name would not be enough are left alone and listed in a warning."
         ),
     },
     {

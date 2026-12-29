@@ -12,14 +12,18 @@ import random
 import re
 from collections import Counter
 
+from lib.logger import setup_logger
+from lib.translations import _
 from lib.utils import Utils, WINDOWS_MAX_PATH_LENGTH
 from refacdir.utils.persistent_pattern_cache import persistent_cache
 
+logger = setup_logger("search_funcs")
 
 _VOWELS = frozenset('aeiouAEIOU')
 _HEX_CHARS = frozenset('0123456789abcdefABCDEF')
-# Room for a renamed file's stem: a 17-digit timestamp and a rename_tag of up to 15.
-_RENAMED_STEM_LENGTH = 32
+# Room is_long_path requires for a renamed file's stem; the longest one
+# rename_by_name_hash makes, and a 17-digit timestamp with a rename_tag of up to 23.
+RENAMED_STEM_LENGTH = 40
 
 
 def _get_runs(s):
@@ -77,15 +81,24 @@ def is_long_path(filename, max_length=WINDOWS_MAX_PATH_LENGTH):
     """True if the file's full path is over max_length and renaming the file can fix that.
 
     A relative filename is resolved against the cwd, which is the scan root
-    during a scan. A file whose folder leaves no room for a timestamped name is
-    not matched: it would lose its name and still be over the limit.
+    during a scan. A file whose folder leaves no room for a shortened name is
+    not matched, as it would still be over the limit; a warning names it.
     """
     path = os.path.abspath(filename)
-    if Utils.path_length(path) <= max_length:
+    length = Utils.path_length(path)
+    if length <= max_length:
         return False
     extension = os.path.splitext(path)[1]
-    shortened = os.path.join(os.path.dirname(path), "x" * _RENAMED_STEM_LENGTH + extension)
-    return Utils.path_length(shortened) <= max_length
+    shortened = os.path.join(os.path.dirname(path), "x" * RENAMED_STEM_LENGTH + extension)
+    if Utils.path_length(shortened) <= max_length:
+        return True
+    logger.warning(
+        _("Path too long ({0} characters), and renaming the file cannot shorten it enough. "
+          "Shorten or move its folder ({1} characters): {2}").format(
+            length, Utils.path_length(os.path.dirname(path)), path
+        )
+    )
+    return False
 
 
 @persistent_cache

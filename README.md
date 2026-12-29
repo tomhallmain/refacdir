@@ -13,7 +13,7 @@ Each config file becomes one batch job. Jobs run in order of config file name, a
 ## Actions
 
 - **Duplicate removal**
-- **File renaming and moving**, with the functions `move_files`, `rename_by_ctime` and `rename_by_mtime`
+- **File renaming and moving**, with the functions `move_files`, `rename_by_ctime`, `rename_by_mtime` and `rename_by_name_hash` (a shorter name ending in a hash of the original one)
 - **Directory flattening**: take all files in recursive directories and flatten them into the base directory
 - **Archive extraction**: unpack ZIP files matching a name pattern and merge their contents into one directory
 - **Trash removal**: empty chosen directories, and optionally the system trash

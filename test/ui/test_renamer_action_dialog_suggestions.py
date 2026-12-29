@@ -76,3 +76,29 @@ def test_blank_pattern_is_ignored(qtbot):
     dialog._apply_suggested_rule({"search_patterns": "  "})
 
     assert dialog.rule_search_edit.text() == ""
+
+
+def test_required_function_is_set_and_makes_the_tag_optional(qtbot):
+    dialog = RenamerActionDialog(None, ActionType.RENAMER)
+    qtbot.addWidget(dialog)
+    dialog._rules = []
+
+    dialog._apply_suggested_rule(
+        {"search_patterns": "{{is_long_path}}", "rename_tag": "", "function": "rename_by_name_hash"}
+    )
+
+    assert dialog.function_combo.currentText() == "rename_by_name_hash"
+    assert dialog._build_rule_from_editor() == {"search_patterns": "{{is_long_path}}"}
+
+
+def test_required_function_does_not_change_a_mapping_with_rules(qtbot):
+    dialog = RenamerActionDialog(None, ActionType.RENAMER)
+    qtbot.addWidget(dialog)
+    dialog._rules = [{"search_patterns": "foo", "rename_tag": "foo_"}]
+    before = dialog.function_combo.currentText()
+
+    dialog._apply_suggested_rule(
+        {"search_patterns": "{{is_long_path}}", "rename_tag": "", "function": "rename_by_name_hash"}
+    )
+
+    assert dialog.function_combo.currentText() == before

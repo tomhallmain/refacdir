@@ -36,8 +36,10 @@ def _renamer_missing_rename_tag_errors(action_dict: dict) -> List[str]:
     Filenames" preset). An LLM draft should stay fully explicit rather than
     lean on that auto-derivation, so this enforces ``rename_tag`` as required
     for every mapping rule here, independent of what construct_mappings itself
-    now permits.
+    now permits. A function that needs no tag is exempt.
     """
+    if BatchRenamer.rename_tag_is_optional(action_dict.get("function")):
+        return []
     errors = []
     for rule in action_dict.get("mappings", []) or []:
         if isinstance(rule, dict) and not rule.get("rename_tag"):

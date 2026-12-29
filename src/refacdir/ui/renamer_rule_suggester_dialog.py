@@ -146,6 +146,9 @@ class RenamerRuleSuggesterDialog(SmartDialog):
             "chain_parenthetical_indices": preset.get("chain_parenthetical_indices", False),
             "_source": "preset",
         }
+        requires_function = preset.get("requires_function", False)
+        if requires_function:
+            self._result_rule["function"] = preset["function_hint"]
         not_available = _("n/a")
         lines = [
             _("Reason: {0}").format(localized_str(preset.get("reason", not_available))),
@@ -153,14 +156,24 @@ class RenamerRuleSuggesterDialog(SmartDialog):
         ]
         if preset.get("rename_tag"):
             lines.append(_("Suggested rename_tag: {0}").format(preset["rename_tag"]))
+        elif requires_function:
+            lines.append(_("rename_tag: not needed (if set, it is put in front of the new name)"))
         else:
             lines.append(_("rename_tag: auto-derived per pattern (each literal pattern becomes its own tag)"))
-        lines.append(
-            _(
-                "Suggested function: {0} (set this yourself in the Function dropdown; "
-                "it's not applied automatically)"
-            ).format(preset.get("function_hint", not_available))
-        )
+        if requires_function:
+            lines.append(
+                _(
+                    "Required function: {0} (set automatically if the mapping has no rules yet; "
+                    "otherwise use a separate mapping)"
+                ).format(preset["function_hint"])
+            )
+        else:
+            lines.append(
+                _(
+                    "Suggested function: {0} (set this yourself in the Function dropdown; "
+                    "it's not applied automatically)"
+                ).format(preset.get("function_hint", not_available))
+            )
         if preset.get("chain_parenthetical_indices"):
             lines.append(_('Also matches OS/browser duplicate-download copies, e.g. "R (1).png".'))
         self.details_label.setText("\n".join(lines))

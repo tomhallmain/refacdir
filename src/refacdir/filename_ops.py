@@ -413,7 +413,7 @@ class FilenameMappingDefinition:
         return tag_source.replace("*", "") + "_"
 
     @staticmethod
-    def construct_mappings(mappings_list):
+    def construct_mappings(mappings_list, tag_optional=False):
         """
         Build the {compiled_pattern: rename_tag} dict used by RENAMER and
         DIRECTORY_FLATTENER actions, from a list of mapping-rule dicts.
@@ -433,7 +433,9 @@ class FilenameMappingDefinition:
             "_" (e.g. "maxresdefault" -> "maxresdefault_"). This only works
             for a literal string; a custom matcher function or a "{{...}}"
             templated pattern has no literal text to derive a tag from, so
-            those raise if rename_tag is omitted.
+            those raise if rename_tag is omitted. With the function
+            rename_by_name_hash the tag is always optional: if given, it is
+            put in front of the new name, and none is derived.
           - ``exclude_patterns`` (optional): same pattern syntax as
             search_patterns; files matching any exclude pattern are never
             selected — checked BEFORE the (possibly expensive) include
@@ -495,7 +497,10 @@ class FilenameMappingDefinition:
                 key = FilenameMappingDefinition._wrap_with_exclude_patterns(
                     compiled, exclude_patterns, funcs
                 )
-                mappings[key] = rename_tag or FilenameMappingDefinition._derive_rename_tag(pattern)
+                if rename_tag or tag_optional:
+                    mappings[key] = rename_tag
+                else:
+                    mappings[key] = FilenameMappingDefinition._derive_rename_tag(pattern)
 
             if isinstance(search_pattern, str) or callable(search_pattern):
                 add_key(search_pattern, default_chain)
