@@ -10,15 +10,14 @@ successful draft into its safest dry-run state before it ever
 reaches this dialog, and Apply only ever emits a signal — this dialog never
 touches a config file directly.
 
-Runs the draft + preview work (a real Ollama call can take seconds to
+Runs the draft + preview work (a real LLM call can take seconds to
 minutes) on a background thread, using the same ``threading.Thread`` +
 Qt-signal pattern already used by ``ui/test_results_window.py``, so the UI
 never freezes while waiting on the model. Qt signals are safe to emit from a
 non-GUI thread; the connected slot below still runs on the GUI thread.
 
-Model/endpoint are plain fields on this dialog rather than a new app-wide LLM
-settings object — refacdir has no such settings object yet, and adding one is
-out of scope here.
+The server and model come from config.json, edited in ``LLMSettingsDialog``,
+which this dialog opens.
 """
 
 import json
@@ -29,7 +28,6 @@ from PySide6.QtWidgets import (
     QGroupBox,
     QHBoxLayout,
     QLabel,
-    QLineEdit,
     QMessageBox,
     QPushButton,
     QTextEdit,
@@ -42,10 +40,10 @@ from refacdir.utils.translations import _, localized_str
 
 from refacdir.llm.config_schema import supported_action_types
 from refacdir.llm.conversation import DEFAULT_MAX_ATTEMPTS, draft_action
-from refacdir.llm.client import LLM
+from refacdir.llm.client import LLM, LLMUnavailable
 from refacdir.llm.preview import preview_action
-
-DEFAULT_MODEL_NAME = "deepseek-r1:14b"
+from refacdir.llm.settings import llm_settings_from_config
+from .llm_settings_dialog import LLMSettingsDialog, backend_label
 
 
 class _DraftWorkerSignals(QObject):
@@ -69,7 +67,7 @@ class LLMConfigChatDialog(SmartDialog):
 
     action_drafted = Signal(dict)
 
-    def __init__(self, parent=None, action_type: ActionType = None, default_model: str = DEFAULT_MODEL_NAME):
+    def __init__(self, parent=None, action_type: ActionType = None):
         super().__init__(
             parent=parent,
             position_parent=parent,
@@ -109,14 +107,14 @@ class LLMConfigChatDialog(SmartDialog):
         layout.addWidget(self.description_edit)
 
         model_row = QHBoxLayout()
-        model_row.addWidget(QLabel(_("Model")))
-        self.model_edit = QLineEdit(default_model)
-        model_row.addWidget(self.model_edit, 1)
-        model_row.addWidget(QLabel(_("Endpoint override")))
-        self.endpoint_edit = QLineEdit()
-        self.endpoint_edit.setPlaceholderText(_("blank = default local Ollama endpoint"))
-        model_row.addWidget(self.endpoint_edit, 1)
+        self.server_label = QLabel()
+        self.server_label.setWordWrap(True)
+        model_row.addWidget(self.server_label, 1)
+        self.settings_btn = QPushButton(_("LLM Settings..."))
+        self.settings_btn.clicked.connect(self._on_settings_clicked)
+        model_row.addWidget(self.settings_btn)
         layout.addLayout(model_row)
+        self._update_server_label()
 
         self.draft_btn = QPushButton(_("Draft"))
         self.draft_btn.setEnabled(self._supported)
@@ -155,6 +153,29 @@ class LLMConfigChatDialog(SmartDialog):
         button_row.addWidget(close_btn)
         layout.addLayout(button_row)
 
+    # -- Server -----------------------------------------------------------------
+
+    def _on_settings_clicked(self):
+        LLMSettingsDialog(self).exec()
+        self._update_server_label()
+
+    def _update_server_label(self):
+        try:
+            # The label needs no API key, and reading it is slow.
+            settings = llm_settings_from_config(api_key="")
+        except LLMUnavailable as exc:
+            self.server_label.setText(str(exc))
+            return
+        text = _("Server: {0}, {1}\nModel: {2}").format(
+            backend_label(settings.backend), settings.resolved_base_url,
+            settings.model or _("first model the server lists"),
+        )
+        if settings.is_remote:
+            text += "\n" + _(
+                "This server is on another machine: your description, including any paths in it, is sent there."
+            )
+        self.server_label.setText(text)
+
     # -- Draft ----------------------------------------------------------------
 
     def _on_draft_clicked(self):
@@ -173,29 +194,26 @@ class LLMConfigChatDialog(SmartDialog):
         self.draft_view.clear()
         self.preview_view.clear()
 
-        model_name = self.model_edit.text().strip() or DEFAULT_MODEL_NAME
-        endpoint = self.endpoint_edit.text().strip() or None
         signals = self._signals
 
         def run_worker():
             try:
-                draft_result, preview_result = self._run_draft(description, model_name, endpoint)
+                draft_result, preview_result = self._run_draft(description)
                 signals.finished.emit(draft_result, preview_result)
             except Exception as exc:
                 signals.failed.emit(localized_str(exc))
 
         threading.Thread(target=run_worker, daemon=True).start()
 
-    def _run_draft(self, description: str, model_name: str, endpoint):
+    def _run_draft(self, description: str):
         """
-        The actual draft + preview work (Phases 3-4) — synchronous, no
+        The actual draft + preview work — synchronous, no
         thread/signal involvement, so it's directly testable without any
         threading/timing concerns. Called from a background thread by
         ``_on_draft_clicked``; returns ``(DraftResult, PreviewResult-or-None)``
         or raises.
         """
-        llm = LLM(model_name=model_name, endpoint=endpoint)
-        draft_result = draft_action(description, self._action_type, llm, max_attempts=DEFAULT_MAX_ATTEMPTS)
+        draft_result = draft_action(description, self._action_type, LLM(), max_attempts=DEFAULT_MAX_ATTEMPTS)
         preview_result = None
         if draft_result.success:
             preview_result = preview_action(self._action_type, draft_result.action_dict)

@@ -64,6 +64,9 @@ import keyring
 import keyring.backend
 import keyring.errors
 
+# Imported now, not first inside a fixture: a module that binds ``config`` while
+# it is patched would keep that test's instance for the rest of the session.
+import refacdir.llm.settings  # noqa: F401
 from refacdir.batch import BatchArgs
 from refacdir.filename_ops import FiletypesDefinition, FilenameMappingDefinition
 
@@ -100,6 +103,9 @@ _MINIMAL_TEST_CONFIG_JSON = {
     "server_port": 6001,
     "server_password": "<PASSWORD>",
     "debug": False,
+    # Refuses connections, so a test that forgets to stub the LLM fails at once
+    # and never reaches a server running on the developer's machine.
+    "llm_base_url": "http://127.0.0.1:1",
 }
 
 
@@ -244,6 +250,20 @@ def isolated_app_singletons(tmp_path, monkeypatch):
     repoint_singleton_bindings(monkeypatch, "_config", old_config, config_instance)
 
     yield
+
+
+@pytest.fixture(autouse=True)
+def reset_llm_state(isolated_app_singletons):
+    """Clear the LLM client, its failure counts, health cache and request
+    gates, and the decrypted API key, which live for the whole process."""
+    from refacdir.llm.api_key import forget_cached_api_key
+    from refacdir.llm.settings import clear_llm_client
+
+    clear_llm_client()
+    forget_cached_api_key()
+    yield
+    clear_llm_client()
+    forget_cached_api_key()
 
 
 @pytest.fixture(autouse=True)

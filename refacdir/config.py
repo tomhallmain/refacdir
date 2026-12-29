@@ -52,6 +52,20 @@ class Config:
         # see MCPServerExtension.refuses_to_start().
         self.mcp_server_port = 0
         self.mcp_server_token = ""
+        # The LLM server for drafting actions; the API key is not kept here
+        # (refacdir/llm/api_key.py). Empty URL: the backend's default. Empty
+        # model: refacdir/llm/settings.py picks one.
+        self.llm_backend = "ollama"
+        self.llm_base_url = ""
+        self.llm_model_name = ""
+        self.llm_timeout_seconds = 180.0
+        self.llm_thinking_model = "auto"
+        # Ollama only. 0 and "": the model's and the server's default.
+        self.llm_context_length = 0
+        self.llm_keep_alive = ""
+        # Requests per day to a server on another machine; 0: no limit.
+        self.llm_daily_request_limit = 0
+        self.llm_track_prompts_and_responses = False
 
         self.config_path = config_path if config_path is not None else Config.resolve_config_path()
 
@@ -71,11 +85,15 @@ class Config:
         self.set_values(int, "server_port")
         self.set_values(bool, "debug")
 
-        # Optional, and absent from any config written before MCP support: only
-        # applied when present, so an older config.json does not log a failure
-        # for each one on every startup.
+        # Optional: only applied when present, so a config.json without them
+        # does not log a failure for each one on every startup.
         self.set_present_values(str, "mcp_server_host", "mcp_server_token")
         self.set_present_values(int, "mcp_server_port")
+        self.set_present_values(str, "llm_backend", "llm_base_url", "llm_model_name",
+                                "llm_thinking_model", "llm_keep_alive")
+        self.set_present_values(int, "llm_context_length", "llm_daily_request_limit")
+        self.set_present_values(float, "llm_timeout_seconds")
+        self.set_present_values(bool, "llm_track_prompts_and_responses")
 
         if dict_set and "weidr_loc" in self.dict:
             try:
@@ -124,6 +142,39 @@ class Config:
             except Exception as e:
                 logger.error(str(e))
                 logger.error(f"Failed to set {name} from config.json file. Ensure the value is of the correct type.")
+
+    def save_values(self, values: dict) -> None:
+        """Write *values* to the user's config file and apply them here.
+
+        The file is read again first, so edits made to it since startup are
+        kept. While the bundled example is in use, config.json is created from
+        it. Raises OSError or ValueError, with nothing changed, if the file
+        cannot be read or written.
+        """
+        path = self.config_path
+        if path == Config.EXAMPLE_CONFIG_JSON:
+            path = Config.resolve_config_path()
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if not isinstance(data, dict):
+            raise ValueError(f"{path} does not hold a JSON object")
+        if path == Config.EXAMPLE_CONFIG_JSON:
+            os.makedirs(Config.configs_dir(), exist_ok=True)
+            path = os.path.join(Config.configs_dir(), "config.json")
+        data.update(values)
+        tmp_path = path + ".tmp"
+        try:
+            with open(tmp_path, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=4, ensure_ascii=False)
+            os.replace(tmp_path, path)
+        except (OSError, TypeError):
+            if os.path.exists(tmp_path):
+                os.remove(tmp_path)
+            raise
+        self.config_path = path
+        self.dict = data
+        for name, value in values.items():
+            setattr(self, name, value)
 
     def print_config_settings(self):
         logger.info("Settings active:")

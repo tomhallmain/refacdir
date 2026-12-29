@@ -45,6 +45,8 @@ Start the UI by running `app_qt.py`.
 
 "Replace Paths" changes or removes a directory path in all config files at once, and lists referenced directories that no longer exist.
 
+"Draft with AI..." in an action's dialog drafts a complete action from a description, using a language model. "LLM Settings..." there sets the server: Ollama (the default, `http://127.0.0.1:11434`), a server with an OpenAI-compatible API (Basalt, llama.cpp, LM Studio, vLLM), or Anthropic. The settings are the `llm_*` keys of `config.json`; the API key is kept in the encrypted key store and sent only to the server it was entered for. With a server on another machine, your descriptions, including any paths in them, are sent there. If responses are cut off, raise the context size (`llm_context_length`, Ollama only). `llm_track_prompts_and_responses` writes prompts and responses unencrypted to the cache directory, for troubleshooting.
+
 The UI exits automatically after a period without keyboard or mouse activity (default 30 minutes; configurable under Operation Settings).
 
 # Server

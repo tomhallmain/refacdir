@@ -7,5 +7,14 @@
     "debug": false,
     "mcp_server_host": "localhost",
     "mcp_server_port": 0,
-    "mcp_server_token": ""
+    "mcp_server_token": "",
+    "llm_backend": "ollama",
+    "llm_base_url": "",
+    "llm_model_name": "",
+    "llm_timeout_seconds": 180,
+    "llm_thinking_model": "auto",
+    "llm_context_length": 0,
+    "llm_keep_alive": "",
+    "llm_daily_request_limit": 0,
+    "llm_track_prompts_and_responses": false
 }

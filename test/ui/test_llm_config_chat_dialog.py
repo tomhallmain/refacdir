@@ -114,12 +114,12 @@ def test_run_draft_calls_draft_action_then_preview_action_on_success(qtbot, monk
 
     monkeypatch.setattr(llm_config_chat_dialog, "draft_action", fake_draft_action)
     monkeypatch.setattr(llm_config_chat_dialog, "preview_action", fake_preview_action)
-    monkeypatch.setattr(llm_config_chat_dialog, "LLM", lambda model_name, endpoint: object())
+    monkeypatch.setattr(llm_config_chat_dialog, "LLM", lambda: object())
 
     dialog = LLMConfigChatDialog(action_type=ActionType.RENAMER)
     qtbot.addWidget(dialog)
 
-    draft_result, preview_result = dialog._run_draft("rename my files", "some-model", None)
+    draft_result, preview_result = dialog._run_draft("rename my files")
 
     assert draft_result.success is True
     assert preview_result.summary == "1 file matched"
@@ -133,12 +133,12 @@ def test_run_draft_skips_preview_when_draft_failed(qtbot, monkeypatch):
     monkeypatch.setattr(
         llm_config_chat_dialog, "preview_action", lambda *a, **k: preview_calls.append(1)
     )
-    monkeypatch.setattr(llm_config_chat_dialog, "LLM", lambda model_name, endpoint: object())
+    monkeypatch.setattr(llm_config_chat_dialog, "LLM", lambda: object())
 
     dialog = LLMConfigChatDialog(action_type=ActionType.RENAMER)
     qtbot.addWidget(dialog)
 
-    draft_result, preview_result = dialog._run_draft("rename my files", "some-model", None)
+    draft_result, preview_result = dialog._run_draft("rename my files")
 
     assert draft_result.success is False
     assert preview_result is None
@@ -263,7 +263,7 @@ def test_draft_button_click_runs_worker_thread_and_updates_ui(qtbot, monkeypatch
         "preview_action",
         lambda *a, **k: PreviewResult(action_type=ActionType.RENAMER, available=True, summary="ok"),
     )
-    monkeypatch.setattr(llm_config_chat_dialog, "LLM", lambda model_name, endpoint: object())
+    monkeypatch.setattr(llm_config_chat_dialog, "LLM", lambda: object())
 
     dialog = LLMConfigChatDialog(action_type=ActionType.RENAMER)
     qtbot.addWidget(dialog)

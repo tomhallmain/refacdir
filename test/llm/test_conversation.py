@@ -2,7 +2,7 @@
 Tests for refacdir/llm/conversation.py — the headless draft/validate/
 retry conversation loop.
 
-Uses a FakeLLM stub (queued canned responses) rather than a real Ollama
+Uses a FakeLLM stub (queued canned responses) rather than a real LLM server
 instance, so the retry mechanics are exercised deterministically in CI —
 checking real-model convergence is what conversation.py's own ``__main__``
 script is for instead (see its docstring).
@@ -13,7 +13,7 @@ import json
 import pytest
 
 from refacdir.batch import ActionType
-from refacdir.llm.client import LLMResponseException
+from refacdir.llm.client import LLMResponseException, LLMResult, LLMUnavailable
 from refacdir.llm.conversation import (
     DEFAULT_LANGUAGE,
     SUPPORTED_LANGUAGES,
@@ -21,11 +21,6 @@ from refacdir.llm.conversation import (
 )
 
 _NONEXISTENT_PATH = "/definitely/does/not/exist/anywhere/refacdir-llm-tests"
-
-
-class _FakeResult:
-    def __init__(self, response):
-        self.response = response
 
 
 class FakeLLM:
@@ -44,7 +39,7 @@ class FakeLLM:
         next_response = self._responses.pop(0)
         if isinstance(next_response, Exception):
             raise next_response
-        return _FakeResult(next_response)
+        return next_response if isinstance(next_response, LLMResult) else LLMResult(next_response)
 
 
 def _valid_renamer_json():
@@ -126,6 +121,29 @@ def test_draft_action_recovers_from_llm_response_exception():
     assert result.success is True
     assert result.attempt_count == 2
     assert result.attempts[0].parse_error == "transient network error"
+
+
+def test_draft_action_stops_when_the_llm_is_unavailable():
+    llm = FakeLLM([LLMUnavailable("connection refused"), _valid_renamer_json()])
+    result = draft_action("rename my text files", ActionType.RENAMER, llm, max_attempts=3)
+    assert result.success is False
+    assert result.attempt_count == 1
+    assert result.last_error_summary() == "connection refused"
+
+
+def test_cut_off_response_is_asked_for_afresh_and_not_repaired():
+    fragment = '{"name": "Test ren'
+    llm = FakeLLM([LLMResult(fragment, truncated=True), _valid_renamer_json()])
+    result = draft_action("rename my text files", ActionType.RENAMER, llm, max_attempts=3)
+    assert result.success is True
+    assert result.attempts[0].parse_error
+    assert llm.queries == ["rename my text files", "rename my text files"]
+
+
+def test_complete_json_is_used_even_if_the_response_was_cut_off_after_it():
+    llm = FakeLLM([LLMResult(_valid_renamer_json() + "\nThis act", truncated=True)])
+    result = draft_action("rename my text files", ActionType.RENAMER, llm)
+    assert result.success is True
 
 
 def test_draft_action_raises_for_image_categorizer_without_calling_llm():

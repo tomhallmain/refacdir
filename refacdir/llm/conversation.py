@@ -9,7 +9,7 @@ attempts.
 
 This module's own ``__main__`` block drives the loop from the CLI, for
 manually checking whether the retry loop actually converges against a real
-Ollama instance.
+LLM server.
 
 Language: English only for now (see SUPPORTED_LANGUAGES) — the schema
 descriptions this loop embeds in its system prompt (refacdir/llm/config_schema.py)
@@ -25,7 +25,7 @@ import re
 from typing import List, Optional
 
 from refacdir.batch import ActionType
-from refacdir.llm.client import LLM, LLMResponseException
+from refacdir.llm.client import LLM, LLMResponseException, LLMUnavailable
 from refacdir.llm.config_schema import get_full_schema_description
 from refacdir.llm.safety import apply_safety_defaults
 from refacdir.llm.validation import ValidationResult, validate_action
@@ -167,7 +167,7 @@ def draft_action(
 
     Runs up to *max_attempts* draft/validate rounds: ask *llm* (any object
     exposing ``generate_response(query, system_prompt=...)`` returning
-    something with a ``.response`` string — real usage passes an
+    something with a ``.response`` string and a ``.truncated`` flag — real usage passes an
     ``refacdir.llm.client.LLM`` instance, tests pass a stub), parse its
     response as one JSON object, then dry-construct it via
     ``refacdir.llm.validation.validate_action``. A parse failure or a
@@ -176,7 +176,10 @@ def draft_action(
     ``validation.py``) do not count as failure; the first attempt that
     produces a structurally valid draft ends the loop. A transient
     ``LLMResponseException`` from the LLM call itself is also retried rather
-    than raised, consuming one of the capped attempts.
+    than raised, consuming one of the capped attempts; ``LLMUnavailable``
+    (server unreachable or misconfigured) ends the loop, as a retry would fail
+    the same way. A response cut off at the length limit is asked for afresh:
+    the model is not shown its own fragment to repair.
 
     Raises ``ValueError`` immediately, before any LLM call, for an
     unsupported *action_type* (currently just ``IMAGE_CATEGORIZER`` — same
@@ -201,6 +204,9 @@ def draft_action(
     for _ in range(max_attempts):
         try:
             result = llm.generate_response(query, system_prompt=system_prompt)
+        except LLMUnavailable as exc:
+            attempts.append(DraftAttempt(raw_response="", parse_error=as_localized_text(exc)))
+            break
         except LLMResponseException as exc:
             attempts.append(DraftAttempt(raw_response="", parse_error=as_localized_text(exc)))
             continue
@@ -210,6 +216,13 @@ def draft_action(
         try:
             parsed = _extract_json_object(raw_response)
         except ValueError as exc:
+            if result.truncated:
+                attempts.append(DraftAttempt(raw_response=raw_response, parse_error=LocalizedText(
+                    "The response was cut off at the length limit. A larger context size "
+                    "for the model can help."
+                )))
+                query = description
+                continue
             attempt = DraftAttempt(raw_response=raw_response, parse_error=as_localized_text(exc))
             attempts.append(attempt)
             query = _build_retry_prompt(description, attempt)
@@ -241,12 +254,14 @@ def draft_action(
 if __name__ == "__main__":
     import argparse
 
+    from extensions.llm import LLMClient
     from refacdir.llm.config_schema import supported_action_types
+    from refacdir.llm.settings import TEXT_BACKENDS, llm_settings_from_config
 
     parser = argparse.ArgumentParser(
         description=(
             "Manually exercise the draft/validate/retry loop against a real "
-            "Ollama instance. Not an automated test: "
+            "LLM server, the configured one unless overridden. Not an automated test: "
             "test/llm/test_conversation.py covers the loop mechanics with a "
             "stub LLM; this script is for checking real-model convergence."
         )
@@ -257,9 +272,10 @@ if __name__ == "__main__":
         help="RefacDir action type to draft.",
     )
     parser.add_argument("description", help="Plain-language description of the desired action.")
-    parser.add_argument("--model", default="deepseek-r1:14b")
+    parser.add_argument("--backend", choices=TEXT_BACKENDS)
+    parser.add_argument("--base-url", help="Server URL; with --backend alone, that backend's default.")
+    parser.add_argument("--model")
     parser.add_argument("--max-attempts", type=int, default=DEFAULT_MAX_ATTEMPTS)
-    parser.add_argument("--endpoint", default=None, help="Override the Ollama endpoint (e.g. for a cloud-routed model).")
     parser.add_argument(
         "--preview",
         action="store_true",
@@ -267,7 +283,15 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
 
-    llm_instance = LLM(model_name=args.model, endpoint=args.endpoint)
+    overrides = {}
+    if args.backend:
+        # The configured URL and model belong to the configured backend.
+        overrides.update(backend=args.backend, base_url=None, model="")
+    if args.base_url:
+        overrides["base_url"] = args.base_url
+    if args.model:
+        overrides["model"] = args.model
+    llm_instance = LLM(LLMClient(llm_settings_from_config(**overrides)))
     action_type_arg = ActionType[args.action_type]
     draft_result = draft_action(
         args.description,

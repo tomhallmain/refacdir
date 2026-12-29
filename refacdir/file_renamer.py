@@ -37,7 +37,6 @@ def alpha_basename_part(basename):
 
 class FileRenamer:
     TIMESTAMP_REGEX = r'_(\d{17})(?=_|$)'
-    FILE_EXISTS_MESSAGE = "Cannot create a file when that file already exists"
     
     def __init__(self, root=".", test=False, log_changes=True, preserve_alpha=True, exclude_dirs=[], find_unused_filenames=False):
         if not Utils.isdir_with_retry(root):
@@ -97,9 +96,9 @@ class FileRenamer:
                 else:
                     logger.info(_("renamed {0} to {1}").format(filename, new_filename_full_path))
         except OSError as e:
-            if FileRenamer.FILE_EXISTS_MESSAGE in str(e):
-                if not made_dirs:
-                    raise e
+            # By type: Windows words the message in the system language.
+            if isinstance(e, FileExistsError) and not made_dirs:
+                raise
             logger.error(_("Failed to rename {0} to {1}").format(filename, new_filename_full_path))
             logger.error(str(e))
             failures.append(filename)
@@ -128,9 +127,9 @@ class FileRenamer:
                 new_filename = rename_func(filename, increment=increment, positive=positive)
                 count = self.rename_file(filename, new_filename, count, None, failures)
                 return count
-            except Exception as e:
-                if not FileRenamer.FILE_EXISTS_MESSAGE in str(e) or attempts > 9999:
-                    raise e
+            except FileExistsError:
+                if attempts > 9999:
+                    raise
 
     def find_matches(self, pattern, recursive=False):
         """
@@ -200,9 +199,7 @@ class FileRenamer:
                 continue
             try:
                 count = self.rename_file(filename, new_filename, count, None, failures)
-            except OSError as e0:
-                if not FileRenamer.FILE_EXISTS_MESSAGE in str(e0):
-                    raise e0
+            except FileExistsError:
                 logger.info(_("Exact time for new filename \"{0}\" matches another file, will try to find a close value.").format(new_filename))
                 count = self.rename_by_func_unique_filename(rename_func, filename, failures, count)
 
@@ -285,9 +282,9 @@ class FileRenamer:
                 new_filename = filename
             try:
                 count = self.rename_file(filename, new_filename, count, target_dir, failures)
-            except OSError as e:
-                if not FileRenamer.FILE_EXISTS_MESSAGE in str(e) or not self.find_unused_filenames:
-                    raise e
+            except FileExistsError:
+                if not self.find_unused_filenames:
+                    raise
                 new_filename = self.get_unique_filename(target_dir, new_filename)
                 count = self.rename_file(filename, new_filename, count, target_dir, failures)
 
