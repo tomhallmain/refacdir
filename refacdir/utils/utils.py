@@ -19,6 +19,14 @@ if sys.platform == "win32":
 else:
     pass # TODO
 
+class MissingDirectoryError(Exception):
+    """A directory an action's config refers to does not exist.
+
+    Constructors raise it for an otherwise well-formed config, so that a draft
+    naming a directory still to be created gets a warning, not a rejection.
+    """
+
+
 class Utils:
     @staticmethod
     def extract_substring(text, pattern):

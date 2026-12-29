@@ -108,7 +108,8 @@ def test_run_draft_calls_draft_action_then_preview_action_on_success(qtbot, monk
         calls["draft_args"] = (description, action_type, max_attempts)
         return _successful_draft_result()
 
-    def fake_preview_action(action_type, action_dict):
+    def fake_preview_action(action_type, action_dict, progress=None):
+        progress("hashing")
         calls["preview_args"] = (action_type, action_dict)
         return PreviewResult(action_type=action_type, available=True, summary="1 file matched")
 
@@ -121,6 +122,7 @@ def test_run_draft_calls_draft_action_then_preview_action_on_success(qtbot, monk
 
     draft_result, preview_result = dialog._run_draft("rename my files")
 
+    assert dialog.progress_label.text() == _("Preparing the preview: {0}").format("hashing")
     assert draft_result.success is True
     assert preview_result.summary == "1 file matched"
     assert calls["draft_args"] == ("rename my files", ActionType.RENAMER, llm_config_chat_dialog.DEFAULT_MAX_ATTEMPTS)
@@ -273,4 +275,5 @@ def test_draft_button_click_runs_worker_thread_and_updates_ui(qtbot, monkeypatch
         dialog._on_draft_clicked()
 
     assert dialog.apply_btn.isEnabled() is True
+    assert dialog.progress_label.text() == ""
     assert "renamed_" in dialog.draft_view.toPlainText()

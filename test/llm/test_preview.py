@@ -154,3 +154,28 @@ def test_trash_remover_preview_reports_missing_directory(tmp_path):
     assert result.available is True
     assert result.details["entry_count"] == 0
     assert len(result.details["missing"]) == 1
+
+
+def test_preview_reports_a_value_error_from_a_constructor_as_unavailable():
+    result = preview_action(ActionType.TRASH_REMOVER, {"name": "Test trash", "directories": []})
+    assert result.available is False
+    assert result.reason
+
+
+def test_backup_preview_reports_progress_and_removals(tmp_path):
+    source = tmp_path / "source"
+    source.mkdir()
+    (source / "a.txt").write_text("hello", encoding="utf-8")
+    messages = []
+    result = preview_action(ActionType.BACKUP, {
+        "name": "Test backup",
+        "backup_mappings": [{
+            "name": "Mapping 1", "source_dir": str(source), "target_dir": str(tmp_path / "target"),
+            "file_types": [".txt"], "mode": "PUSH_AND_REMOVE",
+        }],
+    }, progress=messages.append)
+    assert result.details["Mapping 1"]["to_remove_from_source"] == [str(source / "a.txt")]
+    assert messages
+    assert all(message.startswith("Mapping 1: ") for message in messages)
+    # Read-only.
+    assert (source / "a.txt").exists()

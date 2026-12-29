@@ -87,6 +87,14 @@ def test_draft_action_retries_after_validation_error_then_succeeds():
     assert "rename_tag" in result.attempts[0].validation.error_summary()
 
 
+def test_draft_action_retries_after_a_constructor_raises_value_error():
+    draft = {"name": "Test trash", "directories": [_NONEXISTENT_PATH], "delete_mode": "shred"}
+    llm = FakeLLM([json.dumps(draft), json.dumps(draft | {"delete_mode": "permanent"})])
+    result = draft_action("empty my trash folder", ActionType.TRASH_REMOVER, llm, max_attempts=3)
+    assert result.success is True
+    assert result.attempt_count == 2
+
+
 def test_draft_action_gives_up_after_exhausting_max_attempts():
     llm = FakeLLM(["still not json", "also not json", "nope"])
     result = draft_action("rename my text files", ActionType.RENAMER, llm, max_attempts=3)

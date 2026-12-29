@@ -1,7 +1,7 @@
 import glob
 import os
 
-from refacdir.utils.utils import Utils
+from refacdir.utils.utils import MissingDirectoryError, Utils
 from refacdir.utils.logger import setup_logger
 from refacdir.utils.translations import LocalizedText, _
 
@@ -130,24 +130,24 @@ class DirectoryObserver:
         for d in sortable_dirs:
             sort_dir = os.path.join(d, DirectoryObserver.UNSORTED)
             if not os.path.isdir(sort_dir):
-                raise Exception(LocalizedText("Invalid directory provided: {0}", d))
+                raise MissingDirectoryError(LocalizedText("Invalid directory provided: {0}", d))
             self.dir_data[sort_dir] = DirData(sort_dir)
 
         for d in extra_dirs:
             if not os.path.isdir(d):
-                raise Exception(LocalizedText("Invalid directory provided: {0}", d))
+                raise MissingDirectoryError(LocalizedText("Invalid directory provided: {0}", d))
             self.dir_data[d] = DirData(d)
         
         for d in parent_dirs:
             if not os.path.isdir(d):
-                raise Exception(LocalizedText("Invalid directory provided: {0}", d))
+                raise MissingDirectoryError(LocalizedText("Invalid directory provided: {0}", d))
             logger.info(f"Adding directories from parent: {d}")
             for subdir in [ f.path for f in os.scandir(d) if f.is_dir() ]:
                 self.dir_data[subdir] = DirData(subdir)
 
         for d in exclude_dirs:
             if not Utils.isdir_with_retry(d):
-                raise Exception(LocalizedText("Invalid exclude directory provided: {0}", d))
+                raise MissingDirectoryError(LocalizedText("Invalid exclude directory provided: {0}", d))
             self.apply_exclude_dir_to_matching_dir_data(d)
 
         if len(file_types) == 0 or len(self.dir_data) == 0:

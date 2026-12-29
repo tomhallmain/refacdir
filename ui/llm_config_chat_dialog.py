@@ -50,6 +50,7 @@ class _DraftWorkerSignals(QObject):
     """Marshal background-thread results back onto the GUI thread."""
     finished = Signal(object, object)  # (DraftResult, PreviewResult-or-None)
     failed = Signal(str)
+    progress = Signal(str)
 
 
 class LLMConfigChatDialog(SmartDialog):
@@ -83,6 +84,7 @@ class LLMConfigChatDialog(SmartDialog):
         self._signals = _DraftWorkerSignals()
         self._signals.finished.connect(self._on_worker_finished)
         self._signals.failed.connect(self._on_worker_failed)
+        self._signals.progress.connect(self._on_worker_progress)
 
         layout = QVBoxLayout(self)
 
@@ -120,6 +122,10 @@ class LLMConfigChatDialog(SmartDialog):
         self.draft_btn.setEnabled(self._supported)
         self.draft_btn.clicked.connect(self._on_draft_clicked)
         layout.addWidget(self.draft_btn)
+
+        self.progress_label = QLabel()
+        self.progress_label.setWordWrap(True)
+        layout.addWidget(self.progress_label)
 
         conversation_group = QGroupBox(_("Conversation"))
         conversation_layout = QVBoxLayout(conversation_group)
@@ -213,13 +219,23 @@ class LLMConfigChatDialog(SmartDialog):
         ``_on_draft_clicked``; returns ``(DraftResult, PreviewResult-or-None)``
         or raises.
         """
+        self._signals.progress.emit(_("Waiting for the model..."))
         draft_result = draft_action(description, self._action_type, LLM(), max_attempts=DEFAULT_MAX_ATTEMPTS)
         preview_result = None
         if draft_result.success:
-            preview_result = preview_action(self._action_type, draft_result.action_dict)
+            self._signals.progress.emit(_("Preparing the preview..."))
+            preview_result = preview_action(
+                self._action_type,
+                draft_result.action_dict,
+                progress=lambda text: self._signals.progress.emit(_("Preparing the preview: {0}").format(text)),
+            )
         return draft_result, preview_result
 
+    def _on_worker_progress(self, text: str):
+        self.progress_label.setText(text)
+
     def _on_worker_finished(self, draft_result, preview_result):
+        self.progress_label.clear()
         self.draft_btn.setEnabled(True)
         self._draft_result = draft_result
         self._preview_result = preview_result
@@ -256,6 +272,7 @@ class LLMConfigChatDialog(SmartDialog):
             )
 
     def _on_worker_failed(self, message: str):
+        self.progress_label.clear()
         self.draft_btn.setEnabled(True)
         self.conversation_log.append(_("Error: {0}").format(message))
 

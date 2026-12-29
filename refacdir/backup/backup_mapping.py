@@ -1,7 +1,7 @@
 import json
 import os
 import shutil
-from typing import Callable, Dict, List, Tuple, Optional
+from typing import Callable, Dict, Iterator, List, Optional, Tuple
 
 from .backup_modes import BackupMode, FileMode, HashMode, FailureType
 from .backup_source_data import BackupSourceData
@@ -483,10 +483,9 @@ class BackupMapping:
                     n_groups,
                 )
 
-    def _mirror_remove_stale(self, test: bool = True) -> None:
-        if not os.path.exists(self.target_dir):
-            return
-        logger.info(f"Removing stale paths under {self.target_dir}")
+    def _stale_target_files(self) -> Iterator[str]:
+        """Target files a mirror run removes: every one without a counterpart
+        in the source scan, so files outside ``file_types`` are included."""
         for root, _dirs, files in os.walk(self.target_dir, topdown=False):
             for name in files:
                 filepath = os.path.join(root, name)
@@ -494,17 +493,23 @@ class BackupMapping:
                     continue
                 if self._is_file_excluded(filepath) or self._is_file_removal_excluded(filepath):
                     continue
-                rel = os.path.relpath(filepath, self.target_dir)
-                rel_n = os.path.normpath(rel)
-                if rel_n not in self._expected_target_rel_paths:
-                    logger.info(_("Removing stale file: {0}").format(filepath))
-                    if not test:
-                        try:
-                            if os.path.isfile(filepath):
-                                if not remove_file(filepath):
-                                    raise OSError(f"Could not remove {filepath}")
-                        except Exception as e:
-                            self.failures.append([FailureType.REMOVE_STALE_FILE, str(e), filepath, "stale file"])
+                rel = os.path.normpath(os.path.relpath(filepath, self.target_dir))
+                if rel not in self._expected_target_rel_paths:
+                    yield filepath
+
+    def _mirror_remove_stale(self, test: bool = True) -> None:
+        if not os.path.exists(self.target_dir):
+            return
+        logger.info(f"Removing stale paths under {self.target_dir}")
+        for filepath in self._stale_target_files():
+            logger.info(_("Removing stale file: {0}").format(filepath))
+            if not test:
+                try:
+                    if os.path.isfile(filepath):
+                        if not remove_file(filepath):
+                            raise OSError(f"Could not remove {filepath}")
+                except Exception as e:
+                    self.failures.append([FailureType.REMOVE_STALE_FILE, str(e), filepath, "stale file"])
 
         for d in sorted(set(self._target_dirs) - set(self._source_dirs), key=lambda x: -len(x)):
             stale = os.path.join(self.target_dir, d)
@@ -545,6 +550,11 @@ class BackupMapping:
                 success, error = self.transaction.execute()
                 if not success:
                     raise Exception(error)
+                # setup() cached the hashes of the files just replaced. Checked
+                # against those, a good copy fails verify_integrity(), and the
+                # push rollback then deletes it.
+                for target_path in self.modified_target_files:
+                    self._hash_manager.forget(target_path)
                 if self.is_mirror_mode():
                     self._mirror_remove_stale(test=test)
                 if not os.path.exists(self.target_dir):
@@ -576,47 +586,31 @@ class BackupMapping:
 
     def preview_changes(self) -> Dict[str, List[str]]:
         """
-        Summarize what ``backup()`` would do, using the hash tables ``setup()``
-        already built (call ``setup()`` first) — read-only, no file I/O of its
-        own beyond what ``setup()`` already performed.
+        Summarize what ``backup()`` would do, from the hash tables ``setup()``
+        built (call ``setup()`` first). Read-only.
 
-        A best-effort approximation for preview purposes (see
-        refacdir/llm/preview.py): unlike
-        the real push logic in ``_ensure_files``, this doesn't attempt the
-        "reuse an existing identical file elsewhere in target" optimization —
-        it may list a source file under ``to_add_or_update`` that ``backup()``
-        would actually satisfy by renaming an existing target file into place
-        instead of copying. Either way the file ends up present and correct at
-        the target path; only the *method* (copy vs. rename-in-place) differs,
-        which doesn't matter for reviewing WHAT would change before running for
-        real. Note even ``backup(test=True)`` doesn't compute this today: the
-        real dry-run path only skips the actual file mutations, it doesn't
-        populate any structure describing what those mutations would have been.
-
-        Returns ``{"to_add_or_update": [target_path, ...], "to_remove_stale": [...]}``.
-        ``to_remove_stale`` is only ever non-empty for ``is_mirror_mode()``
-        mappings (matching ``_mirror_remove_stale``, which only runs in mirror
-        mode) and only lists files/dirs already present under ``target_dir``.
+        ``to_add_or_update`` lists target paths and does not say how a file
+        gets there: ``backup()`` can take it from an identical file elsewhere
+        in the target. ``to_remove_stale`` is filled for mirror modes and lists
+        files only, not the directories left empty. ``to_remove_from_source``
+        is filled for PUSH_AND_REMOVE and lists the source files it is meant
+        to remove, whether they are moved or already in the target.
         """
         to_add_or_update = []
+        to_remove_from_source = []
         for source_hash, source_paths in self._source_data.hash_dict.items():
             for source_path in source_paths:
                 target_path = self._build_target_path(source_path)
                 if self._target_hash_dict.get(target_path) != source_hash:
                     to_add_or_update.append(target_path)
+                if self.mode == BackupMode.PUSH_AND_REMOVE and not self._is_file_removal_excluded(source_path):
+                    to_remove_from_source.append(source_path)
 
-        to_remove_stale = []
-        if self.is_mirror_mode() and os.path.exists(self.target_dir):
-            for target_path in self._target_hash_dict:
-                if self._is_internal_backup_path(target_path):
-                    continue
-                if self._is_file_excluded(target_path) or self._is_file_removal_excluded(target_path):
-                    continue
-                rel = os.path.normpath(os.path.relpath(target_path, self.target_dir))
-                if rel not in self._expected_target_rel_paths:
-                    to_remove_stale.append(target_path)
-
-        return {"to_add_or_update": to_add_or_update, "to_remove_stale": to_remove_stale}
+        return {
+            "to_add_or_update": to_add_or_update,
+            "to_remove_stale": list(self._stale_target_files()) if self.is_mirror_mode() else [],
+            "to_remove_from_source": to_remove_from_source,
+        }
 
     def report_failures(self) -> None:
         if len(self.failures) == 0:

@@ -265,3 +265,68 @@ def test_validation_result_error_summary_joins_multiple_errors():
         action_type=ActionType.RENAMER, valid=False, errors=["first", "second"]
     )
     assert result.error_summary() == "first\nsecond"
+
+
+# ---------------------------------------------------------------------------
+# What a constructor raises decides between warning and error
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("field", ["sortable_dirs", "extra_dirs", "parent_dirs", "exclude_dirs"])
+def test_directory_observer_missing_directory_is_a_warning_in_every_field(tmp_path, field):
+    action_dict = {"name": "Test observer", "extra_dirs": [str(tmp_path)]}
+    action_dict[field] = [_NONEXISTENT_PATH]
+    result = validate_action(ActionType.DIRECTORY_OBSERVER, action_dict)
+    assert result.valid is True
+    assert len(result.warnings) == 1
+
+
+def test_duplicate_remover_missing_preferred_delete_dir_is_a_warning(tmp_path):
+    result = validate_action(ActionType.DUPLICATE_REMOVER, {
+        "name": "Test dedup",
+        "source_dirs": [str(tmp_path)],
+        "preferred_delete_dirs": [_NONEXISTENT_PATH],
+    })
+    assert result.valid is True
+    assert len(result.warnings) == 1
+
+
+def test_value_error_from_a_constructor_is_a_structural_error():
+    result = validate_action(ActionType.TRASH_REMOVER, {
+        "name": "Test trash", "directories": [_NONEXISTENT_PATH], "delete_mode": "shred",
+    })
+    assert result.valid is False
+    assert "shred" in result.errors[0]
+
+
+@pytest.mark.parametrize("function", ["rename_by_size", ["move_files"], None])
+def test_renamer_unknown_function_is_a_structural_error_naming_the_choices(function):
+    result = validate_action(ActionType.RENAMER, {
+        "name": "Test renamer",
+        "function": function,
+        "mappings": [{"search_patterns": "*.txt", "rename_tag": "renamed_"}],
+        "locations": [{"root": _NONEXISTENT_PATH}],
+    })
+    assert result.valid is False
+    assert "rename_by_ctime" in result.errors[0]
+
+
+@pytest.mark.parametrize("function", ["move_files", "batch_move_files"])
+def test_renamer_function_is_accepted_with_and_without_prefix(function):
+    assert BatchRenamer.resolve_function(function) == "batch_move_files"
+
+
+@pytest.mark.parametrize("key, choice", [("mode", "MIRROR"), ("file_mode", "DIRS_ONLY"), ("hash_mode", "SHA256")])
+def test_backup_unknown_enum_value_names_the_field_and_the_choices(key, choice):
+    result = validate_action(ActionType.BACKUP, {
+        "name": "Test backup",
+        "backup_mappings": [{
+            "name": "Mapping 1",
+            "source_dir": _NONEXISTENT_PATH + "/source",
+            "target_dir": _NONEXISTENT_PATH + "/target",
+            "file_types": [".txt"],
+            key: "NOT_A_REAL_VALUE",
+        }],
+    })
+    assert result.valid is False
+    assert result.errors[0].startswith(f"Invalid {key}: NOT_A_REAL_VALUE")
+    assert choice in result.errors[0]

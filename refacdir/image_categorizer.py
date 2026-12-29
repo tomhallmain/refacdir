@@ -4,7 +4,7 @@ import sys
 from refacdir.config import config
 from refacdir.utils.confirm import confirm_action
 from refacdir.utils.translations import LocalizedText, _
-from refacdir.utils.utils import Utils
+from refacdir.utils.utils import MissingDirectoryError, Utils
 from refacdir.utils.logger import setup_logger
 
 # Set up logger for image categorizer
@@ -48,7 +48,7 @@ class ImageCategorizer:
             raise Exception(LocalizedText("Invalid ImageCategorizer config - Weidr not imported"))
 
         if not Utils.isdir_with_retry(source_dir):
-            raise Exception(LocalizedText("Source directory {0} is invalid", source_dir))
+            raise MissingDirectoryError(LocalizedText("Source directory {0} is invalid", source_dir))
         
         logger.info("Excluding directories from image categorization:")
         for d in exclude_dirs:
@@ -57,7 +57,7 @@ class ImageCategorizer:
             else:
                 full_path = os.path.join(os.path.abspath(self.source_dir), d)
             if not Utils.isdir_with_retry(full_path):
-                raise Exception(LocalizedText("Invalid exclude directory: {0}", d))
+                raise MissingDirectoryError(LocalizedText("Invalid exclude directory: {0}", d))
             logger.info(full_path)
             self.exclude_dirs.append(full_path)
 

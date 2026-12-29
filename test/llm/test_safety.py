@@ -6,6 +6,7 @@ safest dry-run/confirmation state.
 import pytest
 
 from refacdir.batch import ActionType
+from refacdir.llm.config_schema import supported_action_types
 from refacdir.llm.safety import apply_safety_defaults
 
 
@@ -67,3 +68,10 @@ def test_returns_a_copy_not_the_original_dict():
 def test_raises_for_image_categorizer():
     with pytest.raises(ValueError):
         apply_safety_defaults(ActionType.IMAGE_CATEGORIZER, {"name": "x"})
+
+
+def test_every_draftable_action_type_that_changes_files_is_forced_to_a_dry_run():
+    """Catches an action type opened to drafting without an entry in the safety defaults."""
+    for action_type in supported_action_types():
+        if action_type != ActionType.DIRECTORY_OBSERVER:  # Only reports.
+            assert apply_safety_defaults(action_type, {"test": False})["test"] is True, action_type

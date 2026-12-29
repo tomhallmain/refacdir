@@ -9,7 +9,7 @@ import sys
 from typing import Iterable
 
 from refacdir.utils.app_info_cache import app_info_cache
-from refacdir.utils.utils import Utils
+from refacdir.utils.utils import MissingDirectoryError, Utils
 from refacdir.utils.confirm import confirm_action
 from refacdir.utils.translations import LocalizedText, _
 from refacdir.utils.logger import setup_logger
@@ -147,7 +147,7 @@ class DuplicateRemover:
             for d in exclude_dirs:
                 full_path = self._find_full_path(d)
                 if not Utils.isdir_with_retry(full_path):
-                    raise Exception(LocalizedText("Invalid exclude directory: {0}", d))
+                    raise MissingDirectoryError(LocalizedText("Invalid exclude directory: {0}", d))
                 logger.info(full_path)
                 self.exclude_dirs.append(full_path)
         if len(preferred_delete_dirs) > 0:
@@ -155,7 +155,7 @@ class DuplicateRemover:
             for d in preferred_delete_dirs:
                 full_path = self._find_full_path(d)
                 if not Utils.isdir_with_retry(full_path):
-                    raise Exception(LocalizedText("Invalid preferred delete directory: {0}", d))
+                    raise MissingDirectoryError(LocalizedText("Invalid preferred delete directory: {0}", d))
                 logger.info(full_path)
                 self.preferred_delete_dirs.append(full_path)
 

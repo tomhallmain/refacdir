@@ -61,6 +61,10 @@ class HashManager:
         target_hash = self.get_file_hash(target_file)
         return source_hash == target_hash
         
+    def forget(self, filepath: str):
+        """Drop the cached hash of a file whose content has changed"""
+        self.file_hash_cache.pop(filepath, None)
+
     def clear_cache(self):
         """Clear the hash cache"""
         self.file_hash_cache.clear() 

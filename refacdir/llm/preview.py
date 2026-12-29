@@ -13,7 +13,7 @@ type's own read-only scan mechanism already collects:
   scan).
 - ARCHIVE_EXTRACTOR: ``preview()`` (wraps its ``_plan`` scan; reads archive
   directories only, never extracts).
-- BACKUP: ``setup()`` + the new ``BackupMapping.preview_changes()``.
+- BACKUP: ``setup()`` + ``BackupMapping.preview_changes()``.
 - TRASH_REMOVER: ``preview()`` (the same removal plan ``run()`` uses, plus a
   read-only system trash summary when ``empty_system_trash`` is set).
 
@@ -26,10 +26,10 @@ safety net, not something this module depends on.
 """
 
 from dataclasses import dataclass, field
-from typing import Any, Dict
+from typing import Any, Callable, Dict, Optional
 
 from refacdir.batch import ActionType
-from refacdir.llm.validation import construct_for_action_type
+from refacdir.llm.validation import construct_for_action_type, require_supported
 from refacdir.trash_remover import format_size
 from refacdir.utils.translations import _, as_localized_text
 
@@ -60,22 +60,33 @@ def _preview_batch_renamer(action_type: ActionType, renamer) -> PreviewResult:
     return PreviewResult(action_type=action_type, available=True, summary=summary, details=details)
 
 
-def _preview_backup(action_type: ActionType, backup_manager) -> PreviewResult:
+def _preview_backup(
+    action_type: ActionType, backup_manager, progress: Optional[Callable[[str], None]] = None
+) -> PreviewResult:
     details = {}
     total_add_or_update = 0
     total_remove_stale = 0
+    total_remove_source = 0
     for mapping in backup_manager.backup_mappings:
         if not mapping.will_run:
             continue
-        mapping.setup(overwrite=backup_manager.overwrite, warn_duplicates=backup_manager.warn_duplicates)
+        report = None
+        if progress is not None:
+            def report(_fraction, message, name=mapping.name):
+                progress(f"{name}: {message}")
+        mapping.setup(
+            overwrite=backup_manager.overwrite, warn_duplicates=backup_manager.warn_duplicates, progress=report
+        )
         changes = mapping.preview_changes()
         details[mapping.name] = changes
         total_add_or_update += len(changes["to_add_or_update"])
         total_remove_stale += len(changes["to_remove_stale"])
-    summary = _(
-        "{0} file(s) would be added/updated, {1} stale file(s)/dir(s) would be "
-        "removed (mirror-mode mappings only)."
-    ).format(total_add_or_update, total_remove_stale)
+        total_remove_source += len(changes["to_remove_from_source"])
+    summary = _("{0} file(s) would be added/updated.").format(total_add_or_update)
+    if total_remove_stale:
+        summary += " " + _("{0} file(s) would be removed from the target.").format(total_remove_stale)
+    if total_remove_source:
+        summary += " " + _("{0} file(s) would be removed from the source.").format(total_remove_source)
     return PreviewResult(action_type=action_type, available=True, summary=summary, details=details)
 
 
@@ -134,12 +145,13 @@ _PREVIEW_DISPATCH = {
     ActionType.DIRECTORY_OBSERVER: _preview_directory_observer,
     ActionType.NAMED_SUBDIR_COLLECTOR: _preview_named_subdir_collector,
     ActionType.ARCHIVE_EXTRACTOR: _preview_archive_extractor,
-    ActionType.BACKUP: _preview_backup,
     ActionType.TRASH_REMOVER: _preview_trash_remover,
 }
 
 
-def preview_action(action_type: ActionType, action_dict: dict) -> PreviewResult:
+def preview_action(
+    action_type: ActionType, action_dict: dict, progress: Optional[Callable[[str], None]] = None
+) -> PreviewResult:
     """
     Best-effort match/affected-file preview for ``action_dict``.
 
@@ -150,11 +162,13 @@ def preview_action(action_type: ActionType, action_dict: dict) -> PreviewResult:
     ``PreviewResult(available=False, reason=...)``, never raised — a caller
     can always call this on a validated draft and get
     something displayable back.
+
+    ``progress`` is called with a status text while a BACKUP preview hashes
+    source and target, which takes long for a large mapping.
     """
+    require_supported(action_type)
     try:
         constructed = construct_for_action_type(action_type, action_dict)
-    except ValueError:
-        raise
     except Exception as exc:
         return PreviewResult(action_type=action_type, available=False, reason=as_localized_text(exc))
 
@@ -164,6 +178,8 @@ def preview_action(action_type: ActionType, action_dict: dict) -> PreviewResult:
             return _preview_batch_renamer(action_type, renamer)
         if action_type == ActionType.DIRECTORY_FLATTENER:
             return _preview_batch_renamer(action_type, constructed.batch_renamer)
+        if action_type == ActionType.BACKUP:
+            return _preview_backup(action_type, constructed, progress)
         return _PREVIEW_DISPATCH[action_type](action_type, constructed)
     except Exception as exc:
         return PreviewResult(action_type=action_type, available=False, reason=as_localized_text(exc))

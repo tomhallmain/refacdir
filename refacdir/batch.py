@@ -25,6 +25,18 @@ from refacdir.utils.logger import setup_logger
 logger = setup_logger('batch')
 
 
+def _enum_member(enum_class, mapping, key, default):
+    """The member of *enum_class* that *mapping* names under *key*."""
+    if key not in mapping:
+        return default
+    value = mapping[key]
+    if not isinstance(value, str) or value not in enum_class.__members__:
+        raise Exception(
+            LocalizedText("Invalid {0}: {1}. Must be one of: {2}", key, value, ", ".join(enum_class.__members__))
+        )
+    return enum_class[value]
+
+
 class BatchCancelled(Exception):
     """Raised at a checkpoint in ``BatchJob`` once cancellation is requested."""
 
@@ -593,8 +605,11 @@ class BatchJob:
           - ``select_for_folder_depth`` (int, default None): when set, only
             considers files at this exact subdirectory depth from
             source_dirs.
-          - ``exclude_dirs`` (list of locations, default [])
-          - ``preferred_delete_dirs`` (list of locations, default []): when a
+          - ``exclude_dirs`` (list of str, default []): directory paths,
+            absolute or relative to a source directory. Plain strings only,
+            not location dicts.
+          - ``preferred_delete_dirs`` (list of str, default []): paths given
+            like ``exclude_dirs``; when a
             duplicate group spans one of these directories and others, the
             copy in a preferred-delete dir is removed first, keeping the
             other(s).
@@ -733,9 +748,11 @@ class BatchJob:
                 ``FiletypesDefinition.get_definitions``.
               - ``mode`` (optional, default "PUSH"): one of the BackupMode
                 names — PUSH_AND_REMOVE, PUSH, PUSH_DUPLICATES, MIRROR,
-                MIRROR_DUPLICATES. MIRROR deletes files on target that no
-                longer exist on source — get source_dir/target_dir the right
-                way round.
+                MIRROR_DUPLICATES. PUSH_AND_REMOVE removes the backed-up
+                files from source. Both MIRROR modes delete every target file
+                that has no counterpart among the source files matching
+                file_types, INCLUDING target files of other types — get
+                source_dir/target_dir the right way round.
               - ``file_mode`` (optional, default "FILES_AND_DIRS"):
                 FILES_AND_DIRS or DIRS_ONLY.
               - ``hash_mode`` (optional, default "SHA256"): SHA256 (content
@@ -745,9 +762,10 @@ class BatchJob:
                 deliberate tradeoff, not a bug), or FILENAME_AND_PARENT (like
                 FILENAME but also keys on the parent directory name).
               - ``exclude_dirs`` / ``exclude_removal_dirs`` (optional,
-                default []): lists of locations to skip;
-                exclude_removal_dirs only applies to PUSH_AND_REMOVE's
-                source-side delete step.
+                default []): lists of locations. exclude_dirs are skipped
+                entirely. Files under exclude_removal_dirs are backed up but
+                never deleted, neither from source (PUSH_AND_REMOVE) nor from
+                target (MIRROR modes).
               - ``will_run`` (optional, default True): skip this one mapping
                 without removing it from the config.
 
@@ -768,18 +786,9 @@ class BatchJob:
             target_dir = Location.construct(mapping["target_dir"]).root
             will_run = Utils.get_from_dict(mapping, "will_run", self.backup_mapping_will_run_default)
             file_types = FiletypesDefinition.get_definitions(mapping["file_types"])
-            if "mode" in mapping:
-                mode = BackupMode[mapping["mode"]]
-            else:
-                mode = BackupMode.PUSH
-            if "file_mode" in mapping:
-                file_mode = FileMode[mapping["file_mode"]]
-            else:
-                file_mode = FileMode.FILES_AND_DIRS
-            if "hash_mode" in mapping:
-                hash_mode = HashMode[mapping["hash_mode"]]
-            else:
-                hash_mode = HashMode.SHA256
+            mode = _enum_member(BackupMode, mapping, "mode", BackupMode.PUSH)
+            file_mode = _enum_member(FileMode, mapping, "file_mode", FileMode.FILES_AND_DIRS)
+            hash_mode = _enum_member(HashMode, mapping, "hash_mode", HashMode.SHA256)
             exclude_dirs = [Location.construct(location).root for location in Utils.get_from_dict(mapping, "exclude_dirs", [])]
             exclude_removal_dirs = [Location.construct(location).root for location in Utils.get_from_dict(mapping, "exclude_removal_dirs", [])]
             mappings.append(BackupMapping(name=name, source_dir=source_dir, target_dir=target_dir, file_types=file_types,
@@ -806,15 +815,15 @@ class BatchJob:
         Required keys:
           - ``name`` (str)
 
-        Optional keys (all default to an empty list if omitted, so at least
-        one of sortable_dirs/extra_dirs/parent_dirs should be set for this
-        action to do anything useful):
-          - ``sortable_dirs`` (list of locations): directories whose contents
+        Optional keys (default to an empty list; at least one of
+        sortable_dirs/extra_dirs/parent_dirs must be set):
+          - ``extra_dirs`` (list of locations): directories whose contents
             get counted/reported.
-          - ``extra_dirs`` (list of locations): additional directories
-            included in the same report.
+          - ``sortable_dirs`` (list of locations): directories that each hold
+            a subdirectory named "_unsorted"; only that subdirectory is
+            counted, and it must exist.
           - ``parent_dirs`` (list of locations): directories whose immediate
-            subdirectories are each treated as a separate sortable directory.
+            subdirectories are each counted and reported separately.
           - ``exclude_dirs`` (list of locations, default [])
           - ``file_types`` (default: a broad built-in media-file-extension
             list) — see ``FiletypesDefinition.get_definitions`` for the
@@ -864,10 +873,10 @@ class BatchJob:
     def construct_named_subdir_collector(self, yaml_dict={}):
         """
         Build a NamedSubdirCollector from a NAMED_SUBDIR_COLLECTOR action's
-        YAML dict. Collects files from every subdirectory under ``root``
-        whose name matches one of ``subdir_names`` into a single top-level
-        directory of that same name directly under ``root`` — e.g. every
-        "root/**/A/*" file moves to "root/A/*", for each name in
+        YAML dict. Collects files from subdirectories under ``root`` whose
+        name matches one of ``subdir_names`` into a single top-level
+        directory of that same name directly under ``root`` — e.g. files in
+        "root/x/A" and "root/y/A" move to "root/A", for each name in
         subdir_names.
 
         Required keys:
@@ -883,8 +892,10 @@ class BatchJob:
           - ``test`` / ``skip_confirm``: default to the batch-level setting.
           - ``clear_sources`` (bool, default True): remove the now-empty
             source subdirectories after collecting.
-          - ``subdir_depth`` (int, default 1): how many directory levels
-            below ``root`` to search for matching subdirectory names.
+          - ``subdir_depth`` (int, default 1): how many directories lie
+            between ``root`` and a matching subdirectory, exactly: 1 matches
+            only "root/<any>/A", 2 only "root/<any>/<any>/A". Use -1 for any
+            depth.
         """
         name = yaml_dict["name"]
         root = Location.construct(yaml_dict["root"]).root

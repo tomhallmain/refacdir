@@ -199,17 +199,22 @@ class BatchRenamer:
                     deduped.append(filename)
                 scanned[pattern] = deduped
 
+    @staticmethod
+    def resolve_function(func):
+        """The FileRenamer method name for a config's ``function``, which may
+        leave out the ``batch_`` prefix. Raises if there is none."""
+        for name in (func, f"batch_{func}"):
+            if isinstance(name, str) and name in BatchRenamer.DESCRIPTIONS:
+                return name
+        error_msg = LocalizedText(
+            "Invalid function provided: {0}. Must be one of: {1}",
+            func, ", ".join(name.removeprefix("batch_") for name in BatchRenamer.DESCRIPTIONS),
+        )
+        logger.error(error_msg)
+        raise Exception(error_msg)
+
     def execute(self, _func, _desc="rename files at"):
-        if _func not in BatchRenamer.DESCRIPTIONS:
-            temp = "batch_" + _func
-            if temp in BatchRenamer.DESCRIPTIONS:
-                _func = temp
-            else:
-                error_msg = LocalizedText(
-                    "Invalid function provided: {0}. Must be one of: {1}", _func, BatchRenamer.DESCRIPTIONS.keys()
-                )
-                logger.error(error_msg)
-                raise Exception(error_msg)
+        _func = BatchRenamer.resolve_function(_func)
         _desc = BatchRenamer.DESCRIPTIONS[_func]
 
         if self.skip_missing_locations:

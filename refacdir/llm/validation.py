@@ -11,25 +11,18 @@ from dataclasses import dataclass, field
 from typing import List
 
 from refacdir.batch import ActionType, BatchArgs, BatchJob
+from refacdir.batch_renamer import BatchRenamer
 from refacdir.llm.config_schema import SUPPORTED_ACTION_CONSTRUCTORS
 from refacdir.utils.translations import LocalizedText, as_localized_text, localized_str
-
-# Distinct, stable substrings from the exception messages construct_* methods
-# (via DuplicateRemover/DirectoryObserver) raise when a referenced directory
-# doesn't exist on disk. Treated as warnings, not errors: the user may be
-# describing a not-yet-existing setup, and the YAML's SHAPE is still correct.
-# Every other action type's
-# construct_* method has no eager path-existence check at all (FileRenamer/
-# BackupManager/NamedSubdirCollector resolve paths lazily, at execution time).
-_PATH_EXISTENCE_ERROR_MARKERS = (
-    "Invalid directory provided",       # DirectoryObserver: sortable/extra/parent/exclude dirs
-    "Invalid exclude directory",        # DuplicateRemover
-    "Invalid preferred delete directory",  # DuplicateRemover
-)
+from refacdir.utils.utils import MissingDirectoryError
 
 
-def _is_path_existence_error(message: str) -> bool:
-    return any(marker in message for marker in _PATH_EXISTENCE_ERROR_MARKERS)
+def require_supported(action_type: ActionType) -> None:
+    if action_type not in SUPPORTED_ACTION_CONSTRUCTORS:
+        raise ValueError(
+            f"No construction support for {action_type.name}; it has no "
+            "entry in SUPPORTED_ACTION_CONSTRUCTORS."
+        )
 
 
 def _renamer_missing_rename_tag_errors(action_dict: dict) -> List[str]:
@@ -50,6 +43,18 @@ def _renamer_missing_rename_tag_errors(action_dict: dict) -> List[str]:
         if isinstance(rule, dict) and not rule.get("rename_tag"):
             errors.append(LocalizedText("Missing required key: 'rename_tag' (in mapping rule: {0})", rule))
     return errors
+
+
+def _renamer_function_errors(action_dict: dict) -> List[str]:
+    """RENAMER-specific pre-check: ``construct_batch_renamer`` hands
+    ``function`` on unchecked, and a run looks it up only when it starts."""
+    if "function" not in action_dict:
+        return []  # construct_batch_renamer reports the missing key.
+    try:
+        BatchRenamer.resolve_function(action_dict["function"])
+    except Exception as exc:
+        return [as_localized_text(exc)]
+    return []
 
 
 @dataclass
@@ -110,12 +115,7 @@ def construct_for_action_type(action_type: ActionType, action_dict: dict):
     just ``ActionType.IMAGE_CATEGORIZER``) — same boundary as
     ``config_schema.get_schema_description``.
     """
-    if action_type not in SUPPORTED_ACTION_CONSTRUCTORS:
-        raise ValueError(
-            f"No construction support for {action_type.name}; it has no "
-            "entry in SUPPORTED_ACTION_CONSTRUCTORS."
-        )
-
+    require_supported(action_type)
     method_name = SUPPORTED_ACTION_CONSTRUCTORS[action_type]
     batch_job = _build_validation_batch_job()
     constructor = getattr(batch_job, method_name)
@@ -127,25 +127,26 @@ def validate_action(action_type: ActionType, action_dict: dict) -> ValidationRes
     Dry-construct ``action_dict`` via ``construct_for_action_type`` and report
     the result.
 
-    A path-existence failure (see ``_PATH_EXISTENCE_ERROR_MARKERS``) is
-    reported as a warning: the draft's shape is correct, the real world just
-    doesn't have that directory yet. Any other exception (missing required
-    key, wrong type, invalid enum value, etc.) is a structural error — the
+    ``MissingDirectoryError`` is reported as a warning: the draft's shape is
+    correct, the real world just doesn't have that directory yet. Any other
+    exception (missing required key, wrong type, invalid enum value, etc.),
+    including a ``ValueError`` from a constructor, is a structural error — the
     draft itself needs to change, so it's returned for a retry prompt rather
     than silently accepted.
 
-    Raises ``ValueError`` for action types with no constructor yet — see
+    Raises ``ValueError`` only for action types with no constructor yet — see
     ``construct_for_action_type``.
     """
+    require_supported(action_type)
     if action_type == ActionType.RENAMER:
-        rename_tag_errors = _renamer_missing_rename_tag_errors(action_dict)
-        if rename_tag_errors:
-            return ValidationResult(action_type=action_type, valid=False, errors=rename_tag_errors)
+        renamer_errors = _renamer_missing_rename_tag_errors(action_dict) + _renamer_function_errors(action_dict)
+        if renamer_errors:
+            return ValidationResult(action_type=action_type, valid=False, errors=renamer_errors)
 
     try:
         construct_for_action_type(action_type, action_dict)
-    except ValueError:
-        raise
+    except MissingDirectoryError as exc:
+        return ValidationResult(action_type=action_type, valid=True, warnings=[as_localized_text(exc)])
     except KeyError as exc:
         return ValidationResult(
             action_type=action_type,
@@ -153,9 +154,6 @@ def validate_action(action_type: ActionType, action_dict: dict) -> ValidationRes
             errors=[LocalizedText("Missing required key: {0}", exc)],
         )
     except Exception as exc:
-        message = as_localized_text(exc)
-        if _is_path_existence_error(message):
-            return ValidationResult(action_type=action_type, valid=True, warnings=[message])
-        return ValidationResult(action_type=action_type, valid=False, errors=[message])
+        return ValidationResult(action_type=action_type, valid=False, errors=[as_localized_text(exc)])
 
     return ValidationResult(action_type=action_type, valid=True)
