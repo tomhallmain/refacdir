@@ -602,9 +602,16 @@ class BatchJob:
 
         Optional keys:
           - ``recursive`` (bool, default True)
-          - ``select_for_folder_depth`` (int, default None): when set, only
-            considers files at this exact subdirectory depth from
-            source_dirs.
+          - ``select_for_folder_depth`` (bool, default False): keep the copy
+            in the most deeply nested directory.
+          - ``match_dir`` (bool, default False): only treat files as
+            duplicates when they are in the same directory. One copy per
+            directory is kept.
+          - ``match_name`` (bool, default False): only treat files as
+            duplicates when their filenames match too, ignoring case and a
+            download index such as " (1)". One copy per filename is kept.
+          - ``use_trash`` (bool, default False): move duplicates to the system
+            trash; by default they are deleted permanently.
           - ``exclude_dirs`` (list of str, default []): directory paths,
             absolute or relative to a source directory. Plain strings only,
             not location dicts.
@@ -626,6 +633,9 @@ class BatchJob:
         exclude_dirs = Utils.get_from_dict(yaml_dict, "exclude_dirs", [])
         preferred_delete_dirs = Utils.get_from_dict(yaml_dict, "preferred_delete_dirs", [])
         use_hash_cache = Utils.get_from_dict(yaml_dict, "use_hash_cache", True)
+        match_dir = Utils.get_from_dict(yaml_dict, "match_dir", False)
+        match_name = Utils.get_from_dict(yaml_dict, "match_name", False)
+        use_trash = Utils.get_from_dict(yaml_dict, "use_trash", False)
         test = Utils.get_from_dict(yaml_dict, "test", self.test)
         skip_confirm = Utils.get_from_dict(yaml_dict, "skip_confirm", self.skip_confirm)
         if not test and self.duplicate_policy == "cancel":
@@ -642,6 +652,9 @@ class BatchJob:
             test=test,
             skip_confirm=skip_confirm,
             use_hash_cache=use_hash_cache,
+            match_dir=match_dir,
+            match_name=match_name,
+            use_trash=use_trash,
             app_actions=self.app_actions,
         )
 

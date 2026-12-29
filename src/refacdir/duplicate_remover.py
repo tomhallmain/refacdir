@@ -8,6 +8,7 @@ import stat
 import sys
 from typing import Iterable
 
+from refacdir.search_funcs import is_id
 from refacdir.utils.app_info_cache import app_info_cache
 from lib.utils import MissingDirectoryError, Utils
 from refacdir.utils.confirm import confirm_action
@@ -18,6 +19,13 @@ from lib.logger import setup_logger
 logger = setup_logger('duplicate_remover')
 
 # TODO maybe option to not preserve/ignore duplicates if they exist in different subdirectories within the root
+
+def _is_within(path, directory):
+    """True if path is directory or lies below it. Both must be normalized."""
+    path = os.path.normcase(path)
+    directory = os.path.normcase(directory).rstrip(os.sep)
+    return path == directory or path.startswith(directory + os.sep)
+
 
 class DuplicateRemoverHashCache:
     HASH_CACHE_KEY = "cache"
@@ -117,13 +125,19 @@ class DuplicateRemoverHashCache:
 
 
 class DuplicateRemover:
-    INDEX_REGEX = re.compile(r'\s\(\d+\)(.[a-z0-9]{1,5})?$') # regex to match files with indices like " (1)" or " (2)"
+    INDEX_REGEX = re.compile(r'\s\(\d+\)(.[a-z0-9]{1,5})?$', re.IGNORECASE) # regex to match files with indices like " (1)" or " (2)"
     NORMAL_FILE_CHARS_REGEX = re.compile(r'^[\w_\-. ]+$')
     STARTS_WITH_ALPHA_REGEX = re.compile(r'^[A-Za-z]')
+    # A date with an optional time, e.g. "2024-01-15", "20240115_123456"
+    DATE_REGEX = re.compile(
+        r'(?<![A-Za-z0-9])(?:19|20)\d{2}[-_.]?(?:0[1-9]|1[0-2])[-_.]?(?:0[1-9]|[12]\d|3[01])'
+        r'(?:[T_ -]+\d{2}[-_.]?\d{2}(?:[-_.]?\d{2})?)?(?![A-Za-z0-9])'
+    )
 
     def __init__(self, name, source_folders, select_for_folder_depth=False, match_dir=False,
                  recursive=True, exclude_dirs=[], preferred_delete_dirs=[], skip_confirm=False,
-                 app_actions=None, use_hash_cache=True, test=False):
+                 app_actions=None, use_hash_cache=True, test=False, match_name=False,
+                 use_trash=False):
         logger.info(f"Initializing duplicate remover: {name}")
         self.name = name
         self.source_folders = []
@@ -132,6 +146,8 @@ class DuplicateRemover:
         self.duplicates = {}
         self.select_for_folder_depth = select_for_folder_depth
         self.match_dir = match_dir
+        self.match_name = match_name
+        self.use_trash = use_trash
         self.recursive = recursive
         self.dir_separator_char = "\\" if sys.platform.startswith("win") else "/"
         self.exclude_dirs = []
@@ -149,7 +165,7 @@ class DuplicateRemover:
                 if not Utils.isdir_with_retry(full_path):
                     raise MissingDirectoryError(LocalizedText("Invalid exclude directory: {0}", d))
                 logger.info(full_path)
-                self.exclude_dirs.append(full_path)
+                self.exclude_dirs.append(os.path.normpath(full_path))
         if len(preferred_delete_dirs) > 0:
             logger.info("Preferring directories for deletion:")
             for d in preferred_delete_dirs:
@@ -157,7 +173,7 @@ class DuplicateRemover:
                 if not Utils.isdir_with_retry(full_path):
                     raise MissingDirectoryError(LocalizedText("Invalid preferred delete directory: {0}", d))
                 logger.info(full_path)
-                self.preferred_delete_dirs.append(full_path)
+                self.preferred_delete_dirs.append(os.path.normpath(full_path))
 
     def _find_full_path(self, dirname):
         if "{{USER_HOME}}" in dirname:
@@ -207,6 +223,20 @@ class DuplicateRemover:
                 self.handle_duplicates(testing=False)
                 return
             logger.info(_("No change made."))
+            review_payload = self.build_review_payload()
+            if review_payload["obvious_count"] > 0 and review_payload["non_obvious_count"] > 0:
+                if confirm_action(
+                    self.app_actions, title,
+                    _("Remove only the {0} duplicate(s) whose filename matches the kept file?").format(
+                        review_payload["obvious_count"]
+                    ),
+                ):
+                    logger.info(_("User confirmed removal of duplicates with matching filenames"))
+                    for group in review_payload["groups"]:
+                        different = set(group["different_name_files"])
+                        self.remove_files([f for f in group["remove_files"] if f not in different])
+                    return
+                logger.info(_("No change made."))
             if confirm_action(self.app_actions, title, _("Remove duplicates with confirmation one by one?")):
                 logger.info(_("User chose to remove duplicates with individual confirmation"))
                 self.handle_duplicates(testing=False, skip_confirm=False)
@@ -221,16 +251,27 @@ class DuplicateRemover:
     def _remove_index_suffix(self, basename_no_ext: str) -> str:
         return re.sub(r'\s\(\d+\)$', '', basename_no_ext)
 
+    def _name_key(self, file_path: str) -> tuple[str, str]:
+        """The filename reduced to what must be equal for two names to match:
+        case and an index suffix such as " (1)" are ignored."""
+        stem, ext = os.path.splitext(os.path.basename(file_path))
+        return self._remove_index_suffix(stem).strip().lower() or stem.lower(), ext.lower()
+
     def is_obvious_index_duplicate(self, keep_file: str, duplicate_file: str) -> bool:
-        keep_base, keep_ext = os.path.splitext(os.path.basename(keep_file))
-        dup_base, dup_ext = os.path.splitext(os.path.basename(duplicate_file))
-        if keep_ext.lower() != dup_ext.lower():
-            return False
-        keep_norm = self._remove_index_suffix(keep_base).strip().lower()
-        dup_norm = self._remove_index_suffix(dup_base).strip().lower()
-        if not keep_norm or not dup_norm:
-            return False
-        return keep_norm == dup_norm
+        return self._name_key(keep_file) == self._name_key(duplicate_file)
+
+    def _group_key(self, file_hash: str, file_path: str) -> tuple:
+        """Files with equal keys are duplicates of each other under this
+        remover's options. One file per key is kept."""
+        key = (file_hash,)
+        if self.match_dir:
+            key += (os.path.dirname(file_path),)
+        if self.match_name:
+            key += self._name_key(file_path)
+        return key
+
+    def _different_name_files(self, keep_file: str, remove_files: list[str]) -> list[str]:
+        return [f for f in remove_files if not self.is_obvious_index_duplicate(keep_file, f)]
 
     def build_review_payload(self) -> dict:
         groups = []
@@ -239,17 +280,14 @@ class DuplicateRemover:
 
         for file_list in self.duplicates.values():
             keep_file, remove_files = self.determine_duplicates(file_list)
-            if self.match_dir and len(remove_files) == 0:
-                continue
-            obvious = all(self.is_obvious_index_duplicate(keep_file, f) for f in remove_files)
-            if obvious:
-                obvious_count += len(remove_files)
-            else:
-                non_obvious_count += len(remove_files)
+            different_name_files = self._different_name_files(keep_file, remove_files)
+            obvious_count += len(remove_files) - len(different_name_files)
+            non_obvious_count += len(different_name_files)
             groups.append({
                 "keep_file": keep_file,
                 "remove_files": remove_files,
-                "obvious": obvious,
+                "different_name_files": different_name_files,
+                "obvious": not different_name_files,
             })
 
         return {
@@ -268,15 +306,23 @@ class DuplicateRemover:
 
     def remove_files(self, files: Iterable[str]):
         for file_path in files:
-            logger.info(_("Removing file: {0}").format(file_path))
+            if self.use_trash:
+                logger.info(_("Moving file to the trash: {0}").format(file_path))
+            else:
+                logger.info(_("Removing file: {0}").format(file_path))
             try:
-                os.remove(file_path)
+                if self.use_trash:
+                    # A failure leaves the file in place; it is not deleted for good.
+                    from send2trash import send2trash
+                    send2trash(os.path.normpath(file_path))
+                else:
+                    os.remove(file_path)
             except Exception as e:
                 logger.error(_("Failed to remove file {0}: {1}").format(file_path, e))
 
     def is_excluded(self, file_path):
         for d in self.exclude_dirs:
-            if file_path.startswith(d):
+            if _is_within(file_path, d):
                 return True
         return False
 
@@ -317,14 +363,16 @@ class DuplicateRemover:
             for file_path, file_mtime in self._iter_files_with_mtime(source_folder):
                 try:
                     file_hash = self.hash_cache.get_file_hash(source_folder, file_path, file_mtime, self.use_hash_cache)
-                    file_dict[file_hash].append(file_path)
+                    file_dict[self._group_key(file_hash, file_path)].append(file_path)
                 except Exception as e: # FileNotFound error is possible
                     logger.error(_("Error generating hash for \"{0}\": {1}").format(file_path, e))
             if self.use_hash_cache:
                 self.hash_cache.write_hash_cache_entry(source_folder)
         if self.use_hash_cache:
             self.hash_cache.finalize_and_persist(self.source_folders)
-        self.duplicates = {k: v for k, v in file_dict.items() if len(v) > 1}
+        # Overlapping source folders list a file twice; it is no duplicate of itself.
+        unique_files = {k: list(dict.fromkeys(v)) for k, v in file_dict.items()}
+        self.duplicates = {k: v for k, v in unique_files.items() if len(v) > 1}
         if self.has_duplicates():
             logger.info(_("Found {0} sets of duplicate files").format(len(self.duplicates)))
         return self.has_duplicates()
@@ -334,19 +382,11 @@ class DuplicateRemover:
 
     def determine_duplicates(self, file_list):
         best_duplicate = self.select_best_duplicate(file_list)
-        best_duplicate_dir = os.path.dirname(best_duplicate) if self.match_dir else ""
-        def is_valid_duplicate(f, best_duplicate):
-            if f == best_duplicate:
-                return False
-            return not self.match_dir or os.path.dirname(f) == best_duplicate_dir
-        duplicates_to_remove = [f for f in file_list if is_valid_duplicate(f, best_duplicate)]
-        return best_duplicate, duplicates_to_remove
+        return best_duplicate, [f for f in file_list if f != best_duplicate]
 
     def handle_duplicates(self, testing, skip_confirm=True):
         for file_list in self.duplicates.values():
             best_duplicate, duplicates_to_remove = self.determine_duplicates(file_list)
-            if self.match_dir and len(duplicates_to_remove) == 0:
-                continue
             if testing:
                 logger.info(_("Keeping file: {0}").format(best_duplicate))
                 logger.info(_("Removing duplicate files: {0}").format(str(duplicates_to_remove)))
@@ -354,12 +394,20 @@ class DuplicateRemover:
                 if not skip_confirm:
                     logger.info(_("Keeping file: {0}").format(best_duplicate))
                     logger.info(_("Removing duplicate files: {0}").format(str(duplicates_to_remove)))
+                    message = _("Keep {0} and remove {1} duplicate(s)?").format(
+                        best_duplicate, len(duplicates_to_remove)
+                    )
+                    different = self._different_name_files(best_duplicate, duplicates_to_remove)
+                    if different:
+                        warning = _("Warning: the filename differs from the kept file for: {0}").format(
+                            ", ".join(os.path.basename(f) for f in different)
+                        )
+                        logger.warning(warning)
+                        message = warning + "\n\n" + message
                     if not confirm_action(
                         self.app_actions,
                         _("Confirm duplicate removal"),
-                        _("Keep {0} and remove {1} duplicate(s)?").format(
-                            best_duplicate, len(duplicates_to_remove)
-                        ),
+                        message,
                         details="\n".join(duplicates_to_remove),
                     ):
                         logger.info(_("User skipped removal of duplicates"))
@@ -368,11 +416,19 @@ class DuplicateRemover:
 
     def is_preferred_delete_file(self, file_path):
         for d in self.preferred_delete_dirs:
-            if file_path == d or file_path.startswith(d):
+            if _is_within(file_path, d):
                 return True
         return False
 
+    def _has_id_name(self, file_path):
+        """True if the filename looks like a random ID. Dates and an index suffix
+        are ignored, since is_id takes several digit groups for an ID."""
+        stem = self._remove_index_suffix(os.path.splitext(os.path.basename(file_path))[0])
+        return is_id(DuplicateRemover.DATE_REGEX.sub("", stem))
+
     def select_best_duplicate(self, file_list):
+        """The file to keep. After preferred_delete_dirs and folder depth, a name
+        that is not a random ID wins, then the cleaner name, then the oldest file."""
         filtered_list = list(file_list)
         # only keep files that are not in the preferred delete dirs, unless there are none
         if len(self.preferred_delete_dirs) > 0:
@@ -396,21 +452,14 @@ class DuplicateRemover:
             best_candidates = list(filter(lambda f: len(f.split(self.dir_separator_char)) - 1 == highest_dir_separators, best_candidates))
             if len(best_candidates) == 1:
                 return best_candidates[0]
-        candidate_dict = defaultdict(int)
-        for f in best_candidates:
+        def name_rank(f):
             basename = os.path.basename(f)
             index_not_present = DuplicateRemover.INDEX_REGEX.search(basename) is None
             normal_file_chars = DuplicateRemover.NORMAL_FILE_CHARS_REGEX.match(basename) is not None
             starts_with_alpha = DuplicateRemover.STARTS_WITH_ALPHA_REGEX.search(basename) is not None
-            if index_not_present and normal_file_chars and starts_with_alpha:
-                return f
-            count = sum([index_not_present, normal_file_chars, starts_with_alpha])
-            candidate_dict[f] = count
-        highest_count = max(candidate_dict.values())
-        for f, count in candidate_dict.items():
-            if count == highest_count:
-                return f
-        raise Exception("Impossible case")
+            return not self._has_id_name(f), sum([index_not_present, normal_file_chars, starts_with_alpha])
+        # max returns the first of equals, which is the oldest
+        return max(best_candidates, key=name_rank)
 
     def save_report(self):
         logger.info("Generating duplicates report")
@@ -436,7 +485,7 @@ def dups_main(directory_path=".", select_deepest=False, match_dir=False, recursi
     logger.info(f"Starting duplicate removal process in directory: {directory_path}")
     exclude_dirs = Utils.get_list_from_string(exclude_dir_string)
     preferred_delete_dirs = Utils.get_list_from_string(preferred_delete_dirs_string)
-    remover = DuplicateRemover("dups_main", directory_path, select_for_folder_depth=select_deepest,
+    remover = DuplicateRemover("dups_main", [directory_path], select_for_folder_depth=select_deepest,
                                match_dir=match_dir, recursive=recursive, 
                                exclude_dirs=exclude_dirs, preferred_delete_dirs=preferred_delete_dirs,
                                use_hash_cache=use_hash_cache)

@@ -36,6 +36,14 @@ class DuplicateDetailsDialog(SmartDialog):
         self.info.setWordWrap(True)
         layout.addWidget(self.info)
 
+        different_count = sum(len(g.get("different_name_files", [])) for g in self._groups)
+        self.name_warning = QLabel(
+            _("Warning: {0} file(s) marked below have a different filename than the file kept.").format(different_count)
+        )
+        self.name_warning.setWordWrap(True)
+        self.name_warning.setVisible(different_count > 0)
+        layout.addWidget(self.name_warning)
+
         self.list_widget = QListWidget()
         for group_idx, group in enumerate(self._groups, start=1):
             keep_file = group.get("keep_file", "")
@@ -47,8 +55,13 @@ class DuplicateDetailsDialog(SmartDialog):
             header = QListWidgetItem(header_text)
             header.setFlags(Qt.NoItemFlags)
             self.list_widget.addItem(header)
+            different_name_files = set(group.get("different_name_files", []))
             for file_path in group.get("remove_files", []):
-                item = QListWidgetItem(_("  remove -> {0}").format(file_path))
+                if file_path in different_name_files:
+                    item_text = _("  ⚠ different filename: remove -> {0}").format(file_path)
+                else:
+                    item_text = _("  remove -> {0}").format(file_path)
+                item = QListWidgetItem(item_text)
                 item.setData(Qt.UserRole, file_path)
                 item.setFlags(item.flags() | Qt.ItemIsUserCheckable)
                 item.setCheckState(Qt.Checked)
@@ -136,6 +149,11 @@ class DuplicateSummaryDialog(SmartDialog):
         remove_all_btn.clicked.connect(self._on_remove_all)
         button_row.addWidget(remove_all_btn)
 
+        if obvious > 0 and non_obvious > 0:
+            self.remove_matching_btn = QPushButton(_("Remove Matching Filenames Only ({0})").format(obvious))
+            self.remove_matching_btn.clicked.connect(self._on_remove_matching)
+            button_row.addWidget(self.remove_matching_btn)
+
         review_all_btn = QPushButton(_("Review All ({0})").format(total))
         review_all_btn.clicked.connect(self._on_review_all)
         button_row.addWidget(review_all_btn)
@@ -162,6 +180,14 @@ class DuplicateSummaryDialog(SmartDialog):
         self.result_payload = {"action": "remove_all", "files": self._all_removals()}
         self.accept()
 
+    def _on_remove_matching(self):
+        files = []
+        for group in self.payload.get("groups", []):
+            different = set(group.get("different_name_files", []))
+            files.extend(f for f in group.get("remove_files", []) if f not in different)
+        self.result_payload = {"action": "remove_selected", "files": files}
+        self.accept()
+
     def _on_review_all(self):
         groups = self.payload.get("groups", [])
         dlg = DuplicateDetailsDialog(self, groups, _("Review All Duplicate Files"))
@@ -170,7 +196,10 @@ class DuplicateSummaryDialog(SmartDialog):
             self.accept()
 
     def _on_review_non_obvious(self):
-        groups = [g for g in self.payload.get("groups", []) if not g.get("obvious", False)]
+        groups = [
+            {**g, "remove_files": g.get("different_name_files", [])}
+            for g in self.payload.get("groups", []) if not g.get("obvious", False)
+        ]
         dlg = DuplicateDetailsDialog(self, groups, _("Review Non-Obvious Duplicate Files"))
         if dlg.exec() == QDialog.Accepted:
             self.result_payload = {"action": "remove_selected", "files": dlg.selected_files()}
