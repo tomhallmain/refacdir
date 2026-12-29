@@ -484,14 +484,16 @@ class BackupMapping:
                 )
 
     def _stale_target_files(self) -> Iterator[str]:
-        """Target files a mirror run removes: every one without a counterpart
-        in the source scan, so files outside ``file_types`` are included."""
+        """Target files a mirror run removes: those matching ``file_types``
+        that have no counterpart in the source."""
         for root, _dirs, files in os.walk(self.target_dir, topdown=False):
             for name in files:
                 filepath = os.path.join(root, name)
                 if self._is_internal_backup_path(filepath):
                     continue
                 if self._is_file_excluded(filepath) or self._is_file_removal_excluded(filepath):
+                    continue
+                if not self._file_type_match(name):
                     continue
                 rel = os.path.normpath(os.path.relpath(filepath, self.target_dir))
                 if rel not in self._expected_target_rel_paths:

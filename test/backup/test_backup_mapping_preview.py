@@ -138,3 +138,26 @@ def test_preview_matches_what_the_backup_does(tmp_path, mode):
     assert set(preview["to_add_or_update"]) == changed
     assert set(preview["to_remove_stale"]) == target_before.keys() - target_after.keys()
     assert set(preview["to_remove_from_source"]) == source_before.keys() - source_after.keys()
+
+
+@pytest.mark.parametrize("mode", [BackupMode.MIRROR, BackupMode.MIRROR_DUPLICATES])
+def test_mirror_leaves_other_file_types_in_the_target_alone(tmp_path, mode):
+    source = tmp_path / "source"
+    target = tmp_path / "target"
+    source.mkdir()
+    (target / "old").mkdir(parents=True)
+    (source / "keep.txt").write_text("keep", encoding="utf-8")
+    (target / "old" / "stale.txt").write_text("stale", encoding="utf-8")
+    (target / "old" / "other.doc").write_text("another file type", encoding="utf-8")
+
+    mapping = BackupMapping(
+        name="m", source_dir=str(source), target_dir=str(target), file_types=[".txt"], mode=mode,
+    )
+    mapping.setup()
+    assert mapping.preview_changes()["to_remove_stale"] == [str(target / "old" / "stale.txt")]
+    mapping.backup(test=False)
+
+    assert mapping.failures == []
+    assert (target / "keep.txt").exists()
+    assert not (target / "old" / "stale.txt").exists()
+    assert (target / "old" / "other.doc").exists()

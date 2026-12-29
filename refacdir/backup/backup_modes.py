@@ -23,8 +23,8 @@ class BackupMode(Enum):
     PUSH_AND_REMOVE = 0    # Copy files to target and remove from source
     PUSH = 1              # Copy files to target
     PUSH_DUPLICATES = 2   # Copy files to target, allowing duplicates
-    MIRROR = 3           # Make target identical to source
-    MIRROR_DUPLICATES = 4 # Make target identical to source, allowing duplicates
+    MIRROR = 3           # Make target identical to source for the mapping's file types
+    MIRROR_DUPLICATES = 4 # Make target identical to source for the mapping's file types, allowing duplicates
 
 class FailureType(str, Enum):
     """Types of failures that can occur during backup"""

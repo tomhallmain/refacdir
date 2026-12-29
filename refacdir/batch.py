@@ -749,10 +749,10 @@ class BatchJob:
               - ``mode`` (optional, default "PUSH"): one of the BackupMode
                 names — PUSH_AND_REMOVE, PUSH, PUSH_DUPLICATES, MIRROR,
                 MIRROR_DUPLICATES. PUSH_AND_REMOVE removes the backed-up
-                files from source. Both MIRROR modes delete every target file
-                that has no counterpart among the source files matching
-                file_types, INCLUDING target files of other types — get
-                source_dir/target_dir the right way round.
+                files from source. Both MIRROR modes delete target files that
+                match file_types and no longer exist on source — get
+                source_dir/target_dir the right way round. Target files of
+                other types are left alone.
               - ``file_mode`` (optional, default "FILES_AND_DIRS"):
                 FILES_AND_DIRS or DIRS_ONLY.
               - ``hash_mode`` (optional, default "SHA256"): SHA256 (content
