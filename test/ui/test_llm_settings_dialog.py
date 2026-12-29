@@ -12,6 +12,7 @@ from refacdir.batch import ActionType
 from refacdir.config import Config
 from refacdir.llm.api_key import get_api_key, set_api_key
 from refacdir.utils.translations import _
+from ui.config_editor_window import ConfigEditorWindow
 from ui.llm_config_chat_dialog import LLMConfigChatDialog
 from ui.llm_settings_dialog import LLMSettingsDialog, server_lists_model
 
@@ -137,6 +138,15 @@ def test_model_matches_with_and_without_latest_tag():
     assert server_lists_model(["mistral:latest"], "mistral")
     assert server_lists_model(["mistral"], "mistral")
     assert not server_lists_model(["mistral:7b"], "mistral")
+
+
+def test_config_editor_button_opens_the_settings(qtbot, noop_app_actions, monkeypatch):
+    opened = []
+    monkeypatch.setattr(LLMSettingsDialog, "exec", lambda self: opened.append(self.parent()))
+    editor = ConfigEditorWindow(app_actions=noop_app_actions)
+    qtbot.addWidget(editor)
+    editor.llm_settings_btn.click()
+    assert opened == [editor]
 
 
 def test_draft_dialog_shows_the_configured_server(qtbot):

@@ -1,61 +1,87 @@
 # refacdir
-This is a small collection of scripts for file management scripting.
 
-Copy `examples/config_example.yaml` into your user configs directory under a new name and edit it to set up file management actions.
+RefacDir runs scripted file management from YAML configs: renaming, moving, deduplicating, backing up and more. Run it from a desktop UI, the command line or another application.
 
-User configs, caches and logs live outside the repo, in a per-user app data directory:
+## Getting started
 
-- Windows: `%LOCALAPPDATA%\refacdir\` (`configs\`, `cache\`, `logs\`)
-- Linux/macOS: `~/.local/share/refacdir/` (`configs/`, `cache/`, `logs/`)
+1. Copy `examples/config_example.yaml` into your user configs directory under a new name.
+2. Edit it to set up your file management actions.
+3. Start the UI with `python app_qt.py`, or run the actions directly with `python run.py`.
 
-Configs and cache files left in the repo by older versions are moved there automatically on first start.
+Each config file becomes one batch job. Jobs run in order of config file name, and the actions in a file run in the order they are listed. `python run.py --help` lists the command line options.
 
-The cache is encrypted. Its keys sit in `MyPersonalApplicationsService/RefacDir__key_store.json` under `%LOCALAPPDATA%` on Windows, `~/Library/Application Support` on macOS and `$XDG_DATA_HOME` (default `~/.local/share`) elsewhere; only the passphrase protecting them stays in the OS keychain. Keys kept in the keychain by older versions are moved into that file on first start. After every write the key store is backed up to an external drive (set `REFACDIR_KEY_BACKUP_DIR` to choose where). Run `python scripts/key_material.py` to check that backup's state, or `python scripts/key_material.py backup` to take one by hand.
+## Actions
 
-Available batch actions include:
-- Duplicate removal
-- File renaming, including the following functions:
-  - `move_files`
-  - `rename_by_ctime`
-  - `rename_by_mtime`
-- Directory flattening - take all files in recursive directories and flatten them into the base directory
-- Archive extraction - unpack ZIP files matching a name pattern and merge their contents into one directory
-- Trash removal - empty chosen directories, and optionally the system trash
-- Backups, with the following modes:
-  - `PUSH_AND_REMOVE`
-  - `PUSH`
-  - `PUSH_DUPLICATES`
-  - `MIRROR`
-  - `MIRROR_DUPLICATES`
-  - `FILES_AND_DIRS` or `DIRS_ONLY` (both exclusive of the other modes)
-- Observe directory state by counts of file types
-- Image categorization using CLIP (requires [Weidr](https://github.com/tomhallmain/Weidr))
-
-Define custom named functions and sets of file types in the config YAML `filename_mapping_functions` and `filetype_definitions` headers to be referenced in the other parts of the config. Similarly, define your own Python search functions in `custom_file_name_search_funcs.py` in your user configs directory (created from a template on first use; edits apply on the next run) and reference them by name in the config YAML to add custom search logic for gathering files to rename or move.
-
-For the built-in `REP`/`DIGITS`/`HEX`/`ALNUM` pattern primitives, you don't need to declare a named `filename_mapping_functions` entry for every value — an inline `{{type:arg1:arg2}}` form works directly in a pattern, e.g. `{{digits:4}}` (four digits), `{{hex:64}}` (64 uppercase hex chars), or `{{alnum:8:true:_}}` (8 lowercase alphanumeric chars plus underscore). This is purely additive: existing named `filename_mapping_functions` declarations keep working unchanged.
-
-Once all configurations are defined, run `run.py` to perform the actions. The actions will be run in the order they are listed in the config file. Each configuration file will create a batch job which will run in sequence sorted by the name of the config file. Run `python run.py --help` for its options.
+- **Duplicate removal**
+- **File renaming and moving**, with the functions `move_files`, `rename_by_ctime` and `rename_by_mtime`
+- **Directory flattening**: take all files in recursive directories and flatten them into the base directory
+- **Archive extraction**: unpack ZIP files matching a name pattern and merge their contents into one directory
+- **Trash removal**: empty chosen directories, and optionally the system trash
+- **Backups**, with the modes `PUSH_AND_REMOVE`, `PUSH`, `PUSH_DUPLICATES`, `MIRROR` and `MIRROR_DUPLICATES`, or `FILES_AND_DIRS` or `DIRS_ONLY` (both exclusive of the other modes)
+- **Directory observation**: report counts of file types
+- **Image categorization** using CLIP (requires [Weidr](https://github.com/tomhallmain/Weidr))
 
 To let renamer and trash removal mappings skip missing directories instead of failing, enable "Run actions even if some directories are missing" under Operation Settings, or pass `--skip-missing-locations`.
 
-# UI
+## Filename patterns and file types
 
-Start the UI by running `app_qt.py`.
+- **Named definitions:** define filename functions and sets of file types under `filename_mapping_functions` and `filetype_definitions` in the config YAML, then reference them by name elsewhere in the config.
+- **Inline patterns:** the built-in `REP`, `DIGITS`, `HEX` and `ALNUM` primitives need no named definition. Write `{{type:arg1:arg2}}` directly in a pattern:
+  - `{{digits:4}}`: four digits
+  - `{{hex:64}}`: 64 uppercase hex characters
+  - `{{alnum:8:true:_}}`: 8 lowercase alphanumeric characters plus underscore
+- **Python functions:** for custom search logic, define functions in `custom_file_name_search_funcs.py` in your user configs directory and reference them by name in the config YAML. The file is created from a template on first use, and edits apply on the next run.
 
-"Replace Paths" changes or removes a directory path in all config files at once, and lists referenced directories that no longer exist.
+## User interface
 
-"Draft with AI..." in an action's dialog drafts a complete action from a description, using a language model. "LLM Settings..." there sets the server: Ollama (the default, `http://127.0.0.1:11434`), a server with an OpenAI-compatible API (Basalt, llama.cpp, LM Studio, vLLM), or Anthropic. The settings are the `llm_*` keys of `config.json`; the API key is kept in the encrypted key store and sent only to the server it was entered for. With a server on another machine, your descriptions, including any paths in them, are sent there. If responses are cut off, raise the context size (`llm_context_length`, Ollama only). `llm_track_prompts_and_responses` writes prompts and responses unencrypted to the cache directory, for troubleshooting.
+- **Replace Paths** changes or removes a directory path in all config files at once, and lists referenced directories that no longer exist.
+- **Idle shutdown** closes the UI after a period without keyboard or mouse activity. The default is 30 minutes; change it in the sidebar.
 
-The UI exits automatically after a period without keyboard or mouse activity (default 30 minutes; configurable under Operation Settings).
+### Drafting actions with a language model
 
-# Server
+Click "Draft with AI..." in an action's dialog and describe what you want in plain language. The model drafts a complete action, which you can review and preview before applying it.
 
-Set configuration options in `config.json` in your user configs directory (copy from `examples/config_example.json`) for a server port to make use of the server while the UI is running. Calls to the server made with Python's multiprocessing client will update the UI as specified, but leave anything unspecified as already set in the UI. This can be helpful to use in conjunction with other applications that involve images. For an example, see [this class](https://github.com/tomhallmain/Weidr/blob/master/extensions/refacdir_client.py).
+To choose the model server, click "LLM Settings..." in the config editor or in the draft dialog. Supported servers:
 
+- **Ollama** (the default, at `http://127.0.0.1:11434`)
+- **OpenAI-compatible servers**, such as Basalt, llama.cpp, LM Studio and vLLM
+- **Anthropic** (paid)
 
+**Privacy:** if the server is on another machine, your descriptions are sent there, including any paths in them. The API key is stored encrypted and sent only to the server it was entered for.
 
-# Build
+**Troubleshooting:** the settings are stored as `llm_*` keys in `config.json`; restart the app after editing that file by hand. Two of them help when drafts go wrong:
+
+- `llm_context_length` (Ollama only): raise it if responses are cut off. It is also in the settings dialog, as the context size.
+- `llm_track_prompts_and_responses`: set it to `true` to record prompts and responses in the cache directory. The recording is not encrypted.
+
+## Where your data is stored
+
+User configs, caches and logs live outside the repo, in `configs`, `cache` and `logs` under a per-user app data directory:
+
+- Windows: `%LOCALAPPDATA%\refacdir\`
+- Linux and macOS: `~/.local/share/refacdir/`
+
+Configs and cache files left in the repo by older versions are moved there automatically on first start.
+
+### Encryption keys
+
+The cache is encrypted. Its keys are in `MyPersonalApplicationsService/RefacDir__key_store.json`, under:
+
+- Windows: `%LOCALAPPDATA%`
+- macOS: `~/Library/Application Support`
+- Linux: `$XDG_DATA_HOME` (default `~/.local/share`)
+
+Only the passphrase protecting the keys stays in the OS keychain. Keys that older versions kept in the keychain are moved into the file on first start.
+
+After every write, the key store is backed up to an external drive; set `REFACDIR_KEY_BACKUP_DIR` to choose where. To check the state of that backup, run `python scripts/key_material.py`. To take one by hand, run `python scripts/key_material.py backup`.
+
+## Server
+
+While the UI is running, other applications can trigger runs through a local server, using Python's multiprocessing client. A call updates the UI with the options it specifies and leaves the rest as set in the UI. [This class in Weidr](https://github.com/tomhallmain/Weidr/blob/master/extensions/refacdir_client.py) is an example client.
+
+To configure the server port, copy `examples/config_example.json` to `config.json` in your user configs directory and edit it there.
+
+## Build
 
 `python build_exe.py` builds the UI into a single executable with [Nuitka](https://nuitka.net): `dist/RefacDir.exe` on Windows, `dist/RefacDir` on macOS and Linux. Build on each operating system you want an executable for; Nuitka does not cross-compile.
 

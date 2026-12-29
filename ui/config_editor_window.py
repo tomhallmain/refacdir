@@ -28,6 +28,7 @@ from refacdir.utils.translations import _
 
 from refacdir.utils.logger import setup_logger
 from .config_action_dialogs import create_action_dialog
+from .llm_settings_dialog import LLMSettingsDialog
 
 logger = setup_logger("config_editor")
 
@@ -55,6 +56,9 @@ class ConfigEditorWindow(SmartWindow):
         self._build_ui()
         self.reload_config_list()
 
+    def open_llm_settings(self):
+        LLMSettingsDialog(self).exec()
+
     def _build_ui(self):
         self.setMinimumSize(960, 640)
         layout = QVBoxLayout(self)
@@ -72,6 +76,12 @@ class ConfigEditorWindow(SmartWindow):
         self.reload_btn.clicked.connect(self.reload_config_list)
         top_buttons.addWidget(self.reload_btn)
         top_buttons.addStretch()
+
+        # App-wide, so kept apart from the config file buttons.
+        self.llm_settings_btn = QPushButton(_("LLM Settings..."))
+        self.llm_settings_btn.setToolTip(_("Choose the language model server that drafts actions."))
+        self.llm_settings_btn.clicked.connect(self.open_llm_settings)
+        top_buttons.addWidget(self.llm_settings_btn)
 
         layout.addLayout(top_buttons)
 
