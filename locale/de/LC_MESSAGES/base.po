@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-11-07 18:12-0500\n"
-"PO-Revision-Date: 2026-11-07 18:12-0500\n"
+"PO-Revision-Date: 2026-12-29 02:28-0500\n"
 "Last-Translator: Thomas Hall <tomhall.main@gmail.com>\n"
 "Language-Team: de Team <<EMAIL>>\n"
 "Language: de\n"
@@ -12,98 +12,121 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: app_headless.py:254
+#: src/refacdir/headless.py:253
 msgid ""
 "Hold a RefacDir session open with no GUI and serve it over MCP, for an agent"
 " to drive."
 msgstr ""
-"Eine RefacDir‑Sitzung ohne GUI geöffnet halten und über MCP bereitstellen, "
-"damit ein Agent sie steuern kann."
+"Eine RefacDir‑Sitzung ohne Benutzeroberfläche geöffnet halten und über MCP "
+"bereitstellen, damit ein Agent sie steuern kann."
 
-#: app_headless.py:262
+#: src/refacdir/headless.py:261
 msgid ""
 "Comma-separated config paths to select. Default: discover them, each with "
 "the will_run its own YAML sets."
 msgstr ""
-"Durch Kommas getrennte Konfigurationspfade zur Auswahl. Standard: Sie "
-"automatisch entdecken, jeder mit seinem eigenen YAML-Set."
+"Durch Kommas getrennte Pfade der auszuwählenden Konfigurationen. Standard: "
+"automatisch ermitteln, jede mit dem will_run-Wert aus ihrer eigenen "
+"YAML-Datei."
 
-#: app_headless.py:266 app_headless.py:267 app_headless.py:268
+#: src/refacdir/headless.py:265 src/refacdir/headless.py:266
+#: src/refacdir/headless.py:267
 msgid "default: {0}"
 msgstr "Standard: {0}"
 
-#: app_headless.py:271
+#: src/refacdir/headless.py:270
 msgid "Check that this build can serve, then exit without serving."
 msgstr ""
-"Überprüfen Sie, ob dieser Build dienen kann, und beenden Sie dann ohne zu "
-"dienen."
+"Prüfen, ob diese Programmversion den Dienst bereitstellen kann, und dann "
+"beenden, ohne ihn zu starten."
 
-#: app_headless.py:275
+#: src/refacdir/headless.py:274
 msgid "With --smoke-test: fail if OQS key encapsulation is unavailable."
 msgstr ""
-"Mit --smoke-test: Fehlermeldung, falls OQS-Schlüsselverkapselung nicht "
-"verfügbar ist."
+"Mit --smoke-test: Abbruch, falls OQS-Schlüsselverkapselung nicht verfügbar "
+"ist."
 
-#: app_qt.py:89 app_qt.py:153 app_qt.py:215
+#: src/refacdir/ui/main_window.py:82 src/refacdir/ui/main_window.py:147
+#: src/refacdir/ui/main_window.py:209
 msgid "RefacDir"
 msgstr "RefacDir"
 
-#: app_qt.py:219
+#: src/refacdir/ui/main_window.py:213
 msgid "File Management"
 msgstr "Dateiverwaltung"
 
-#: app_qt.py:232
+#: src/refacdir/ui/main_window.py:226
 msgid "Toggle Theme"
-msgstr "Thema umschalten"
+msgstr "Erscheinungsbild wechseln"
 
-#: app_qt.py:237
+#: src/refacdir/ui/main_window.py:231
 msgid "Run tests"
 msgstr "Tests ausführen"
 
-#: app_qt.py:242
+#: src/refacdir/ui/main_window.py:236
 msgid "Run Operations"
 msgstr "Vorgänge ausführen"
 
-#: app_qt.py:248
+#: src/refacdir/ui/main_window.py:242
 msgid "Edit Configs"
 msgstr "Konfigurationen bearbeiten"
 
-#: app_qt.py:253
+#: src/refacdir/ui/main_window.py:247
+#: src/refacdir/ui/path_replace_dialog.py:48
+#: src/refacdir/ui/path_replace_dialog.py:228
+#: src/refacdir/ui/path_replace_dialog.py:246
+#: src/refacdir/ui/path_replace_dialog.py:253
+#: src/refacdir/ui/path_replace_dialog.py:261
+#: src/refacdir/ui/path_replace_dialog.py:275
+#: src/refacdir/ui/path_replace_dialog.py:282
+#: src/refacdir/ui/path_replace_dialog.py:287
+#: src/refacdir/ui/path_replace_dialog.py:297
+#: src/refacdir/ui/path_replace_dialog.py:307
+msgid "Replace Paths"
+msgstr "Pfade ersetzen"
+
+#: src/refacdir/ui/main_window.py:249
+msgid "Change or remove a directory path in all config files at once."
+msgstr ""
+"Verzeichnispfad in allen Konfigurationsdateien gleichzeitig ändern oder "
+"entfernen."
+
+#: src/refacdir/ui/main_window.py:253
 msgid "Job History"
 msgstr "Auftragsverlauf"
 
-#: app_qt.py:260
+#: src/refacdir/ui/main_window.py:260
 msgid "Idle shutdown"
 msgstr "Leerlaufabschaltung"
 
-#: app_qt.py:263
+#: src/refacdir/ui/main_window.py:263
 msgid " min"
 msgstr " Min"
 
-#: app_qt.py:264
+#: src/refacdir/ui/main_window.py:264
 msgid ""
 "Close the UI after this many minutes without keyboard or mouse activity."
 msgstr ""
-"Schließe die Benutzeroberfläche nach dieser Anzahl Minuten ohne Tastatur‑ "
-"oder Mausaktivität."
+"Die Benutzeroberfläche wird nach dieser Anzahl Minuten ohne Tastatur‑ oder "
+"Mausaktivität geschlossen."
 
-#: app_qt.py:276
+#: src/refacdir/ui/main_window.py:276
 msgid "Search Configurations"
 msgstr "Konfigurationen suchen"
 
-#: app_qt.py:281
+#: src/refacdir/ui/main_window.py:281
 msgid "Type to filter..."
 msgstr "Text zum Filtern eingeben..."
 
-#: app_qt.py:292
+#: src/refacdir/ui/main_window.py:292
 msgid "Available Configurations"
 msgstr "Verfügbare Konfigurationen"
 
-#: app_qt.py:333
+#: src/refacdir/ui/main_window.py:333
 msgid "File Management Dashboard"
-msgstr "Dateiverwaltungs-Armaturenbrett"
+msgstr "Übersicht der Dateiverwaltung"
 
-#: app_qt.py:337
+#: src/refacdir/ui/main_window.py:337
 msgid ""
 "Configure and run file management operations with ease. Select "
 "configurations from the sidebar and customize options below."
@@ -112,117 +135,638 @@ msgstr ""
 "Wählen Sie Konfigurationen aus der Seitenleiste aus und passen Sie die "
 "Optionen unten an."
 
-#: app_qt.py:353
+#: src/refacdir/ui/main_window.py:353
 msgid "Operation Settings"
-msgstr "Betriebseinstellungen"
+msgstr "Einstellungen der Vorgänge"
 
-#: app_qt.py:362
+#: src/refacdir/ui/main_window.py:362
 msgid "Recur Selected Actions"
 msgstr "Ausgewählte Aktionen wiederholen"
 
-#: app_qt.py:366
+#: src/refacdir/ui/main_window.py:366
 msgid "Test Mode"
-msgstr "Prüfmodus"
+msgstr "Testmodus"
 
-#: app_qt.py:370
+#: src/refacdir/ui/main_window.py:370
 msgid "Skip Confirmations"
 msgstr "Bestätigungen überspringen"
 
-#: app_qt.py:374
+#: src/refacdir/ui/main_window.py:374
 msgid "Only Observers"
 msgstr "Nur Beobachter"
 
-#: app_qt.py:379
+#: src/refacdir/ui/main_window.py:379
 msgid "Persist YAML definition caches between batch runs"
-msgstr "YAML-Definitions-Caches zwischen Stapeldurchläufen beibehalten"
+msgstr ""
+"Zwischengespeicherte YAML-Definitionen zwischen Stapeldurchläufen "
+"beibehalten"
 
-#: app_qt.py:383
+#: src/refacdir/ui/main_window.py:383
 msgid ""
 "Unchecked (default): at each run, clear filename_mapping_functions and "
 "filetype_definitions registries before loading configs in this run. Checked:"
 " keep definitions from earlier runs in this session (legacy)."
 msgstr ""
-"Nicht aktiviert (Standard): bei jedem Durchlauf die "
-"Registries filename_mapping_functions und filetype_definitions leeren, bevor"
-" die Konfigurationen in diesem Durchlauf geladen werden. Aktiviert: "
-"Definitionen aus früheren Durchläufen in dieser Sitzung behalten (Legacy)."
+"Nicht aktiviert (Standard): bei jedem Durchlauf die Register "
+"filename_mapping_functions und filetype_definitions leeren, bevor die "
+"Konfigurationen in diesem Durchlauf geladen werden. Aktiviert: Definitionen "
+"aus früheren Durchläufen in dieser Sitzung behalten (bisheriges Verhalten)."
 
-#: app_qt.py:404
+#: src/refacdir/ui/main_window.py:394
+msgid "Run actions even if some directories are missing"
+msgstr "Aktionen ausführen, auch wenn Verzeichnisse fehlen"
+
+#: src/refacdir/ui/main_window.py:398
+msgid ""
+"Applies to renamer and trash remover mappings. Checked: a mapping skips "
+"directories that are not found and runs on the others. It still fails if "
+"none of its directories are found. Unchecked (default): a missing directory "
+"fails the whole mapping."
+msgstr ""
+"Gilt für Umbenennungs- und Papierkorb-Entferner-Zuordnungen. Aktiviert: "
+"Eine Zuordnung überspringt Verzeichnisse, die nicht gefunden werden, und "
+"wird für die anderen ausgeführt. Sie schlägt trotzdem fehl, wenn keines "
+"ihrer Verzeichnisse gefunden wird. Nicht aktiviert (Standard): Ein "
+"fehlendes Verzeichnis lässt die gesamte Zuordnung fehlschlagen."
+
+#: src/refacdir/ui/main_window.py:420
 msgid "Operation Status"
-msgstr "Betriebsstatus"
+msgstr "Status der Vorgänge"
 
-#: app_qt.py:408 app_qt.py:611 app_qt.py:1090
+#: src/refacdir/ui/main_window.py:424 src/refacdir/ui/main_window.py:628
+#: src/refacdir/ui/main_window.py:1142
 msgid "Ready"
-msgstr "Fertig"
+msgstr "Bereit"
 
-#: app_qt.py:439
 #: build/nuitka/app_qt.dist/test/ui/test_main_window_toggle_theme.py:31
+#: src/refacdir/ui/main_window.py:455
 #: test/ui/test_main_window_toggle_theme.py:31
 msgid "Theme switched to dark."
-msgstr "Thema auf Dunkel umgeschaltet."
+msgstr "Dunkles Erscheinungsbild aktiviert."
 
-#: app_qt.py:439
 #: build/nuitka/app_qt.dist/test/ui/test_main_window_toggle_theme.py:27
+#: src/refacdir/ui/main_window.py:455
 #: test/ui/test_main_window_toggle_theme.py:27
 msgid "Theme switched to light."
-msgstr "Thema auf hell umgestellt."
+msgstr "Helles Erscheinungsbild aktiviert."
 
-#: app_qt.py:563
 #: build/nuitka/app_qt.dist/test/ui/test_main_window_run_config.py:100
+#: src/refacdir/ui/main_window.py:579
 #: test/ui/test_main_window_run_config.py:100
 msgid "Queue full"
 msgstr "Warteschlange voll"
 
-#: app_qt.py:592
+#: src/refacdir/ui/main_window.py:609
 msgid "Running operations..."
-msgstr "Betrieb läuft..."
+msgstr "Vorgänge werden ausgeführt..."
 
-#: app_qt.py:600 app_qt.py:866
 #: build/nuitka/app_qt.dist/test/ui/test_main_window_run_config.py:65
-#: test/ui/test_main_window_run_config.py:65 ui/log_panel.py:133
-#: ui/test_results_window.py:497
+#: src/refacdir/ui/log_panel.py:133 src/refacdir/ui/main_window.py:617
+#: src/refacdir/ui/main_window.py:909
+#: src/refacdir/ui/test_results_window.py:497
+#: test/ui/test_main_window_run_config.py:65
 msgid "Error"
 msgstr "Fehler"
 
-#: app_qt.py:601
+#: src/refacdir/ui/main_window.py:618
 msgid "Operation failed"
 msgstr "Vorgang fehlgeschlagen"
 
-#: app_qt.py:751
+#: src/refacdir/ui/main_window.py:794
 msgid "Config saved: {0}"
 msgstr "Konfiguration gespeichert: {0}"
 
-#: app_qt.py:814
 #: build/nuitka/app_qt.dist/test/ui/test_main_window_confirm.py:58
-#: test/ui/test_main_window_confirm.py:58
+#: src/refacdir/ui/main_window.py:857 test/ui/test_main_window_confirm.py:58
 msgid "Waiting for confirmation: {0}"
 msgstr "Warten auf Bestätigung: {0}"
 
-#: app_qt.py:866
+#: src/refacdir/ui/main_window.py:909
 msgid "Config not found: {0}"
 msgstr "Konfiguration nicht gefunden: {0}"
 
-#: app_qt.py:872
+#: src/refacdir/ui/path_replace_dialog.py:66
+msgid ""
+"Changes a directory path, and every path under it, in all config files at "
+"once (enabled or not). Only directory fields are changed. Search first, "
+"check the hits, then apply; each changed file is backed up and the last "
+"change can be undone."
+msgstr ""
+"Ändert einen Verzeichnispfad und alle Pfade darunter in allen "
+"Konfigurationsdateien auf einmal (aktiviert oder nicht). Es werden nur "
+"Verzeichnispfelder geändert. Zuerst suchen, Treffer prüfen, dann anwenden; "
+"jede geänderte Datei wird gesichert und die letzte Änderung kann rückgängig "
+"gemacht werden."
+
+#: src/refacdir/ui/path_replace_dialog.py:75
+msgid "Replace"
+msgstr "Ersetzen"
+
+#: src/refacdir/ui/path_replace_dialog.py:85
+msgid "Mode"
+msgstr "Modus"
+
+#: src/refacdir/ui/path_replace_dialog.py:88
+msgid "Old path"
+msgstr "Alter Pfad"
+
+#: src/refacdir/ui/path_replace_dialog.py:91
+msgid "New path"
+msgstr "Neuer Pfad"
+
+#: src/refacdir/ui/path_replace_dialog.py:104
+#: src/refacdir/ui/path_replace_dialog.py:125
+msgid "Mapping"
+msgstr "Zuordnung"
+
+#: src/refacdir/ui/path_replace_dialog.py:104
+#: src/refacdir/ui/path_replace_dialog.py:125
+msgid "Field"
+msgstr "Feld"
+
+#: src/refacdir/ui/path_replace_dialog.py:104
+msgid "Old value"
+msgstr "Alter Wert"
+
+#: src/refacdir/ui/path_replace_dialog.py:104
+msgid "New value"
+msgstr "Neuer Wert"
+
+#: src/refacdir/ui/path_replace_dialog.py:104
+msgid "Note"
+msgstr "Hinweis"
+
+#: src/refacdir/ui/path_replace_dialog.py:108
+msgid "Hits"
+msgstr "Treffer"
+
+#: src/refacdir/ui/path_replace_dialog.py:113
+msgid "Find Missing Directories"
+msgstr "Fehlende Verzeichnisse finden"
+
+#: src/refacdir/ui/path_replace_dialog.py:116
+msgid "Replace This Path..."
+msgstr "Diesen Pfad ersetzen..."
+
+#: src/refacdir/ui/path_replace_dialog.py:119
+msgid "Remove This Path"
+msgstr "Diesen Pfad entfernen"
+
+#: src/refacdir/ui/path_replace_dialog.py:128
+msgid "Missing Directories"
+msgstr "Fehlende Verzeichnisse"
+
+#: src/refacdir/ui/path_replace_dialog.py:136
+msgid "Undo Last Change"
+msgstr "Letzte Änderung rückgängig machen"
+
+#: src/refacdir/ui/path_replace_dialog.py:197
+msgid "(removed)"
+msgstr "(entfernt)"
+
+#: src/refacdir/ui/path_replace_dialog.py:213
+msgid "Manual: "
+msgstr "Von Hand: "
+
+#: src/refacdir/ui/path_replace_dialog.py:215
+msgid "Note: "
+msgstr "Hinweis: "
+
+#: src/refacdir/ui/path_replace_dialog.py:234
+msgid "{0} hit(s), {1} applicable, in {2} config file(s)."
+msgstr "{0} Treffer, {1} anwendbar, in {2} Konfigurationsdatei(en)."
+
+#: src/refacdir/ui/path_replace_dialog.py:236
+#: src/refacdir/ui/path_replace_dialog.py:324
+msgid "Unreadable configs: {0}"
+msgstr "Unlesbare Konfigurationen: {0}"
+
+#: src/refacdir/ui/path_replace_dialog.py:247
+msgid "A batch run is in progress. Apply the change once it has finished."
+msgstr ""
+"Es läuft ein Stapeldurchlauf. Wenden Sie die Änderung an, sobald er beendet "
+"ist."
+
+#: src/refacdir/ui/path_replace_dialog.py:254
+msgid ""
+"Change {0} value(s) in {1} config file(s)? Each file is backed up first."
+msgstr ""
+"{0} Wert(e) in {1} Konfigurationsdatei(en) ändern? Jede Datei wird zuerst "
+"gesichert."
+
+#: src/refacdir/ui/path_replace_dialog.py:264
+msgid "{0} value(s) changed in {1} config file(s)."
+msgstr "{0} Wert(e) in {1} Konfigurationsdatei(en) geändert."
+
+#: src/refacdir/ui/path_replace_dialog.py:269
+msgid "Rewritten with normalized indentation: {0}"
+msgstr "Neu geschrieben mit normalisierter Einrückung: {0}"
+
+#: src/refacdir/ui/path_replace_dialog.py:271
+msgid "Not changed: {0}: {1}"
+msgstr "Nicht geändert: {0}: {1}"
+
+#: src/refacdir/ui/path_replace_dialog.py:273
+msgid "Check: {0}: {1}"
+msgstr "Prüfung: {0}: {1}"
+
+#: src/refacdir/ui/path_replace_dialog.py:283
+msgid "A batch run is in progress. Undo the change once it has finished."
+msgstr ""
+"Es läuft ein Stapeldurchlauf. Machen Sie die Änderung rückgängig, sobald er "
+"beendet ist."
+
+#: src/refacdir/ui/path_replace_dialog.py:287
+msgid "Restore the config files changed by the last path change?"
+msgstr ""
+"Sollen die durch die letzte Pfadänderung geänderten Konfigurationsdateien "
+"wiederhergestellt werden?"
+
+#: src/refacdir/ui/path_replace_dialog.py:293
+msgid "{0} config file(s) restored."
+msgstr "{0} Konfigurationsdatei(en) wiederhergestellt."
+
+#: src/refacdir/ui/path_replace_dialog.py:295
+msgid "Not restored: {0}: {1}"
+msgstr "Nicht wiederhergestellt: {0}: {1}"
+
+#: src/refacdir/ui/path_replace_dialog.py:312
+msgid "not reachable"
+msgstr "nicht erreichbar"
+
+#: src/refacdir/ui/path_replace_dialog.py:312
+msgid "missing"
+msgstr "fehlt"
+
+#: src/refacdir/ui/path_replace_dialog.py:315
+msgid "{0} reference(s)"
+msgstr "{0} Referenz(en)"
+
+#: src/refacdir/ui/path_replace_dialog.py:322
+msgid "{0} missing directory(s) found."
+msgstr "{0} fehlende(s) Verzeichnis(se) gefunden."
+
 #: build/nuitka/app_qt.dist/test/ui/test_main_window_run_config.py:74
+#: src/refacdir/ui/main_window.py:915
 #: test/ui/test_main_window_run_config.py:74
 msgid "Config not enabled"
 msgstr "Konfiguration nicht aktiviert"
 
-#: app_qt.py:873
 #: build/nuitka/app_qt.dist/test/ui/test_main_window_run_config.py:74
+#: src/refacdir/ui/main_window.py:916
 #: test/ui/test_main_window_run_config.py:74
 msgid "Check {0} to run it."
-msgstr "Prüfen Sie {0}, um es auszuführen."
+msgstr "Kreuzen Sie {0} an, um die Konfiguration auszuführen."
 
-#: app_qt.py:887
 #: build/nuitka/app_qt.dist/test/ui/test_main_window_source_drift.py:26
+#: src/refacdir/ui/main_window.py:930
 #: test/ui/test_main_window_source_drift.py:26
 msgid "This build differs from its source checkout. Details are in the log."
 msgstr ""
-"Dieser Build unterscheidet sich vom Quell-Checkout. Einzelheiten stehen im "
-"Protokoll."
+"Diese Programmversion weicht von ihrem Quellverzeichnis ab. Einzelheiten "
+"stehen im Protokoll."
 
-#: run.py:11
+#: src/refacdir/cli.py:88
+msgid "Expected config file paths list not found"
+msgstr "Erwartete Liste der Konfigurationsdateipfade nicht gefunden"
+
+#: src/refacdir/cli.py:97
+msgid "Invalid config list provided: {0}"
+msgstr "Ungültige Konfigurationsliste angegeben: {0}"
+
+#: build/nuitka/app_qt.dist/test/ui/test_config_editor_paths.py:94
+#: src/refacdir/ui/config_editor_window.py:103
+#: src/refacdir/ui/config_editor_window.py:298
+#: test/ui/test_config_editor_paths.py:94
+msgid "(new config)"
+msgstr "(neue Konfiguration)"
+
+#: build/nuitka/app_qt.dist/test/ui/test_log_panel.py:132
+#: src/refacdir/ui/log_panel.py:140 test/ui/test_log_panel.py:132
+msgid "Clear"
+msgstr "Leeren"
+
+#: build/nuitka/app_qt.dist/test/ui/test_log_panel.py:133
+#: src/refacdir/ui/log_panel.py:131 test/ui/test_log_panel.py:133
+msgid "Info"
+msgstr "Info"
+
+#: src/refacdir/server/mcp_server.py:553
+msgid "Run these configs live? Files may be moved, renamed or deleted."
+msgstr ""
+"Diese Konfigurationen tatsächlich ausführen? Dateien können verschoben, "
+"umbenannt oder gelöscht werden."
+
+#: src/refacdir/server/mcp_server.py:561
+msgid "(could not read: {0})"
+msgstr "(konnte nicht gelesen werden: {0})"
+
+#: src/refacdir/server/mcp_server.py:568
+msgid "Duplicate policy: {0}"
+msgstr "Richtlinie für Duplikate: {0}"
+
+#: src/refacdir/server/mcp_server.py:601
+msgid "Run this batch for real"
+msgstr "Diesen Stapel tatsächlich ausführen"
+
+#: src/refacdir/archive_extractor.py:220
+msgid "{0}: skipping member with unsafe path {1!r} in {2}"
+msgstr "{0}: Element mit unsicherem Pfad {1!r} in {2} wird übersprungen"
+
+#: src/refacdir/archive_extractor.py:278 src/refacdir/trash_remover.py:361
+#: src/refacdir/trash_remover.py:494
+msgid "{0}: could not read {1}: {2}"
+msgstr "{0}: {1} konnte nicht gelesen werden: {2}"
+
+#: src/refacdir/archive_extractor.py:282
+msgid "{0}: no extractable files found for pattern {1} in {2}"
+msgstr "{0}: Keine extrahierbaren Dateien für Muster {1} in {2} gefunden"
+
+#: src/refacdir/archive_extractor.py:291
+msgid "TEST (dry run) {0}: nothing extracted or deleted"
+msgstr "TEST (Probelauf) {0}: nichts extrahiert oder gelöscht"
+
+#: src/refacdir/archive_extractor.py:294
+msgid "TEST {0}: would extract {1} file(s) from {2} archive(s) into {3}"
+msgstr "TEST {0}: würde {1} Datei(en) aus {2} Archiv(en) nach {3} extrahieren"
+
+#: src/refacdir/archive_extractor.py:298
+msgid "TEST extract {0} from {1} -> {2}{3}"
+msgstr "TEST: {0} aus {1} extrahieren -> {2}{3}"
+
+#: src/refacdir/archive_extractor.py:300
+#: src/refacdir/named_subdir_collector.py:224
+#: src/refacdir/trash_remover.py:417
+msgid "TEST ... and {0} more"
+msgstr "TEST ... und {0} weitere"
+
+#: src/refacdir/archive_extractor.py:302
+msgid "TEST {0}: would remove {1} source archive(s)"
+msgstr "TEST {0}: würde {1} Quellarchiv(e) entfernen"
+
+#: src/refacdir/archive_extractor.py:306
+msgid "{0}: extracting {1} file(s) from {2} archive(s) into {3}"
+msgstr "{0}: {1} Datei(en) aus {2} Archiv(en) werden nach {3} extrahiert"
+
+#: src/refacdir/archive_extractor.py:310
+msgid "Confirm archive extraction"
+msgstr "Archivextraktion bestätigen"
+
+#: src/refacdir/archive_extractor.py:311
+msgid "\"{0}\": extract {1} file(s) from {2} archive(s) into {3}?"
+msgstr "\"{0}\": {1} Datei(en) aus {2} Archiv(en) nach {3} extrahieren?"
+
+#: src/refacdir/archive_extractor.py:315
+msgid "Source archives will be deleted afterwards."
+msgstr "Quellarchive werden anschließend gelöscht."
+
+#: src/refacdir/archive_extractor.py:318 src/refacdir/batch_renamer.py:265
+#: src/refacdir/image_categorizer.py:108
+#: src/refacdir/named_subdir_collector.py:237
+#: src/refacdir/trash_remover.py:388
+msgid "Operation cancelled by user"
+msgstr "Vorgang vom Benutzer abgebrochen"
+
+#: src/refacdir/archive_extractor.py:337
+msgid "extracted {0} -> {1} (renamed)"
+msgstr "{0} extrahiert -> {1} (umbenannt)"
+
+#: src/refacdir/archive_extractor.py:339
+msgid "extracted {0} -> {1}"
+msgstr "{0} extrahiert -> {1}"
+
+#: src/refacdir/archive_extractor.py:343
+msgid "{0}: failed to extract {1} from {2}: {3}"
+msgstr "{0}: Fehler beim Extrahieren von {1} aus {2}: {3}"
+
+#: src/refacdir/archive_extractor.py:347
+msgid "{0}: failed to open {1}: {2}"
+msgstr "{0}: Öffnen von {1} fehlgeschlagen: {2}"
+
+#: src/refacdir/archive_extractor.py:349
+msgid "{0}: extracted {1} file(s) into {2}"
+msgstr "{0}: {1} Datei(en) nach {2} extrahiert"
+
+#: src/refacdir/archive_extractor.py:351
+msgid "{0}: {1} file(s) renamed to avoid name collisions"
+msgstr "{0}: {1} Datei(en) umbenannt, um Namenskonflikte zu vermeiden"
+
+#: src/refacdir/archive_extractor.py:361
+msgid "{0}: keeping {1}, not every member extracted successfully"
+msgstr "{0}: {1} beibehalten, nicht jedes Element wurde erfolgreich extrahiert"
+
+#: src/refacdir/archive_extractor.py:365
+msgid "{0}: removed source archive {1}"
+msgstr "{0}: Quellarchiv {1} entfernt"
+
+#: src/refacdir/archive_extractor.py:367
+msgid "{0}: failed to remove source archive {1}"
+msgstr "{0}: Fehler beim Entfernen des Quellarchivs {1}"
+
+#: src/refacdir/batch.py:82
+msgid "No config files found!"
+msgstr "Keine Konfigurationsdateien gefunden!"
+
+#: src/refacdir/batch.py:310
+msgid "Starting batch operations..."
+msgstr "Stapelverarbeitung wird gestartet..."
+
+#: src/refacdir/batch.py:321
+msgid "Processing config {0}/{1}: {2}"
+msgstr "Konfiguration {0}/{1} wird verarbeitet: {2}"
+
+#: src/refacdir/batch.py:326
+msgid "Batch operations completed with {0} skipped actions"
+msgstr "Stapelverarbeitung abgeschlossen, {0} Aktionen übersprungen"
+
+#: src/refacdir/batch.py:327
+msgid "Batch operations completed (skipped {0} actions)"
+msgstr "Stapelverarbeitung abgeschlossen ({0} Aktionen übersprungen)"
+
+#: src/refacdir/batch.py:329
+msgid "Batch operations completed successfully"
+msgstr "Stapelverarbeitung erfolgreich abgeschlossen"
+
+#: src/refacdir/batch.py:330
+msgid "Batch operations completed"
+msgstr "Stapelverarbeitung abgeschlossen"
+
+#: src/refacdir/batch.py:335
+msgid "Batch job cancelled"
+msgstr "Stapelauftrag abgebrochen"
+
+#: src/refacdir/batch.py:337
+msgid "Batch job interrupted by user"
+msgstr "Stapelauftrag vom Benutzer unterbrochen"
+
+#: src/refacdir/batch.py:338
+msgid "Exiting prematurely at user request..."
+msgstr "Vorzeitiges Beenden auf Benutzerwunsch..."
+
+#: src/refacdir/batch.py:341
+msgid "Operations cancelled by user"
+msgstr "Vorgänge vom Benutzer abgebrochen"
+
+#: src/refacdir/batch.py:358
+msgid "Config {0} failed to load: {1}"
+msgstr "Konfiguration {0} konnte nicht geladen werden: {1}"
+
+#: src/refacdir/batch.py:365
+msgid "{0} is set to will run = False, skipping..."
+msgstr "{0} ist auf will run = False gesetzt und wird übersprungen..."
+
+#: src/refacdir/batch.py:371
+msgid "Config {0} failed to load: no actions found in the config file."
+msgstr ""
+"Konfiguration {0} konnte nicht geladen werden: Keine Aktionen in der "
+"Konfigurationsdatei gefunden."
+
+#: src/refacdir/batch.py:394
+msgid "Config {0} stopped after {1} actions (skipped {2} actions)"
+msgstr ""
+"Konfiguration {0} wurde nach {1} Aktionen beendet ({2} Aktionen "
+"übersprungen)"
+
+#: src/refacdir/batch.py:396
+msgid "Config {0}/{1}: {2} stopped after {3} actions (skipped {4} actions)"
+msgstr ""
+"Konfiguration {0}/{1}: {2} wurde nach {3} Aktionen beendet ({4} Aktionen "
+"übersprungen)"
+
+#: src/refacdir/batch.py:419
+msgid "{0} {1} job(s) completed"
+msgstr "{0} Auftrag/Aufträge vom Typ {1} abgeschlossen"
+
+#: src/refacdir/batch.py:424
+msgid "{0} {1} job(s) failed"
+msgstr "{0} Auftrag/Aufträge vom Typ {1} fehlgeschlagen"
+
+#: src/refacdir/batch.py:431
+msgid "{0} completed, {1} skipped."
+msgstr "{0} abgeschlossen, {1} übersprungen."
+
+#: src/refacdir/batch.py:433
+msgid "{0} completed."
+msgstr "{0} abgeschlossen."
+
+#: src/refacdir/batch.py:435
+msgid "{0} skipped."
+msgstr "{0} übersprungen."
+
+#: src/refacdir/batch.py:439 src/refacdir/ui/batch_history_window.py:74
+msgid "Failures:"
+msgstr "Fehler:"
+
+#: src/refacdir/batch.py:443
+msgid "Batch Operations Failed"
+msgstr "Stapelverarbeitung fehlgeschlagen"
+
+#: src/refacdir/batch.py:445
+msgid "All operations completed successfully"
+msgstr "Alle Vorgänge wurden erfolgreich abgeschlossen"
+
+#: src/refacdir/batch.py:452
+msgid "{0} - Skipping {1} action"
+msgstr "{0} - Aktion {1} wird übersprungen"
+
+#: src/refacdir/batch.py:455
+msgid "Config {0}/{1}: Running {2} action in {3}"
+msgstr "Konfiguration {0}/{1}: Aktion {2} wird in {3} ausgeführt"
+
+#: src/refacdir/batch.py:466
+msgid "Invalid action configuration in {0} at index {1}: {2}"
+msgstr "Ungültige Aktionskonfiguration in {0} bei Index {1}: {2}"
+
+#: src/refacdir/batch.py:472
+msgid "Failed to run action at index {0} in {1}: {2}"
+msgstr "Fehler beim Ausführen der Aktion bei Index {0} in {1}: {2}"
+
+#: src/refacdir/batch.py:503
+msgid "Error in {0}, {1} action \"{2}\": {3}"
+msgstr "Fehler in {0}, Aktion {1} \"{2}\": {3}"
+
+#: src/refacdir/batch.py:509
+msgid "Error in {0}, {1} action #{2}: {3}"
+msgstr "Fehler in {0}, Aktion {1} #{2}: {3}"
+
+#: src/refacdir/batch.py:521
+msgid "Config {0}/{1}: Running {2} {3}/{4} in {5}"
+msgstr "Konfiguration {0}/{1}: {2} {3}/{4} wird in {5} ausgeführt"
+
+#: src/refacdir/batch.py:536
+msgid "{0}: {1} action \"{2}\" failed: {3}"
+msgstr "{0}: Aktion {1} \"{2}\" fehlgeschlagen: {3}"
+
+#: src/refacdir/batch.py:547
+msgid "{0} - Skipping renamer mapping {1} (will_run=false)"
+msgstr "{0} - Umbenennungszuordnung {1} wird übersprungen (will_run=false)"
+
+#: src/refacdir/batch.py:559
+msgid "Error in {0}, renamer mapping \"{1}\": {2}"
+msgstr "Fehler in {0}, Umbenennungszuordnung \"{1}\": {2}"
+
+#: src/refacdir/batch.py:565
+msgid "Error in {0}, renamer mapping #{1}: {2}"
+msgstr "Fehler in {0}, Umbenennungszuordnung #{1}: {2}"
+
+#: src/refacdir/batch.py:577
+msgid "Config {0}/{1}: Running renamer mapping {2}/{3} in {4}"
+msgstr ""
+"Konfiguration {0}/{1}: Umbenennungszuordnung {2}/{3} wird in {4} ausgeführt"
+
+#: src/refacdir/batch.py:589
+msgid "{0}: renamer mapping \"{1}\" failed: {2}"
+msgstr "{0}: Umbenennungszuordnung \"{1}\" fehlgeschlagen: {2}"
+
+#: src/refacdir/batch.py:632
+msgid "Duplicate remover {0}: duplicate_policy is cancel, keeping duplicates"
+msgstr ""
+"Duplikat-Entferner {0}: duplicate_policy ist cancel, Duplikate werden "
+"beibehalten"
+
+#: src/refacdir/batch_renamer.py:115 src/refacdir/trash_remover.py:356
+msgid "{0} - Directory not found, skipping location: {1}"
+msgstr "{0} - Verzeichnis nicht gefunden, Ort wird übersprungen: {1}"
+
+#: src/refacdir/batch_renamer.py:195
+msgid ""
+"{0} matches more than one search pattern in this mapping; keeping it under "
+"the first pattern only."
+msgstr ""
+"{0} entspricht in dieser Zuordnung mehr als einem Suchmuster; es wird nur "
+"unter dem ersten Muster beibehalten."
+
+#: src/refacdir/batch_renamer.py:238
+msgid "TESTING BATCH RENAME PROCESS: {0} (no change to be made)"
+msgstr "PROBELAUF DER STAPELUMBENENNUNG: {0} (es wird nichts geändert)"
+
+#: build/nuitka/app_qt.dist/test/renamer/test_batch_renamer_single_scan.py:136
+#: src/refacdir/batch_renamer.py:240
+#: test/renamer/test_batch_renamer_single_scan.py:136
+msgid "{0} - No files found at {1} ({2})"
+msgstr "{0} - Keine Dateien gefunden unter {1} ({2})"
+
+#: build/nuitka/app_qt.dist/test/renamer/test_batch_renamer_single_scan.py:140
+#: build/nuitka/app_qt.dist/test/renamer/test_batch_renamer_single_scan.py:157
+#: src/refacdir/batch_renamer.py:245
+#: test/renamer/test_batch_renamer_single_scan.py:140
+#: test/renamer/test_batch_renamer_single_scan.py:157
+msgid "BATCH RENAME PROCESS STARTED: {0}"
+msgstr "STAPELUMBENENNUNG GESTARTET: {0}"
+
+#: src/refacdir/batch_renamer.py:261
+msgid "Confirm renaming"
+msgstr "Umbenennen bestätigen"
+
+#: src/refacdir/batch_renamer.py:262
+msgid "Run \"{0}\" on {1} file(s) found?"
+msgstr "\"{0}\" für {1} gefundene Datei(en) ausführen?"
+
+#: src/refacdir/batch_renamer.py:263
+msgid "Locations:"
+msgstr "Orte:"
+
+#: src/refacdir/cli.py:12
 msgid ""
 "Edit configuration YAML files in configs directory to configure file management batch actions.\n"
 "\n"
@@ -250,635 +794,440 @@ msgid ""
 "    --persist-definition-caches\n"
 "        Keep filename_mapping_functions / filetype_definitions registries across batch runs\n"
 "        in the same process (default is to clear them at each run for a clean YAML-only view)\n"
-msgstr ""
-"Bearbeiten Sie die Konfigurations‑YAML‑Dateien im Verzeichnis configs, um die Batch‑Aktionen zur Dateiverwaltung zu konfigurieren.\n"
 "\n"
-"Sobald die gewünschten Einstellungen gesetzt sind, führen Sie aus mit:\n"
+"    --skip-missing-locations\n"
+"        Let renamer and trash remover mappings skip directories that are not found and run\n"
+"        on the others (a mapping still fails if none of its directories are found)\n"
+msgstr ""
+"Bearbeiten Sie die Konfigurations-YAML-Dateien im Verzeichnis configs, um die Stapelaktionen der Dateiverwaltung zu konfigurieren.\n"
+"\n"
+"Sobald die gewünschten Konfigurationen festgelegt sind, führen Sie sie aus mit:\n"
 "python run.py [args]\n"
 "\n"
 "    -h, --help\n"
-"        Diese Hilfe ausgeben\n"
+"        Diesen Hilfetext ausgeben\n"
 "\n"
 "    -v, --verbose\n"
 "        Im ausführlichen Modus ausführen\n"
 "\n"
 "    -t, --test\n"
-"        Dateiverwaltungsaktionen im Testmodus ausführen, ohne Änderungen vorzunehmen\n"
+"        Dateiverwaltungsaktionen im Testmodus ausführen, ohne eine Aktion durchzuführen\n"
 "\n"
 "    -s, --skip-confirm\n"
 "        Dateiverwaltungsaktionen ohne Bestätigung ausführen\n"
 "\n"
 "        --configs\n"
-"        Durch Kommas getrennte Liste der auszuführenden Konfigurationsdateien angeben\n"
+"        Kommagetrennte Liste der auszuführenden Konfigurationsdateien angeben\n"
 "\n"
 "    -o, --only-observers\n"
-"        Konfigurationen laden, aber nur die definierten Directory‑Observer‑Aktionen ausführen\n"
+"        Konfigurationen laden, aber nur die darin definierten Verzeichnisbeobachter-Aktionen ausführen\n"
 "\n"
 "    --persist-definition-caches\n"
-"        filename_mapping_functions‑/ filetype_definitions‑Registries über mehrere Batch‑Durchläufe im selben Prozess behalten\n"
-"        (Standard ist, sie bei jedem Durchlauf zu leeren für eine reine YAML‑Ansicht) "
-
-#: run.py:80
-msgid "Expected config file paths list not found"
-msgstr "Erwartete Liste der Konfigurationsdateipfade nicht gefunden"
-
-#: run.py:89
-msgid "Invalid config list provided: {0}"
-msgstr "Ungültige Konfigurationsliste angegeben: {0}"
-
-#: build/nuitka/app_qt.dist/test/ui/test_config_editor_paths.py:94
-#: test/ui/test_config_editor_paths.py:94 ui/config_editor_window.py:91
-#: ui/config_editor_window.py:257
-msgid "(new config)"
-msgstr "(neue Konfiguration)"
-
-#: build/nuitka/app_qt.dist/test/ui/test_log_panel.py:132
-#: test/ui/test_log_panel.py:132 ui/log_panel.py:140
-msgid "Clear"
-msgstr "Löschen"
-
-#: build/nuitka/app_qt.dist/test/ui/test_log_panel.py:133
-#: test/ui/test_log_panel.py:133 ui/log_panel.py:131
-msgid "Info"
-msgstr "Info"
-
-#: extensions/mcp_server.py:498
-msgid "Run these configs live? Files may be moved, renamed or deleted."
-msgstr ""
-"Konfigurationen live ausführen? Dateien können verschoben, umbenannt oder "
-"gelöscht werden."
-
-#: extensions/mcp_server.py:506
-msgid "(could not read: {0})"
-msgstr "(konnte nicht lesen: {0})"
-
-#: extensions/mcp_server.py:513
-msgid "Duplicate policy: {0}"
-msgstr "Duplizierte Richtlinie: {0}"
-
-#: extensions/mcp_server.py:546
-msgid "Run this batch for real"
-msgstr "Diesen Batch wirklich ausführen"
-
-#: refacdir/archive_extractor.py:220
-msgid "{0}: skipping member with unsafe path {1!r} in {2}"
-msgstr "{0}: Überspringen des Elements mit unsicherem Pfad {1!r} in {2}"
-
-#: refacdir/archive_extractor.py:278
-msgid "{0}: could not read {1}: {2}"
-msgstr "{0}: konnte {1} nicht lesen: {2}"
-
-#: refacdir/archive_extractor.py:282
-msgid "{0}: no extractable files found for pattern {1} in {2}"
-msgstr "{0}: Keine extrahierbaren Dateien für Muster {1} in {2} gefunden"
-
-#: refacdir/archive_extractor.py:291
-msgid "TEST (dry run) {0}: nothing extracted or deleted"
-msgstr "TEST (Trockenlauf) {0}: nichts extrahiert oder gelöscht"
-
-#: refacdir/archive_extractor.py:294
-msgid "TEST {0}: would extract {1} file(s) from {2} archive(s) into {3}"
-msgstr "TEST {0}: würde {1} Datei(en) aus {2} Archiv(en) in {3} extrahieren"
-
-#: refacdir/archive_extractor.py:298
-msgid "TEST extract {0} from {1} -> {2}{3}"
-msgstr "TEST extrahiere {0} aus {1} -> {2}{3}"
-
-#: refacdir/archive_extractor.py:300 refacdir/named_subdir_collector.py:224
-msgid "TEST ... and {0} more"
-msgstr "TEST ... und {0} mehr"
-
-#: refacdir/archive_extractor.py:302
-msgid "TEST {0}: would remove {1} source archive(s)"
-msgstr "TEST {0}: würde {1} Quellarchiv(e) entfernen"
-
-#: refacdir/archive_extractor.py:306
-msgid "{0}: extracting {1} file(s) from {2} archive(s) into {3}"
-msgstr "{0}: extrahiere {1} Datei(en) aus {2} Archiv(en) in {3}"
-
-#: refacdir/archive_extractor.py:310
-msgid "Confirm archive extraction"
-msgstr "Archivextraktion bestätigen"
-
-#: refacdir/archive_extractor.py:311
-msgid "\"{0}\": extract {1} file(s) from {2} archive(s) into {3}?"
-msgstr "\"{0}\": {1} Datei(en) aus {2} Archiv(en) in {3} extrahieren?"
-
-#: refacdir/archive_extractor.py:315
-msgid "Source archives will be deleted afterwards."
-msgstr "Quellarchive werden anschließend gelöscht."
-
-#: refacdir/archive_extractor.py:318 refacdir/batch_renamer.py:227
-#: refacdir/image_categorizer.py:109 refacdir/named_subdir_collector.py:237
-msgid "Operation cancelled by user"
-msgstr "Vorgang vom Benutzer abgebrochen"
-
-#: refacdir/archive_extractor.py:337
-msgid "extracted {0} -> {1} (renamed)"
-msgstr "extrahiert {0} -> {1} (umbenannt)"
-
-#: refacdir/archive_extractor.py:339
-msgid "extracted {0} -> {1}"
-msgstr "extrahiert {0} -> {1}"
-
-#: refacdir/archive_extractor.py:343
-msgid "{0}: failed to extract {1} from {2}: {3}"
-msgstr "{0}: Fehler beim Extrahieren von {1} aus {2}: {3}"
-
-#: refacdir/archive_extractor.py:347
-msgid "{0}: failed to open {1}: {2}"
-msgstr "{0}: Öffnen von {1} fehlgeschlagen: {2}"
-
-#: refacdir/archive_extractor.py:349
-msgid "{0}: extracted {1} file(s) into {2}"
-msgstr "{0}: {1} Datei(en) nach {2} extrahiert"
-
-#: refacdir/archive_extractor.py:351
-msgid "{0}: {1} file(s) renamed to avoid name collisions"
-msgstr "{0}: {1} Datei(en) umbenannt, um Namenskonflikte zu vermeiden"
-
-#: refacdir/archive_extractor.py:361
-msgid "{0}: keeping {1}, not every member extracted successfully"
-msgstr ""
-"{0}: {1} beibehalten, nicht jedes Mitglied wurde erfolgreich extrahiert"
-
-#: refacdir/archive_extractor.py:365
-msgid "{0}: removed source archive {1}"
-msgstr "{0}: Quellarchiv {1} entfernt"
-
-#: refacdir/archive_extractor.py:367
-msgid "{0}: failed to remove source archive {1}"
-msgstr "{0}: Fehler beim Entfernen des Quellarchivs {1}"
-
-#: refacdir/batch.py:65
-msgid "No config files found!"
-msgstr "Keine Konfigurationsdateien gefunden!"
-
-#: refacdir/batch.py:291
-msgid "Starting batch operations..."
-msgstr "Starten der Stapelverarbeitung..."
-
-#: refacdir/batch.py:302
-msgid "Processing config {0}/{1}: {2}"
-msgstr "Verarbeite Konfiguration {0}/{1}: {2}"
-
-#: refacdir/batch.py:307
-msgid "Batch operations completed with {0} skipped actions"
-msgstr "Batch‑Operationen abgeschlossen, {0} Aktionen übersprungen"
-
-#: refacdir/batch.py:308
-msgid "Batch operations completed (skipped {0} actions)"
-msgstr "Stapelverarbeitung abgeschlossen ({0} Aktionen übersprungen)"
-
-#: refacdir/batch.py:310
-msgid "Batch operations completed successfully"
-msgstr "Batch-Operationen erfolgreich abgeschlossen"
-
-#: refacdir/batch.py:311
-msgid "Batch operations completed"
-msgstr "Stapelverarbeitung abgeschlossen"
-
-#: refacdir/batch.py:316
-msgid "Batch job cancelled"
-msgstr "Batch-Job abgebrochen"
-
-#: refacdir/batch.py:318
-msgid "Batch job interrupted by user"
-msgstr "Batch-Job vom Benutzer unterbrochen"
-
-#: refacdir/batch.py:319
-msgid "Exiting prematurely at user request..."
-msgstr "Beende vorzeitig auf Benutzerwunsch..."
-
-#: refacdir/batch.py:322
-msgid "Operations cancelled by user"
-msgstr "Vom Benutzer abgebrochene Vorgänge"
-
-#: refacdir/batch.py:339
-msgid "Config {0} failed to load: {1}"
-msgstr "Konfiguration {0} konnte nicht geladen werden: {1}"
-
-#: refacdir/batch.py:346
-msgid "{0} is set to will run = False, skipping..."
-msgstr "{0} ist auf will run = False gesetzt, Überspringen..."
-
-#: refacdir/batch.py:352
-msgid "Config {0} failed to load: no actions found in the config file."
-msgstr ""
-"Konfiguration {0} konnte nicht geladen werden: Keine Aktionen in der "
-"Konfigurationsdatei gefunden."
-
-#: refacdir/batch.py:375
-msgid "Config {0} stopped after {1} actions (skipped {2} actions)"
-msgstr ""
-"Konfiguration {0} gestoppt nach {1} Aktionen (übersprungen {2} Aktionen)"
-
-#: refacdir/batch.py:377
-msgid "Config {0}/{1}: {2} stopped after {3} actions (skipped {4} actions)"
-msgstr ""
-"Konfiguration {0}/{1}: {2} wurde nach {3} Aktionen beendet ({4} Aktionen "
-"übersprungen)"
-
-#: refacdir/batch.py:400
-msgid "{0} {1} job(s) completed"
-msgstr "{0} {1} Job(s) abgeschlossen"
-
-#: refacdir/batch.py:405
-msgid "{0} {1} job(s) failed"
-msgstr "{0} {1} Job(s) fehlgeschlagen"
-
-#: refacdir/batch.py:412
-msgid "{0} completed, {1} skipped."
-msgstr "{0} abgeschlossen, {1} übersprungen."
-
-#: refacdir/batch.py:414
-msgid "{0} completed."
-msgstr "{0} abgeschlossen."
-
-#: refacdir/batch.py:416
-msgid "{0} skipped."
-msgstr "{0} übersprungen."
-
-#: refacdir/batch.py:420 ui/batch_history_window.py:74
-msgid "Failures:"
-msgstr "Fehler:"
-
-#: refacdir/batch.py:424
-msgid "Batch Operations Failed"
-msgstr "Batch-Operationen fehlgeschlagen"
-
-#: refacdir/batch.py:426
-msgid "All operations completed successfully"
-msgstr "Alle Vorgänge wurden erfolgreich abgeschlossen"
-
-#: refacdir/batch.py:433
-msgid "{0} - Skipping {1} action"
-msgstr "{0} - Überspringe {1} Aktion"
-
-#: refacdir/batch.py:436
-msgid "Config {0}/{1}: Running {2} action in {3}"
-msgstr "Konfiguration {0}/{1}: Ausführen der Aktion {2} in {3}"
-
-#: refacdir/batch.py:447
-msgid "Invalid action configuration in {0} at index {1}: {2}"
-msgstr "Ungültige Aktionskonfiguration in {0} bei Index {1}: {2}"
-
-#: refacdir/batch.py:453
-msgid "Failed to run action at index {0} in {1}: {2}"
-msgstr "Fehler beim Ausführen der Aktion an Index {0} in {1}: {2}"
-
-#: refacdir/batch.py:484
-msgid "Error in {0}, {1} action \"{2}\": {3}"
-msgstr "Fehler in {0}, {1} Aktion \"{2}\": {3}"
-
-#: refacdir/batch.py:490
-msgid "Error in {0}, {1} action #{2}: {3}"
-msgstr "Fehler in {0}, {1} Aktion #{2}: {3}"
-
-#: refacdir/batch.py:502
-msgid "Config {0}/{1}: Running {2} {3}/{4} in {5}"
-msgstr "Konfiguration {0}/{1}: Ausführung von {2} {3}/{4} in {5}"
-
-#: refacdir/batch.py:510
-msgid "{0}: {1} action \"{2}\" failed: {3}"
-msgstr "{0}: {1} Aktion \"{2}\" fehlgeschlagen: {3}"
-
-#: refacdir/batch.py:521
-msgid "{0} - Skipping renamer mapping {1} (will_run=false)"
-msgstr "{0} - Überspringe Renamer-Mapping {1} (will_run=false)"
-
-#: refacdir/batch.py:533
-msgid "Error in {0}, renamer mapping \"{1}\": {2}"
-msgstr "Fehler in {0}, Renamer‑Zuordnung \"{1}\": {2}"
-
-#: refacdir/batch.py:539
-msgid "Error in {0}, renamer mapping #{1}: {2}"
-msgstr "Fehler in {0}, Umbenennung-Zuordnung #{1}: {2}"
-
-#: refacdir/batch.py:551
-msgid "Config {0}/{1}: Running renamer mapping {2}/{3} in {4}"
-msgstr ""
-"Konfiguration {0}/{1}: Ausführen der Umbenennungszuordnung {2}/{3} in {4}"
-
-#: refacdir/batch.py:563
-msgid "{0}: renamer mapping \"{1}\" failed: {2}"
-msgstr "{0}: Renamer-Mapping \"{1}\" fehlgeschlagen: {2}"
-
-#: refacdir/batch.py:603
-msgid "Duplicate remover {0}: duplicate_policy is cancel, keeping duplicates"
-msgstr ""
-"Duplikat-Entferner {0}: duplicate_policy ist cancel, Duplikate werden "
-"beibehalten"
-
-#: refacdir/batch_renamer.py:164
-msgid ""
-"{0} matches more than one search pattern in this mapping; keeping it under "
-"the first pattern only."
-msgstr ""
-"{0} entspricht mehr als einem Suchmuster in dieser Zuordnung; nur das erste "
-"Muster wird beibehalten."
-
-#: refacdir/batch_renamer.py:199
-msgid "TESTING BATCH RENAME PROCESS: {0} (no change to be made)"
-msgstr "TESTEN DES BATCH-UMBENENNUNGSPROZESSES: {0} (keine Änderung nötig)"
-
-#: refacdir/batch_renamer.py:201
-#: test/renamer/test_batch_renamer_single_scan.py:136
-msgid "{0} - No files found at {1} ({2})"
-msgstr "{0} - Keine Dateien gefunden unter {1} ({2})"
-
-#: refacdir/batch_renamer.py:206
-#: test/renamer/test_batch_renamer_single_scan.py:140
-#: test/renamer/test_batch_renamer_single_scan.py:157
-msgid "BATCH RENAME PROCESS STARTED: {0}"
-msgstr "BATCH-UMBENENNUNGSVORGANG GESTARTET: {0}"
-
-#: refacdir/batch_renamer.py:223
-msgid "Confirm renaming"
-msgstr "Umbenennen bestätigen"
-
-#: refacdir/batch_renamer.py:224
-msgid "Run \"{0}\" on {1} file(s) found?"
-msgstr "„{0}“ für {1} gefundene Datei(en) ausführen?"
-
-#: refacdir/batch_renamer.py:225
-msgid "Locations:"
-msgstr "Standorte:"
-
-#: refacdir/batch_renamer.py:237
+"        filename_mapping_functions / filetype_definitions-Register über Stapeldurchläufe im selben\n"
+"        Prozess hinweg beibehalten (Standard ist, sie bei jedem Durchlauf für einen sauberen Stand nur aus den YAML-Dateien zu leeren)\n"
+"\n"
+"    --skip-missing-locations\n"
+"        Umbenennungs- und Papierkorb-Entferner-Zuordnungen nicht gefundene Verzeichnisse überspringen lassen\n"
+"        und für die übrigen ausführen (eine Zuordnung schlägt weiterhin fehl, wenn keines ihrer Verzeichnisse gefunden wird)\n"
+
+#: build/nuitka/app_qt.dist/test/renamer/test_batch_renamer_single_scan.py:158
+#: src/refacdir/batch_renamer.py:275
 #: test/renamer/test_batch_renamer_single_scan.py:158
 msgid "BATCH RENAME PROCESS COMPLETE: {0}"
-msgstr "Batch-Umbenennungsprozess abgeschlossen: {0}"
+msgstr "STAPELUMBENENNUNG ABGESCHLOSSEN: {0}"
 
-#: refacdir/directory_observer.py:190
+#: src/refacdir/directory_observer.py:190
 msgid "Current state of directories:"
 msgstr "Aktueller Zustand der Verzeichnisse:"
 
-#: refacdir/directory_observer.py:191
+#: src/refacdir/directory_observer.py:191
 msgid "Total: {0} files"
 msgstr "Gesamt: {0} Dateien"
 
-#: refacdir/directory_observer.py:193 ui/renamer_rule_suggester_dialog.py:71
+#: src/refacdir/directory_observer.py:193
+#: src/refacdir/ui/path_replace_dialog.py:125
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:71
 msgid "Directory"
 msgstr "Verzeichnis"
 
-#: refacdir/directory_observer.py:196
+#: src/refacdir/directory_observer.py:196
 msgid "Other"
-msgstr "Andere"
+msgstr "Sonstige"
 
-#: refacdir/directory_observer.py:197
+#: src/refacdir/directory_observer.py:197
 msgid "Total"
 msgstr "Gesamt"
 
-#: refacdir/directory_observer.py:220
+#: src/refacdir/llm/settings.py:68
+msgid "The LLM configuration is invalid: {0}"
+msgstr "Die GSM-Konfiguration ist ungültig: {0}"
+
+#: src/refacdir/directory_observer.py:220
 msgid "No matching directory found for exclude directory {0}"
 msgstr "Kein passendes Verzeichnis für Ausschlussverzeichnis {0} gefunden"
 
-#: refacdir/duplicate_remover.py:174
+#: src/refacdir/duplicate_remover.py:174
 msgid "Running duplicate removal for: {0}"
-msgstr "Duplikate entfernen für: {0}"
+msgstr "Duplikate werden entfernt für: {0}"
 
-#: refacdir/duplicate_remover.py:177
+#: src/refacdir/duplicate_remover.py:177
 msgid "TEST {0}: logging duplicates, removing nothing"
-msgstr "TEST {0}: Duplikate protokollieren, nichts entfernen"
+msgstr "TEST {0}: Duplikate werden protokolliert, nichts wird entfernt"
 
-#: refacdir/duplicate_remover.py:182
+#: src/refacdir/duplicate_remover.py:182
 msgid "skip_confirm set. Removing all duplicates without prompt."
-msgstr "skip_confirm gesetzt. Entfernt alle Duplikate ohne Rückfrage."
+msgstr ""
+"skip_confirm ist gesetzt. Alle Duplikate werden ohne Rückfrage entfernt."
 
-#: refacdir/duplicate_remover.py:189
+#: src/refacdir/duplicate_remover.py:189
 msgid "No duplicates found after review payload generation."
-msgstr "Keine Duplikate nach Generierung des Review-Payloads gefunden."
+msgstr ""
+"Nach dem Zusammenstellen der Überprüfungsdaten keine Duplikate gefunden."
 
-#: refacdir/duplicate_remover.py:200
+#: src/refacdir/duplicate_remover.py:200
 msgid "Duplicate review cancelled by user."
-msgstr "Duplizierte Bewertung vom Benutzer abgebrochen."
+msgstr "Überprüfung der Duplikate vom Benutzer abgebrochen."
 
-#: refacdir/duplicate_remover.py:204 refacdir/duplicate_remover.py:359
+#: src/refacdir/duplicate_remover.py:204 src/refacdir/duplicate_remover.py:359
 msgid "Confirm duplicate removal"
-msgstr "Duplikat entfernen bestätigen"
+msgstr "Entfernen der Duplikate bestätigen"
 
-#: refacdir/duplicate_remover.py:205
+#: src/refacdir/duplicate_remover.py:205
 msgid "Remove all duplicates listed above?"
 msgstr "Alle oben aufgeführten Duplikate entfernen?"
 
-#: refacdir/duplicate_remover.py:206
+#: src/refacdir/duplicate_remover.py:206
 msgid "User confirmed removal of all duplicates"
-msgstr "Benutzer bestätigte das Entfernen aller Duplikate"
+msgstr "Benutzer hat das Entfernen aller Duplikate bestätigt"
 
-#: refacdir/duplicate_remover.py:209 refacdir/duplicate_remover.py:214
+#: src/refacdir/duplicate_remover.py:209 src/refacdir/duplicate_remover.py:214
 msgid "No change made."
 msgstr "Keine Änderung vorgenommen."
 
-#: refacdir/duplicate_remover.py:210
+#: src/refacdir/duplicate_remover.py:210
 msgid "Remove duplicates with confirmation one by one?"
 msgstr "Duplikate einzeln mit Bestätigung entfernen?"
 
-#: refacdir/duplicate_remover.py:211
+#: src/refacdir/duplicate_remover.py:211
 msgid "User chose to remove duplicates with individual confirmation"
-msgstr ""
-"Benutzer hat das Entfernen von Duplikaten mit einzelner Bestätigung gewählt"
+msgstr "Benutzer möchte Duplikate mit einzelner Bestätigung entfernen"
 
-#: refacdir/duplicate_remover.py:215
+#: src/refacdir/duplicate_remover.py:215
 msgid "Save duplicates report?"
 msgstr "Duplikatbericht speichern?"
 
-#: refacdir/duplicate_remover.py:216
+#: src/refacdir/duplicate_remover.py:216
 msgid "User chose to save duplicates report"
-msgstr "Benutzer hat ausgewählt, den Duplikate‑Bericht zu speichern"
+msgstr "Benutzer möchte den Duplikatbericht speichern"
 
-#: refacdir/duplicate_remover.py:219 ui/duplicate_review_dialogs.py:117
+#: src/refacdir/duplicate_remover.py:219
+#: src/refacdir/ui/duplicate_review_dialogs.py:117
 msgid "No duplicates found."
 msgstr "Keine Duplikate gefunden."
 
-#: refacdir/duplicate_remover.py:271
+#: src/refacdir/duplicate_remover.py:271
 msgid "Removing file: {0}"
 msgstr "Datei wird entfernt: {0}"
 
-#: refacdir/backup/backup_mapping.py:632 refacdir/duplicate_remover.py:275
+#: src/refacdir/backup/backup_mapping.py:628
+#: src/refacdir/duplicate_remover.py:275
 msgid "Failed to remove file {0}: {1}"
 msgstr "Fehler beim Entfernen der Datei {0}: {1}"
 
-#: refacdir/duplicate_remover.py:305
+#: src/refacdir/duplicate_remover.py:305
 msgid "Error reading file info for \"{0}\": {1}"
 msgstr "Fehler beim Lesen der Dateiinformationen für \"{0}\": {1}"
 
-#: refacdir/duplicate_remover.py:307
+#: src/refacdir/duplicate_remover.py:307
 msgid "Error scanning directory \"{0}\": {1}"
-msgstr "Fehler beim Scannen des Verzeichnisses \"{0}\": {1}"
+msgstr "Fehler beim Durchsuchen des Verzeichnisses \"{0}\": {1}"
 
-#: refacdir/duplicate_remover.py:322
+#: src/refacdir/duplicate_remover.py:322
 msgid "Error generating hash for \"{0}\": {1}"
-msgstr "Fehler beim Erzeugen des Hashwerts für „{0}“: {1}"
+msgstr "Fehler beim Berechnen der Prüfsumme für \"{0}\": {1}"
 
-#: refacdir/duplicate_remover.py:329
+#: src/refacdir/duplicate_remover.py:329
 msgid "Found {0} sets of duplicate files"
-msgstr "Gefunden {0} Sätze doppelter Dateien"
+msgstr "Es wurden {0} Gruppen doppelter Dateien gefunden"
 
-#: refacdir/duplicate_remover.py:351 refacdir/duplicate_remover.py:355
+#: src/refacdir/duplicate_remover.py:351 src/refacdir/duplicate_remover.py:355
 msgid "Keeping file: {0}"
 msgstr "Datei wird beibehalten: {0}"
 
-#: refacdir/duplicate_remover.py:352 refacdir/duplicate_remover.py:356
+#: src/refacdir/duplicate_remover.py:352 src/refacdir/duplicate_remover.py:356
 msgid "Removing duplicate files: {0}"
-msgstr "Duplikate entfernen: {0}"
+msgstr "Doppelte Dateien werden entfernt: {0}"
 
-#: refacdir/duplicate_remover.py:360
+#: src/refacdir/duplicate_remover.py:360
 msgid "Keep {0} and remove {1} duplicate(s)?"
 msgstr "\"{0}\" behalten und {1} Duplikat(e) entfernen?"
 
-#: refacdir/duplicate_remover.py:365
+#: src/refacdir/duplicate_remover.py:365
 msgid "User skipped removal of duplicates"
-msgstr "Benutzer übersprang das Entfernen von Duplikaten"
+msgstr "Benutzer hat das Entfernen von Duplikaten übersprungen"
 
-#: refacdir/duplicate_remover.py:432
+#: src/refacdir/duplicate_remover.py:432
 msgid "Report saved at {0}"
 msgstr "Bericht gespeichert unter {0}"
 
-#: refacdir/duplicate_remover.py:446
+#: src/refacdir/duplicate_remover.py:446
 msgid "Remove duplicate files in a directory."
-msgstr "Duplikate Dateien in einem Verzeichnis entfernen."
+msgstr "Doppelte Dateien in einem Verzeichnis entfernen."
 
-#: refacdir/duplicate_remover.py:447
+#: src/refacdir/duplicate_remover.py:447
 msgid "Directory to search for duplicate files"
 msgstr "Verzeichnis für die Suche nach doppelten Dateien"
 
-#: refacdir/file_renamer.py:94
+#: src/refacdir/file_renamer.py:93
 msgid "TEST rename {0} to {1}"
 msgstr "TEST {0} in {1} umbenennen"
 
-#: refacdir/file_renamer.py:96
+#: src/refacdir/file_renamer.py:95
 msgid "moved {0} to {1}"
-msgstr "„{0}“ nach {1} verschoben"
+msgstr "{0} nach {1} verschoben"
 
-#: refacdir/file_renamer.py:98
+#: src/refacdir/file_renamer.py:97
 msgid "renamed {0} to {1}"
-msgstr "umbenannt {0} zu {1}"
+msgstr "{0} in {1} umbenannt"
 
-#: refacdir/file_renamer.py:103
+#: src/refacdir/file_renamer.py:102
 msgid "Failed to rename {0} to {1}"
-msgstr "Umbenennen von {0} nach {1} fehlgeschlagen"
+msgstr "Umbenennen von {0} in {1} fehlgeschlagen"
 
-#: refacdir/file_renamer.py:199
+#: src/refacdir/file_renamer.py:198
 msgid ""
 "Skipping {0}: no longer present (likely already renamed earlier in this run)"
 msgstr ""
-"Überspringe {0}: nicht mehr vorhanden (wahrscheinlich bereits früher in "
-"diesem Durchlauf umbenannt)"
+"{0} wird übersprungen: nicht mehr vorhanden (wahrscheinlich bereits früher "
+"in diesem Durchlauf umbenannt)"
 
-#: refacdir/file_renamer.py:206
+#: src/refacdir/file_renamer.py:203
 msgid ""
 "Exact time for new filename \"{0}\" matches another file, will try to find a"
 " close value."
 msgstr ""
-"Die exakte Zeit für den neuen Dateinamen „{0}“ stimmt mit einer anderen "
+"Die exakte Zeit für den neuen Dateinamen \"{0}\" stimmt mit einer anderen "
 "Datei überein, es wird ein naher Wert gesucht."
 
-#: refacdir/file_renamer.py:353
+#: src/refacdir/file_renamer.py:350
 msgid ""
 "TEST rename {0} files in {1} by {2}. glob_exp={3}, rename_base={4}, "
 "recursive={5}"
 msgstr ""
-"TEST umbenennen {0} Dateien in {1} nach {2}. glob_exp={3}, rename_base={4}, "
+"TEST: {0} Dateien in {1} per {2} umbenennen. glob_exp={3}, rename_base={4}, "
 "recursive={5}"
 
-#: refacdir/file_renamer.py:355 refacdir/file_renamer.py:359
+#: src/refacdir/file_renamer.py:352 src/refacdir/file_renamer.py:356
 msgid ""
 "No files found to rename at {0} for glob_exp={1}, rename_base={2}, "
 "recursive={3}"
 msgstr ""
 "Keine Dateien zum Umbenennen gefunden bei {0} für glob_exp={1}, "
-"rename_base={2}, rekursiv={3}"
+"rename_base={2}, recursive={3}"
 
-#: refacdir/file_renamer.py:357
+#: src/refacdir/file_renamer.py:354
 msgid ""
 "Renamed {0} files in {1} by {2}. glob_exp={3}, rename_base={4}, "
 "recursive={5}"
 msgstr ""
-"Umbenannt {0} Dateien in {1} von {2}. glob_exp={3}, rename_base={4}, "
+"{0} Dateien in {1} per {2} umbenannt. glob_exp={3}, rename_base={4}, "
 "recursive={5}"
 
-#: refacdir/file_renamer.py:363
+#: src/refacdir/file_renamer.py:360
 msgid ""
 "Some renaming operations failed. The following files may still be present:"
 msgstr ""
-"Einige Umbenennungsoperationen sind fehlgeschlagen. Die folgenden Dateien "
-"können noch vorhanden sein:"
+"Einige Umbenennungen sind fehlgeschlagen. Die folgenden Dateien können noch "
+"vorhanden sein:"
 
-#: refacdir/file_renamer.py:384
+#: src/refacdir/file_renamer.py:381
 msgid "Rename all files in {0}? Confirm (y/n): "
 msgstr "Alle Dateien in {0} umbenennen? Bestätigen (j/n): "
 
-#: refacdir/file_renamer.py:386
+#: src/refacdir/file_renamer.py:383
 msgid "Rename files according to glob pattern {0} in {1}? Confirm (y/n): "
-msgstr "Dateien gemäß Glob‑Muster {0} in {1} umbenennen? Bestätigen (j/n): "
+msgstr ""
+"Dateien gemäß Platzhaltermuster {0} in {1} umbenennen? Bestätigen (j/n): "
 
-#: refacdir/image_categorizer.py:89
+#: src/refacdir/image_categorizer.py:88
 msgid "{0}: no images found to categorize under {1}"
 msgstr "{0}: Keine Bilder zum Kategorisieren unter {1} gefunden"
 
-#: refacdir/image_categorizer.py:94
+#: src/refacdir/image_categorizer.py:93
 msgid "TEST (dry run) {0}: no files moved"
-msgstr "TEST (Trockenlauf) {0}: Keine Dateien verschoben"
+msgstr "TEST (Probelauf) {0}: Keine Dateien verschoben"
 
-#: refacdir/image_categorizer.py:96
+#: src/refacdir/image_categorizer.py:95
 msgid "TEST {0}: would categorize {1} image(s)"
 msgstr "TEST {0}: würde {1} Bild(er) kategorisieren"
 
-#: refacdir/image_categorizer.py:98 refacdir/named_subdir_collector.py:222
+#: src/refacdir/image_categorizer.py:97
+#: src/refacdir/named_subdir_collector.py:222
 msgid "TEST move {0} -> {1}"
-msgstr "TEST Verschieben {0} -> {1}"
+msgstr "TEST: {0} verschieben -> {1}"
 
-#: refacdir/image_categorizer.py:101
+#: src/refacdir/image_categorizer.py:100
 msgid "{0}: categorizing {1} image(s) under {2}"
-msgstr "{0}: Kategorisiere {1} Bild(er) unter {2}"
+msgstr "{0}: {1} Bild(er) unter {2} werden kategorisiert"
 
-#: refacdir/image_categorizer.py:104
+#: src/refacdir/image_categorizer.py:103
 msgid "Confirm image categorization"
 msgstr "Bildkategorisierung bestätigen"
 
-#: refacdir/image_categorizer.py:105
+#: src/refacdir/image_categorizer.py:104
 msgid "\"{0}\": move {1} image(s) under {2} into categories {3}?"
 msgstr "\"{0}\": {1} Bild(er) unter {2} in die Kategorien {3} verschieben?"
 
-#: refacdir/image_categorizer.py:118
+#: src/refacdir/image_categorizer.py:117
 msgid "File already exists: {0}"
 msgstr "Datei existiert bereits: {0}"
 
-#: refacdir/image_categorizer.py:121 refacdir/named_subdir_collector.py:252
+#: src/refacdir/image_categorizer.py:120
+#: src/refacdir/named_subdir_collector.py:252
 msgid "moved {0} -> {1}"
-msgstr "verschoben {0} -> {1}"
+msgstr "{0} verschoben -> {1}"
 
-#: refacdir/named_subdir_collector.py:199
+#: src/refacdir/named_subdir_collector.py:199
 msgid "{0}: no files found to collect under {1}"
 msgstr "{0}: Keine Dateien zum Sammeln unter {1} gefunden"
 
-#: refacdir/named_subdir_collector.py:204
+#: src/refacdir/named_subdir_collector.py:204
 msgid "TEST (dry run) {0}: no files moved or dirs cleared"
 msgstr ""
-"TEST (Trockenlauf) {0}: Keine Dateien verschoben oder Verzeichnisse gelöscht"
+"TEST (Probelauf) {0}: Keine Dateien verschoben oder Verzeichnisse geleert"
 
-#: refacdir/named_subdir_collector.py:216
+#: src/refacdir/named_subdir_collector.py:216
 msgid "TEST {0}: would move {1} file(s) under {2}"
 msgstr "TEST {0}: würde {1} Datei(en) unter {2} verschieben"
 
-#: refacdir/named_subdir_collector.py:228
+#: src/refacdir/named_subdir_collector.py:228
 msgid "{0}: collecting {1} file(s) into bucket folders at {2}"
-msgstr "{0}: Sammeln von {1} Datei(en) in Bucket‑Ordnern bei {2}"
+msgstr "{0}: {1} Datei(en) werden in Sammelordnern unter {2} gesammelt"
 
-#: refacdir/named_subdir_collector.py:232
+#: src/refacdir/named_subdir_collector.py:232
 msgid "Confirm named subdir collection"
-msgstr "Benannte Unterordner‑Sammlung bestätigen"
+msgstr "Sammeln in benannten Unterordnern bestätigen"
 
-#: refacdir/named_subdir_collector.py:233
+#: src/refacdir/named_subdir_collector.py:233
 msgid "\"{0}\": move {1} file(s) into folders {2} under {3}?"
 msgstr "\"{0}\": {1} Datei(en) in Ordner {2} unter {3} verschieben?"
 
-#: refacdir/user_search_funcs.py:67
-msgid "User search functions not loaded"
-msgstr "Benutzersuchfunktionen nicht geladen"
+#: src/refacdir/path_replace.py:732
+msgid "Path change: {0} value(s) changed in {1} config file(s)"
+msgstr "Pfadänderung: {0} Wert(e) in {1} Konfigurationsdatei(en) geändert"
 
-#: refacdir/user_search_funcs.py:68
+#: src/refacdir/path_replace.py:854
+msgid "Path change undone: {0} config file(s) restored"
+msgstr ""
+"Pfadänderung rückgängig gemacht: {0} Konfigurationsdatei(en) "
+"wiederhergestellt"
+
+#: src/refacdir/trash_remover.py:343
+msgid "{0} - Skipping trash remover mapping (will_run=false)"
+msgstr ""
+"{0} - Papierkorb-Entferner-Zuordnung wird übersprungen (will_run=false)"
+
+#: src/refacdir/trash_remover.py:384
+msgid "{0}: nothing to remove"
+msgstr "{0}: nichts zu entfernen"
+
+#: src/refacdir/trash_remover.py:394
+msgid "{0}: cancelled, remaining directories left as they are"
+msgstr "{0}: abgebrochen, verbleibende Verzeichnisse bleiben unverändert"
+
+#: src/refacdir/trash_remover.py:406
+msgid "TEST (dry run) {0}: nothing removed"
+msgstr "TEST (Probelauf) {0}: nichts entfernt"
+
+#: src/refacdir/trash_remover.py:410
+msgid "TEST {0}: would remove {1} entries ({2}) from {3}"
+msgstr "TEST {0}: würde {1} Einträge ({2}) aus {3} entfernen"
+
+#: src/refacdir/trash_remover.py:415
+msgid "TEST remove {0}"
+msgstr "TEST: {0} entfernen"
+
+#: src/refacdir/trash_remover.py:419
+msgid "TEST {0}: would empty the system trash: {1}"
+msgstr "TEST {0}: würde den System-Papierkorb leeren: {1}"
+
+#: src/refacdir/trash_remover.py:422
+msgid "{0}: {1} entries ({2})"
+msgstr "{0}: {1} Einträge ({2})"
+
+#: src/refacdir/trash_remover.py:424
+msgid "System trash: {0}"
+msgstr "System-Papierkorb: {0}"
+
+#: src/refacdir/trash_remover.py:426
+msgid "\"{0}\": permanently delete {1} entries ({2})?"
+msgstr "\"{0}\": {1} Einträge ({2}) endgültig löschen?"
+
+#: src/refacdir/trash_remover.py:430
+msgid "\"{0}\": move {1} entries ({2}) to the system trash?"
+msgstr "\"{0}\": {1} Einträge ({2}) in den System-Papierkorb verschieben?"
+
+#: src/refacdir/trash_remover.py:434
+msgid "The system trash will be emptied as well."
+msgstr "Der System-Papierkorb wird ebenfalls geleert."
+
+#: src/refacdir/trash_remover.py:437
+msgid "I understand that permanently deleted files cannot be restored."
+msgstr ""
+"Mir ist bewusst, dass endgültig gelöschte Dateien nicht wiederhergestellt "
+"werden können."
+
+#: src/refacdir/trash_remover.py:440
+msgid "Confirm emptying trash"
+msgstr "Leeren des Papierkorbs bestätigen"
+
+#: src/refacdir/trash_remover.py:442
+msgid "Directories:"
+msgstr "Verzeichnisse:"
+
+#: src/refacdir/trash_remover.py:463
+msgid "{0}: failed to remove {1}: {2}"
+msgstr "{0}: Fehler beim Entfernen von {1}: {2}"
+
+#: src/refacdir/trash_remover.py:469
+msgid "{0}: removed {1} entries ({2}) from {3}, {4} failed"
+msgstr "{0}: {1} Einträge ({2}) aus {3} entfernt, {4} fehlgeschlagen"
+
+#: src/refacdir/trash_remover.py:482
+msgid "{0}: failed to empty the recycle bin: {1}"
+msgstr "{0}: Leeren des Papierkorbs fehlgeschlagen: {1}"
+
+#: src/refacdir/trash_remover.py:484
+msgid "<system trash>"
+msgstr "<System-Papierkorb>"
+
+#: src/refacdir/trash_remover.py:485
+msgid "{0}: emptied the recycle bin"
+msgstr "{0}: Papierkorb geleert"
+
+#: src/refacdir/trash_remover.py:497
+msgid "{0}: emptying the system trash is not supported on this platform"
+msgstr ""
+"{0}: Das Leeren des System-Papierkorbs wird auf dieser Plattform nicht "
+"unterstützt"
+
+#: src/refacdir/trash_remover.py:603 src/refacdir/trash_remover.py:620
+msgid "contents could not be determined in advance"
+msgstr "Inhalte konnten nicht im Voraus ermittelt werden"
+
+#: src/refacdir/trash_remover.py:608 src/refacdir/trash_remover.py:631
+msgid "{0} entries ({1})"
+msgstr "{0} Einträge ({1})"
+
+#: src/refacdir/trash_remover.py:635
+msgid "not supported on this platform"
+msgstr "auf dieser Plattform nicht unterstützt"
+
+#: src/refacdir/user_search_funcs.py:67
+msgid "User search functions not loaded"
+msgstr "Eigene Suchfunktionen nicht geladen"
+
+#: src/refacdir/user_search_funcs.py:68
 msgid ""
 "{0}\n"
 "\n"
@@ -888,152 +1237,155 @@ msgstr ""
 "\n"
 "Bei diesem Durchlauf werden ausschließlich die integrierten Suchfunktionen verwendet."
 
-#: refacdir/backup/backup_manager.py:57
+#: src/refacdir/backup/backup_manager.py:57
 msgid "TESTING BACKUPS"
-msgstr "TESTEN VON BACKUPS"
+msgstr "PROBELAUF DER SICHERUNGEN"
 
-#: refacdir/backup/backup_manager.py:57
+#: src/refacdir/backup/backup_manager.py:57
 msgid "RUNNING BACKUPS"
-msgstr "BACKUPS WERDEN DURCHGEFÜHRT"
+msgstr "SICHERUNGEN WERDEN AUSGEFÜHRT"
 
-#: refacdir/backup/backup_manager.py:70
+#: src/refacdir/backup/backup_manager.py:70
 msgid "Backup cancelled by user; no change made."
-msgstr "Backup vom Benutzer abgebrochen; keine Änderungen vorgenommen."
+msgstr "Sicherung vom Benutzer abgebrochen; keine Änderungen vorgenommen."
 
-#: refacdir/backup/backup_manager.py:80 refacdir/backup/backup_manager.py:97
+#: src/refacdir/backup/backup_manager.py:80
+#: src/refacdir/backup/backup_manager.py:97
 msgid "Backup \"{0}\" ({1}/{2}): {3}"
-msgstr "Backup „{0}“ ({1}/{2}): {3}"
+msgstr "Sicherung \"{0}\" ({1}/{2}): {3}"
 
-#: refacdir/backup/backup_manager.py:84
+#: src/refacdir/backup/backup_manager.py:84
 msgid "Starting backup mapping %s (%s/%s): %s -> %s"
-msgstr "Starte Backup-Mapping %s (%s/%s): %s -> %s"
+msgstr "Sicherungszuordnung %s (%s/%s) wird gestartet: %s -> %s"
 
-#: refacdir/backup/backup_manager.py:115
+#: src/refacdir/backup/backup_manager.py:115
 msgid "\"{0}\": dry run of {1} backup mapping(s)?"
 msgstr "\"{0}\": Probelauf von {1} Sicherungszuordnung(en)?"
 
-#: refacdir/backup/backup_manager.py:117
+#: src/refacdir/backup/backup_manager.py:117
 msgid ""
 "\"{0}\": run {1} backup mapping(s)? Files will be copied, moved or removed."
 msgstr ""
-"\"{0}\": {1} Backup‑Mapping(s) ausführen? Dateien werden kopiert, verschoben"
-" oder gelöscht."
+"\"{0}\": {1} Sicherungszuordnung(en) ausführen? Dateien werden kopiert, "
+"verschoben oder entfernt."
 
-#: refacdir/backup/backup_manager.py:120
+#: src/refacdir/backup/backup_manager.py:120
 msgid "Confirm backup"
-msgstr "Backup bestätigen"
+msgstr "Sicherung bestätigen"
 
-#: refacdir/backup/backup_manager.py:123
+#: src/refacdir/backup/backup_manager.py:123
 msgid "I have checked these mappings"
 msgstr "Ich habe diese Zuordnungen überprüft"
 
-#: refacdir/backup/backup_manager.py:126
+#: src/refacdir/backup/backup_manager.py:126
 msgid "Confirmation received, running backups."
-msgstr "Bestätigung erhalten, Backups laufen."
+msgstr "Bestätigung erhalten, Sicherungen werden ausgeführt."
 
-#: refacdir/backup/backup_mapping.py:200 test/backup/test_backup.py:371
+#: build/nuitka/app_qt.dist/test/backup/test_backup.py:371
+#: src/refacdir/backup/backup_mapping.py:200 test/backup/test_backup.py:371
 msgid "Duplicate content hash {0}... : {1}"
-msgstr "Doppelter Inhalts-Hash {0}... : {1}"
+msgstr "Doppelte Inhaltsprüfsumme {0}... : {1}"
 
-#: refacdir/backup/backup_mapping.py:202
+#: src/refacdir/backup/backup_mapping.py:202
 msgid "scan complete"
-msgstr "Scan abgeschlossen"
+msgstr "Durchsuchen abgeschlossen"
 
-#: refacdir/backup/backup_mapping.py:241
+#: src/refacdir/backup/backup_mapping.py:241
 msgid "counting files to scan…"
-msgstr "Zähle Dateien zum Scannen…"
+msgstr "zu durchsuchende Dateien werden gezählt…"
 
-#: refacdir/backup/backup_mapping.py:251
+#: src/refacdir/backup/backup_mapping.py:251
 msgid "counted {0} files; hashing…"
-msgstr "zählte {0} Dateien; Hashing…"
+msgstr "{0} Dateien gezählt; Prüfsummen werden berechnet…"
 
-#: refacdir/backup/backup_mapping.py:268
+#: src/refacdir/backup/backup_mapping.py:268
 msgid "hashed {0}/{1} files"
-msgstr "gehashte {0}/{1} Dateien"
+msgstr "Prüfsummen für {0}/{1} Dateien berechnet"
 
-#: refacdir/backup/backup_mapping.py:311
+#: src/refacdir/backup/backup_mapping.py:311
 msgid "nothing to hash"
-msgstr "Nichts zu hashen"
+msgstr "keine Prüfsummen zu berechnen"
 
-#: refacdir/backup/backup_mapping.py:329
+#: src/refacdir/backup/backup_mapping.py:329
 msgid "Creating directory: {0}"
 msgstr "Verzeichnis wird erstellt: {0}"
 
-#: refacdir/backup/backup_mapping.py:361
+#: src/refacdir/backup/backup_mapping.py:361
 msgid "Moving file within external dir to: {0} - previous location: {1}"
 msgstr ""
-"Datei im externen Verzeichnis verschieben nach: {0} – vorheriger "
+"Datei wird im externen Verzeichnis verschoben nach: {0} - vorheriger "
 "Speicherort: {1}"
 
-#: refacdir/backup/backup_mapping.py:364
+#: src/refacdir/backup/backup_mapping.py:364
 msgid "Replacing file: {0}"
 msgstr "Datei wird ersetzt: {0}"
 
-#: refacdir/backup/backup_mapping.py:366
+#: src/refacdir/backup/backup_mapping.py:366
 msgid "Creating file: {0}"
-msgstr "Erstelle Datei: {0}"
+msgstr "Datei wird erstellt: {0}"
 
-#: refacdir/backup/backup_mapping.py:387
+#: src/refacdir/backup/backup_mapping.py:387
 msgid "Removing file already backed up: {0}"
-msgstr "Entferne bereits gesicherte Datei: {0}"
+msgstr "Bereits gesicherte Datei wird entfernt: {0}"
 
-#: refacdir/backup/backup_mapping.py:446 refacdir/backup/backup_mapping.py:460
+#: src/refacdir/backup/backup_mapping.py:446
+#: src/refacdir/backup/backup_mapping.py:460
 msgid "Making new directory: {0}"
-msgstr "Neues Verzeichnis erstellen: {0}"
+msgstr "Neues Verzeichnis wird erstellt: {0}"
 
-#: refacdir/backup/backup_mapping.py:452
+#: src/refacdir/backup/backup_mapping.py:452
 msgid "directory structure only"
 msgstr "nur Verzeichnisstruktur"
 
-#: refacdir/backup/backup_mapping.py:471
+#: src/refacdir/backup/backup_mapping.py:471
 msgid "nothing to sync"
-msgstr "Nichts zu synchronisieren"
+msgstr "nichts zu synchronisieren"
 
-#: refacdir/backup/backup_mapping.py:478
+#: src/refacdir/backup/backup_mapping.py:478
 msgid "sync {0}/{1} content groups"
-msgstr "Synchronisiere {0}/{1} Inhaltsgruppen"
+msgstr "{0}/{1} Inhaltsgruppen synchronisieren"
 
-#: refacdir/backup/backup_mapping.py:500
+#: src/refacdir/backup/backup_mapping.py:507
 msgid "Removing stale file: {0}"
 msgstr "Veraltete Datei wird entfernt: {0}"
 
-#: refacdir/backup/backup_mapping.py:517
+#: src/refacdir/backup/backup_mapping.py:524
 msgid "Removing stale empty directory: {0}"
 msgstr "Veraltetes leeres Verzeichnis wird entfernt: {0}"
 
-#: refacdir/backup/backup_mapping.py:623
+#: src/refacdir/backup/backup_mapping.py:619
 msgid "No failures encountered for mapping: {0} -> {1}"
 msgstr "Keine Fehler bei der Zuordnung festgestellt: {0} -> {1}"
 
-#: refacdir/backup/backup_mapping.py:625
+#: src/refacdir/backup/backup_mapping.py:621
 msgid "Failures encountered for mapping: {0} -> {1}"
 msgstr "Fehler bei der Zuordnung: {0} -> {1}"
 
-#: refacdir/backup/backup_mapping.py:630
+#: src/refacdir/backup/backup_mapping.py:626
 msgid "Failed to move {0} to {1}: {2}"
 msgstr "Verschieben von {0} nach {1} fehlgeschlagen: {2}"
 
-#: refacdir/backup/backup_mapping.py:634
+#: src/refacdir/backup/backup_mapping.py:630
 msgid "Failed to remove file {0} (target missing): {1}"
 msgstr "Fehler beim Entfernen der Datei {0} (Ziel fehlt): {1}"
 
-#: refacdir/backup/backup_mapping.py:636
+#: src/refacdir/backup/backup_mapping.py:632
 msgid "Failed to remove stale file {0}: {1}"
 msgstr "Fehler beim Entfernen der veralteten Datei {0}: {1}"
 
-#: refacdir/backup/backup_mapping.py:638
+#: src/refacdir/backup/backup_mapping.py:634
 msgid "Failed to remove stale directory {0}: {1}"
 msgstr "Fehler beim Entfernen des veralteten Verzeichnisses {0}: {1}"
 
-#: refacdir/backup/backup_mapping.py:647
+#: src/refacdir/backup/backup_mapping.py:643
 msgid "Saved failure data to {0}"
 msgstr "Fehlerdaten in {0} gespeichert"
 
-#: refacdir/backup/backup_mapping.py:649
+#: src/refacdir/backup/backup_mapping.py:645
 msgid "Could not write failure log: {0}"
 msgstr "Fehlerprotokoll konnte nicht geschrieben werden: {0}"
 
-#: refacdir/backup/backup_mapping.py:675
+#: src/refacdir/backup/backup_mapping.py:671
 msgid ""
 "Name: {0}\n"
 "Source: {1}\n"
@@ -1049,253 +1401,421 @@ msgstr ""
 "Modus: {3}\n"
 "Dateitypen: {4}\n"
 "Ausgeschlossene Verzeichnisse: {5}\n"
-"Ausgeschlossene Löschverzeichnisse: {6}"
+"Vom Entfernen ausgenommene Verzeichnisse: {6}"
 
-#: refacdir/llm/preview.py:54
+#: src/refacdir/llm/client.py:57
+msgid "The LLM sent an empty response"
+msgstr "Das GSM hat eine leere Antwort gesendet"
+
+#: src/refacdir/llm/preview.py:57
 msgid "{0} file(s) matched across {1} location(s)."
-msgstr "{0} Datei(en) in {1} Ort(en) gefunden."
+msgstr "{0} passende Datei(en) an {1} Ort(en) gefunden."
 
-#: refacdir/llm/preview.py:73
-msgid ""
-"{0} file(s) would be added/updated, {1} stale file(s)/dir(s) would be "
-"removed (mirror-mode mappings only)."
-msgstr ""
-"{0} Datei(en) würden hinzugefügt/aktualisiert, {1} veraltete(r) "
-"Datei(en)/Verzeichnis(se) würden entfernt (nur Spiegel‑Modus‑Zuordnungen)."
+#: src/refacdir/llm/preview.py:85
+msgid "{0} file(s) would be added/updated."
+msgstr "{0} Datei(en) würden hinzugefügt/aktualisiert werden."
 
-#: refacdir/llm/preview.py:83
+#: src/refacdir/llm/preview.py:87
+msgid "{0} file(s) would be removed from the target."
+msgstr "{0} Datei(en) würden aus dem Ziel entfernt werden."
+
+#: src/refacdir/llm/preview.py:89
+msgid "{0} file(s) would be removed from the source."
+msgstr "{0} Datei(en) würden aus der Quelle entfernt werden."
+
+#: src/refacdir/llm/preview.py:97
 msgid "{0} duplicate file(s) would be removed across {1} group(s)."
 msgstr "{0} doppelte Datei(en) würden aus {1} Gruppe(n) entfernt werden."
 
-#: refacdir/llm/preview.py:93
+#: src/refacdir/llm/preview.py:107
 msgid "{0} of {1} total file(s) matched tracked types across {2} dir(s)."
 msgstr ""
-"{0} von {1} Gesamtdatei(en) passend zu verfolgten Typen über {2} "
-"Verzeichnis(se)."
+"{0} von insgesamt {1} Datei(en) in {2} Verzeichnis(sen) gehören zu den "
+"beobachteten Dateitypen."
 
-#: refacdir/llm/preview.py:101
+#: src/refacdir/llm/preview.py:115
 msgid "{0} file(s) would be collected into {1} named subdir(s)."
-msgstr "{0} Datei(en) würden in {1} benannte(s) Unterordner(s) gesammelt."
+msgstr "{0} Datei(en) würden in {1} benannten Unterordner(n) gesammelt werden."
 
-#: refacdir/llm/preview.py:109
+#: src/refacdir/llm/preview.py:123
 msgid "{0} file(s) would be extracted from {1} archive(s) into {2}."
-msgstr "{0} Datei(en) würden aus {1} Archiv(en) in {2} extrahiert werden."
+msgstr "{0} Datei(en) würden aus {1} Archiv(en) nach {2} extrahiert werden."
 
-#: refacdir/llm/preview.py:113
+#: src/refacdir/llm/preview.py:127
 msgid "{0} archive(s) could not be read."
-msgstr "{0} Archiv(e) konnte nicht gelesen werden."
+msgstr "{0} Archiv(e) konnten nicht gelesen werden."
 
-#: refacdir/utils/confirm.py:56
+#: src/refacdir/llm/preview.py:133
+msgid "{0} entries ({1}) would be removed from {2} directory(s)."
+msgstr "{0} Einträge ({1}) würden aus {2} Verzeichnis(sen) entfernt werden."
+
+#: src/refacdir/llm/preview.py:137
+msgid "{0} directory(s) not found."
+msgstr "{0} Verzeichnis(se) nicht gefunden."
+
+#: src/refacdir/llm/preview.py:139
+msgid "The system trash would be emptied: {0}"
+msgstr "Der System-Papierkorb würde geleert werden: {0}"
+
+#: src/refacdir/utils/confirm.py:56
 msgid "{0} (y/n): "
 msgstr "{0} (j/n): "
 
-#: refacdir/utils/translations.py:41
+#: lib/translations.py:41
 msgid "Monday"
 msgstr "Montag"
 
-#: refacdir/utils/translations.py:43
+#: lib/translations.py:43
 msgid "Tuesday"
 msgstr "Dienstag"
 
-#: refacdir/utils/translations.py:45
+#: lib/translations.py:45
 msgid "Wednesday"
 msgstr "Mittwoch"
 
-#: refacdir/utils/translations.py:47
+#: lib/translations.py:47
 msgid "Thursday"
 msgstr "Donnerstag"
 
-#: refacdir/utils/translations.py:49
+#: lib/translations.py:49
 msgid "Friday"
 msgstr "Freitag"
 
-#: refacdir/utils/translations.py:51
+#: lib/translations.py:51
 msgid "Saturday"
 msgstr "Samstag"
 
-#: refacdir/utils/translations.py:53
+#: lib/translations.py:53
 msgid "Sunday"
 msgstr "Sonntag"
 
-#: refacdir/utils/translations.py:65
+#: lib/translations.py:65
 msgid "seconds"
 msgstr "Sekunden"
 
-#: refacdir/utils/translations.py:67
+#: lib/translations.py:67
 msgid "minutes"
 msgstr "Minuten"
 
-#: refacdir/utils/translations.py:69
+#: lib/translations.py:69
 msgid "hours"
 msgstr "Stunden"
 
-#: refacdir/utils/translations.py:71
+#: lib/translations.py:71
 msgid "days"
 msgstr "Tage"
 
-#: refacdir/utils/translations.py:73
+#: lib/translations.py:73
 msgid "weeks"
 msgstr "Wochen"
 
-#: refacdir/utils/translations.py:75
+#: lib/translations.py:75
 msgid "months"
 msgstr "Monate"
 
-#: refacdir/utils/translations.py:77
+#: lib/translations.py:77
 msgid "years"
 msgstr "Jahre"
 
-#: test/ui/test_llm_config_chat_dialog.py:184 ui/llm_config_chat_dialog.py:235
+#: build/nuitka/app_qt.dist/test/ui/test_llm_config_chat_dialog.py:184
+#: src/refacdir/ui/llm_config_chat_dialog.py:269
+#: test/ui/test_llm_config_chat_dialog.py:186
 msgid "Failed after {0} attempt(s): {1}"
 msgstr "Fehlgeschlagen nach {0} Versuch(en): {1}"
 
+#: build/nuitka/app_qt.dist/test/ui/test_renamer_action_dialog_chain.py:55
+#: src/refacdir/ui/config_action_dialogs.py:590
 #: test/ui/test_renamer_action_dialog_chain.py:55
-#: ui/config_action_dialogs.py:587
 msgid "chained"
 msgstr "verkettet"
 
-#: ui/batch_history_window.py:41
+#: extensions/llm/client.py:267
+msgid "The LLM server at {0} lists no models"
+msgstr "Der GSM-Server unter {0} listet keine Modelle auf"
+
+#: extensions/llm/client.py:282
+msgid "The configured LLM does not accept images"
+msgstr "Das konfigurierte GSM akzeptiert keine Bilder"
+
+#: extensions/llm/client.py:284
+msgid "The configured LLM does not accept video"
+msgstr "Das konfigurierte GSM akzeptiert keine Videos"
+
+#: extensions/llm/client.py:286
+msgid "The configured LLM does not accept documents"
+msgstr "Das konfigurierte GSM akzeptiert keine Dokumente"
+
+#: extensions/llm/client.py:288
+msgid "The configured LLM does not accept audio"
+msgstr "Das konfigurierte GSM akzeptiert keine Audiodaten"
+
+#: extensions/llm/client.py:327
+msgid ""
+"The LLM server at {0} failed {1} times in a row; requests resume after a "
+"pause"
+msgstr ""
+"Der GSM-Server unter {0} ist {1} Mal in Folge fehlgeschlagen; die Anfragen "
+"werden nach einer Pause fortgesetzt"
+
+#: extensions/llm/client.py:360
+msgid "The {0} server at {1} does not know the model \"{2}\": {3}"
+msgstr "Der {0}-Server unter {1} kennt das Modell \"{2}\" nicht: {3}"
+
+#: extensions/llm/client.py:373
+msgid "LLM generation failed: {0}"
+msgstr "GSM-Generierung fehlgeschlagen: {0}"
+
+#: extensions/llm/client.py:420
+msgid "The LLM did not finish within {0} seconds"
+msgstr "Das GSM ist nicht innerhalb von {0} Sekunden fertig geworden"
+
+#: extensions/llm/json_extract.py:63
+msgid "The LLM response contains no JSON object"
+msgstr "Die GSM-Antwort enthält kein JSON-Objekt"
+
+#: extensions/llm/json_extract.py:67
+msgid "The LLM response has no JSON key \"{0}\""
+msgstr "Die GSM-Antwort enthält keinen JSON-Schlüssel \"{0}\""
+
+#: extensions/llm/transport.py:99 extensions/llm/transport.py:106
+msgid "The LLM server at {0} did not respond within {1} seconds"
+msgstr ""
+"Der GSM-Server unter {0} hat nicht innerhalb von {1} Sekunden geantwortet"
+
+#: extensions/llm/transport.py:102 extensions/llm/transport.py:109
+msgid "Cannot reach the LLM server at {0}: {1}"
+msgstr "Der GSM-Server unter {0} ist nicht erreichbar: {1}"
+
+#: extensions/llm/transport.py:129
+msgid "The LLM server at {0} answered HTTP {1}: {2}"
+msgstr "Der GSM-Server unter {0} antwortete mit HTTP {1}: {2}"
+
+#: extensions/llm/transport.py:140
+msgid "The LLM server at {0} sent a response that is not JSON: {1}"
+msgstr ""
+"Der GSM-Server unter {0} hat eine Antwort gesendet, die kein JSON ist: {1}"
+
+#: extensions/llm/transport.py:154
+msgid "The LLM server stopped sending for {0} seconds"
+msgstr "Der GSM-Server sendet seit {0} Sekunden nicht mehr"
+
+#: extensions/llm/transport.py:159
+msgid "The LLM response stream broke off: {0}"
+msgstr "Der GSM-Antwortdatenstrom wurde unterbrochen: {0}"
+
+#: extensions/llm/usage.py:93
+msgid "The daily limit of {0} LLM requests to {1} is reached"
+msgstr "Die Tagesgrenze von {0} GSM-Anfragen an {1} ist erreicht"
+
+#: extensions/llm/backends/__init__.py:35
+msgid "The LLM backend \"{0}\" is not available yet"
+msgstr "Der GSM-Unterbau \"{0}\" ist noch nicht verfügbar"
+
+#: extensions/llm/backends/anthropic.py:77
+msgid "This LLM backend does not accept {0}"
+msgstr "Dieser GSM-Unterbau akzeptiert {0} nicht"
+
+#: extensions/llm/backends/anthropic.py:206
+#: extensions/llm/backends/openai_compat.py:282
+msgid "The LLM server sent a stream event that is not JSON: {0}"
+msgstr ""
+"Der GSM-Server hat ein Datenstrom-Ereignis gesendet, das kein JSON ist: {0}"
+
+#: extensions/llm/backends/anthropic.py:213
+#: extensions/llm/backends/openai_compat.py:288
+msgid "The LLM server reported an error: {0}"
+msgstr "Der GSM-Server hat einen Fehler gemeldet: {0}"
+
+#: extensions/llm/backends/ollama.py:57
+msgid "Ollama accepts images only, not video or documents"
+msgstr "Ollama akzeptiert nur Bilder, keine Videos oder Dokumente"
+
+#: extensions/llm/backends/ollama.py:220
+msgid "Ollama reported an error: {0}"
+msgstr "Ollama hat einen Fehler gemeldet: {0}"
+
+#: extensions/llm/backends/ollama.py:232
+msgid "Ollama sent a stream line that is not JSON: {0}"
+msgstr "Ollama hat eine Datenstromzeile gesendet, die kein JSON ist: {0}"
+
+#: extensions/llm/backends/openai_compat.py:101
+msgid "This LLM backend does not accept documents"
+msgstr "Dieser GSM-Unterbau akzeptiert keine Dokumente"
+
+#: extensions/llm/backends/openai_compat.py:103
+msgid "This LLM backend does not accept audio"
+msgstr "Dieser GSM-Unterbau akzeptiert keine Audiodaten"
+
+#: extensions/llm/backends/openai_compat.py:261
+msgid "The LLM response contains no choices"
+msgstr "Die GSM-Antwort enthält keine Auswahlmöglichkeiten"
+
+#: extensions/llm/backends/systemone.py:62
+msgid "The audio service needs a question"
+msgstr "Der Audiodienst benötigt eine Frage"
+
+#: extensions/llm/backends/systemone.py:67
+msgid "The audio service accepts audio only"
+msgstr "Der Audiodienst akzeptiert nur Audiodaten"
+
+#: extensions/llm/backends/systemone.py:70
+msgid "The audio service needs an audio file"
+msgstr "Der Audiodienst benötigt eine Audiodatei"
+
+#: extensions/llm/backends/systemone.py:104
+msgid "The audio service sent no probability: {0}"
+msgstr "Der Audiodienst hat keine Wahrscheinlichkeit gesendet: {0}"
+
+#: src/refacdir/ui/batch_history_window.py:41
 msgid "(none)"
 msgstr "(keine)"
 
-#: ui/batch_history_window.py:45
+#: src/refacdir/ui/batch_history_window.py:45
 msgid "{0} (cancelled) — {1} — {2} op(s), {3} reversible"
-msgstr "{0} (abgebrochen) — {1} — {2} Vorgänge, {3} reversibel"
+msgstr "{0} (abgebrochen) — {1} — {2} Vorgang/Vorgänge, {3} umkehrbar"
 
-#: ui/batch_history_window.py:48
+#: src/refacdir/ui/batch_history_window.py:48
 msgid "{0} — {1} — {2} op(s), {3} reversible"
-msgstr "{0} — {1} — {2} Vorgang(e), {3} reversibel"
+msgstr "{0} — {1} — {2} Vorgang/Vorgänge, {3} umkehrbar"
 
-#: ui/batch_history_window.py:52 ui/batch_history_window.py:80
+#: src/refacdir/ui/batch_history_window.py:52
+#: src/refacdir/ui/batch_history_window.py:80
 msgid "(unknown config)"
 msgstr "(unbekannte Konfiguration)"
 
-#: ui/batch_history_window.py:53 ui/batch_history_window.py:81
-#: ui/batch_history_window.py:94
+#: src/refacdir/ui/batch_history_window.py:53
+#: src/refacdir/ui/batch_history_window.py:81
+#: src/refacdir/ui/batch_history_window.py:94
 msgid "(untagged)"
-msgstr "(nicht getaggt)"
+msgstr "(ohne Kennzeichnung)"
 
-#: ui/batch_history_window.py:56
+#: src/refacdir/ui/batch_history_window.py:56
 msgid "{0} / {1} — {2} op(s), {3} reversible"
-msgstr "{0} / {1} — {2} Vorgänge, {3} umkehrbar"
+msgstr "{0} / {1} — {2} Vorgang/Vorgänge, {3} umkehrbar"
 
-#: ui/batch_history_window.py:61
+#: src/refacdir/ui/batch_history_window.py:61
 msgid "Job ID: {0}"
-msgstr "Job-ID: {0}"
+msgstr "Auftrags-ID: {0}"
 
-#: ui/batch_history_window.py:62
+#: src/refacdir/ui/batch_history_window.py:62
 msgid "Started: {0}"
 msgstr "Gestartet: {0}"
 
-#: ui/batch_history_window.py:63
+#: src/refacdir/ui/batch_history_window.py:63
 msgid "Finished: {0}"
-msgstr "Fertig: {0}"
+msgstr "Beendet: {0}"
 
-#: ui/batch_history_window.py:64
+#: src/refacdir/ui/batch_history_window.py:64
 msgid "Configs: {0}"
 msgstr "Konfigurationen: {0}"
 
-#: ui/batch_history_window.py:65
+#: src/refacdir/ui/batch_history_window.py:65
 msgid "Cancelled: Yes"
 msgstr "Abgebrochen: Ja"
 
-#: ui/batch_history_window.py:65
+#: src/refacdir/ui/batch_history_window.py:65
 msgid "Cancelled: No"
 msgstr "Abgebrochen: Nein"
 
-#: ui/batch_history_window.py:67
+#: src/refacdir/ui/batch_history_window.py:67
 msgid "Action counts:"
 msgstr "Anzahl Aktionen:"
 
-#: ui/batch_history_window.py:77
+#: src/refacdir/ui/batch_history_window.py:77
 msgid "(all mappings)"
 msgstr "(alle Zuordnungen)"
 
-#: ui/batch_history_window.py:83
+#: src/refacdir/ui/batch_history_window.py:83
 msgid "File operations — {0}:"
-msgstr "Dateioperationen — {0}:"
+msgstr "Dateivorgänge — {0}:"
 
-#: ui/batch_history_window.py:98
+#: src/refacdir/ui/batch_history_window.py:98
 msgid "[reversed]"
 msgstr "[umgekehrt]"
 
-#: ui/batch_history_window.py:102
+#: src/refacdir/ui/batch_history_window.py:102
 msgid "[can reverse]"
-msgstr "[kann umkehren]"
+msgstr "[umkehrbar]"
 
-#: ui/batch_history_window.py:104
+#: src/refacdir/ui/batch_history_window.py:104
 msgid "[missing at dest]"
 msgstr "[fehlt im Ziel]"
 
-#: ui/batch_history_window.py:106
+#: src/refacdir/ui/batch_history_window.py:106
 msgid "[not reversible]"
 msgstr "[nicht umkehrbar]"
 
-#: ui/batch_history_window.py:121
+#: src/refacdir/ui/batch_history_window.py:122
 msgid "Batch Job History"
 msgstr "Stapelauftragsverlauf"
 
-#: ui/batch_history_window.py:135
+#: src/refacdir/ui/batch_history_window.py:136
 msgid ""
 "Last {0} batch jobs (stored in encrypted cache). Reverse an entire job or a "
 "single renamer mapping."
 msgstr ""
-"Letzte {0} Stapelaufträge (im verschlüsselten Cache gespeichert). Einen "
-"gesamten Auftrag oder eine einzelne Umbenennungszuordnung umkehren."
+"Die letzten {0} Stapelaufträge (verschlüsselt zwischengespeichert). Kehren "
+"Sie einen ganzen Auftrag oder eine einzelne Umbenennungszuordnung um."
 
-#: ui/batch_history_window.py:161
+#: src/refacdir/ui/batch_history_window.py:162
 msgid "Refresh"
 msgstr "Aktualisieren"
 
-#: ui/batch_history_window.py:165 ui/batch_history_window.py:345
+#: src/refacdir/ui/batch_history_window.py:166
+#: src/refacdir/ui/batch_history_window.py:346
 msgid "Preview reverse mapping"
-msgstr "Vorschau der Umkehrzuordnung"
+msgstr "Vorschau: Zuordnung umkehren"
 
-#: ui/batch_history_window.py:169 ui/batch_history_window.py:316
-#: ui/batch_history_window.py:345
+#: src/refacdir/ui/batch_history_window.py:170
+#: src/refacdir/ui/batch_history_window.py:317
+#: src/refacdir/ui/batch_history_window.py:346
 msgid "Reverse mapping"
 msgstr "Zuordnung umkehren"
 
-#: ui/batch_history_window.py:173 ui/batch_history_window.py:347
+#: src/refacdir/ui/batch_history_window.py:174
+#: src/refacdir/ui/batch_history_window.py:348
 msgid "Preview reverse job"
-msgstr "Vorschau des Umkehrauftrags"
+msgstr "Vorschau: Auftrag umkehren"
 
-#: ui/batch_history_window.py:177 ui/batch_history_window.py:322
-#: ui/batch_history_window.py:347
+#: src/refacdir/ui/batch_history_window.py:178
+#: src/refacdir/ui/batch_history_window.py:323
+#: src/refacdir/ui/batch_history_window.py:348
 msgid "Reverse entire job"
 msgstr "Gesamten Auftrag umkehren"
 
-#: ui/batch_history_window.py:196
+#: src/refacdir/ui/batch_history_window.py:197
 msgid ""
 "No batch jobs recorded yet. Run operations (non test mode) to build history."
 msgstr ""
-"Noch keine Stapelaufträge erfasst. Führen Sie Vorgänge (nicht im Testmodus) "
-"aus, um die Historie zu erstellen."
+"Noch keine Stapelaufträge erfasst. Führen Sie Vorgänge aus (nicht im "
+"Testmodus), um den Verlauf aufzubauen."
 
-#: ui/batch_history_window.py:280
+#: src/refacdir/ui/batch_history_window.py:281
 msgid "Job not found (history may have changed)."
-msgstr "Auftrag nicht gefunden (Verlauf könnte geändert sein)."
+msgstr "Auftrag nicht gefunden (der Verlauf kann sich geändert haben)."
 
-#: ui/batch_history_window.py:291 ui/batch_history_window.py:298
-#: ui/batch_history_window.py:304 ui/batch_history_window.py:341
+#: src/refacdir/ui/batch_history_window.py:292
+#: src/refacdir/ui/batch_history_window.py:299
+#: src/refacdir/ui/batch_history_window.py:305
+#: src/refacdir/ui/batch_history_window.py:342
 msgid "Batch history"
 msgstr "Stapelverlauf"
 
-#: ui/batch_history_window.py:291
+#: src/refacdir/ui/batch_history_window.py:292
 msgid "Select a job first."
 msgstr "Wählen Sie zuerst einen Auftrag aus."
 
-#: ui/batch_history_window.py:298
+#: src/refacdir/ui/batch_history_window.py:299
 msgid "Select a renamer mapping first."
 msgstr "Wählen Sie zuerst eine Umbenennungszuordnung aus."
 
-#: ui/batch_history_window.py:305
+#: src/refacdir/ui/batch_history_window.py:306
 msgid "This job has no mapping tags; use Reverse entire job instead."
 msgstr ""
-"Dieser Auftrag hat keine Zuordnungs-Tags; verwenden Sie stattdessen Gesamten"
-" Auftrag umkehren."
+"Dieser Auftrag hat keine Zuordnungskennzeichnungen; verwenden Sie "
+"stattdessen „Gesamten Auftrag umkehren“."
 
-#: ui/batch_history_window.py:312
+#: src/refacdir/ui/batch_history_window.py:313
 msgid ""
 "Move files back for mapping \"{0}\" in config \"{1}\"?\n"
 "Only operations from this mapping are reversed (newest first). If a later mapping renamed the same file, reverse that mapping first."
@@ -1303,15 +1823,17 @@ msgstr ""
 "Dateien für die Zuordnung \"{0}\" in der Konfiguration \"{1}\" zurückverschieben?\n"
 "Nur Vorgänge dieser Zuordnung werden umgekehrt (neueste zuerst). Wenn eine spätere Zuordnung dieselbe Datei umbenannt hat, zuerst diese Zuordnung umkehren."
 
-#: ui/batch_history_window.py:319
+#: src/refacdir/ui/batch_history_window.py:320
 msgid ""
 "Move files back along all recorded rename/move paths for this job?\n"
 "Operations are applied newest-first. Files must still exist at their destination."
 msgstr ""
-"Dateien entlang aller aufgezeichneten Umbenennungs-/Verschiebepfade für diesen Auftrag zurückverschieben?\n"
-"Operationen werden vom Neuesten zum Ältesten angewendet. Dateien müssen noch am Zielort vorhanden sein."
+"Dateien entlang aller aufgezeichneten Umbenennungs-/Verschiebepfade für "
+"diesen Auftrag zurückverschieben?\n"
+"Die Vorgänge werden vom neuesten zum ältesten umgekehrt. Die Dateien müssen "
+"noch am Zielort vorhanden sein."
 
-#: ui/batch_history_window.py:349
+#: src/refacdir/ui/batch_history_window.py:350
 msgid ""
 "Attempted: {0}\n"
 "Succeeded: {1}\n"
@@ -1321,186 +1843,205 @@ msgstr ""
 "Versucht: {0}\n"
 "Erfolgreich: {1}\n"
 "Fehlgeschlagen: {2}\n"
-"Übersprungen (nicht rückgängig machbar oder fehlt): {3}"
+"Übersprungen (nicht umkehrbar oder fehlt): {3}"
 
-#: ui/batch_history_window.py:354
+#: src/refacdir/ui/batch_history_window.py:355
 msgid "... and {0} more"
 msgstr "... und {0} weitere"
 
-#: ui/config_action_dialogs.py:74 ui/config_action_dialogs.py:158
+#: src/refacdir/ui/config_action_dialogs.py:77
+#: src/refacdir/ui/config_action_dialogs.py:161
+#: src/refacdir/ui/path_replace_dialog.py:76
 msgid "Remove"
 msgstr "Entfernen"
 
-#: ui/config_action_dialogs.py:118
+#: src/refacdir/ui/config_action_dialogs.py:121
 msgid "Edit mappings using the list and details panel."
 msgstr "Zuordnungen über die Listen‑ und Detailansicht bearbeiten."
 
-#: ui/config_action_dialogs.py:129
+#: src/refacdir/ui/config_action_dialogs.py:132
 msgid "(unnamed)"
 msgstr "(unbenannt)"
 
-#: ui/config_action_dialogs.py:130
+#: src/refacdir/ui/config_action_dialogs.py:133
 msgid "{0} ({1} key(s))"
 msgstr "{0} ({1} Schlüssel)"
 
-#: ui/config_action_dialogs.py:139 ui/config_editor_window.py:286
+#: src/refacdir/ui/config_action_dialogs.py:142
+#: src/refacdir/ui/config_editor_window.py:327
 msgid "Action Type"
 msgstr "Aktionstyp"
 
-#: ui/config_action_dialogs.py:143
+#: src/refacdir/ui/config_action_dialogs.py:146
 msgid "Notes"
 msgstr "Notizen"
 
-#: ui/config_action_dialogs.py:148
+#: src/refacdir/ui/config_action_dialogs.py:151
 msgid "Mappings"
 msgstr "Zuordnungen"
 
-#: ui/config_action_dialogs.py:155
+#: src/refacdir/ui/config_action_dialogs.py:158
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: ui/config_action_dialogs.py:161
+#: src/refacdir/ui/config_action_dialogs.py:164
 msgid "Draft with AI..."
-msgstr "Entwurf mit KI..."
+msgstr "Mit KI entwerfen..."
 
-#: ui/config_action_dialogs.py:166 ui/llm_config_chat_dialog.py:97
+#: src/refacdir/ui/config_action_dialogs.py:169
+#: src/refacdir/ui/llm_config_chat_dialog.py:97
 msgid "{0} actions aren't supported by the AI drafting feature yet."
 msgstr ""
-"{0} Aktionen werden von der KI-Entwurfsfunktion noch nicht unterstützt."
+"{0}-Aktionen werden von der KI-Entwurfsfunktion noch nicht unterstützt."
 
-#: ui/config_action_dialogs.py:173
+#: src/refacdir/ui/config_action_dialogs.py:176
 msgid "Mapping Details"
 msgstr "Zuordnungsdetails"
 
-#: ui/config_action_dialogs.py:195 ui/config_action_dialogs.py:418
+#: src/refacdir/ui/config_action_dialogs.py:198
+#: src/refacdir/ui/config_action_dialogs.py:421
 msgid "Name"
 msgstr "Name"
 
-#: ui/config_action_dialogs.py:198
+#: src/refacdir/ui/path_replace_dialog.py:104
+msgid "Action"
+msgstr "Aktion"
+
+#: src/refacdir/ui/path_replace_dialog.py:153
+msgid "Browse..."
+msgstr "Durchsuchen..."
+
+#: src/refacdir/ui/config_action_dialogs.py:201
 msgid "Properties"
 msgstr "Eigenschaften"
 
-#: ui/config_action_dialogs.py:205
+#: src/refacdir/ui/config_action_dialogs.py:208
 msgid "Add Property"
 msgstr "Eigenschaft hinzufügen"
 
-#: ui/config_action_dialogs.py:211 ui/config_action_dialogs.py:490
+#: src/refacdir/ui/config_action_dialogs.py:214
+#: src/refacdir/ui/config_action_dialogs.py:493
 msgid "Save Mapping"
 msgstr "Zuordnung speichern"
 
-#: ui/config_action_dialogs.py:281 ui/config_action_dialogs.py:527
+#: src/refacdir/ui/config_action_dialogs.py:284
+#: src/refacdir/ui/config_action_dialogs.py:530
 msgid "Mapping name is required."
-msgstr "Mapping-Name ist erforderlich."
+msgstr "Ein Zuordnungsname ist erforderlich."
 
-#: ui/config_action_dialogs.py:292
+#: src/refacdir/ui/config_action_dialogs.py:295
 msgid "Select Mapping"
 msgstr "Zuordnung auswählen"
 
-#: ui/config_action_dialogs.py:292
+#: src/refacdir/ui/config_action_dialogs.py:295
 msgid "Choose a mapping to save."
 msgstr "Wählen Sie eine Zuordnung zum Speichern."
 
-#: ui/config_action_dialogs.py:300
+#: src/refacdir/ui/config_action_dialogs.py:303
 msgid "Invalid Mapping"
 msgstr "Ungültige Zuordnung"
 
-#: ui/config_action_dialogs.py:352
+#: src/refacdir/ui/config_action_dialogs.py:355
 msgid "All mappings must have a name."
 msgstr "Alle Zuordnungen müssen einen Namen haben."
 
-#: ui/config_action_dialogs.py:355
+#: src/refacdir/ui/config_action_dialogs.py:358
 msgid "Mapping names must be unique within the action."
-msgstr "Mapping-Namen müssen innerhalb der Aktion eindeutig sein."
+msgstr "Zuordnungsnamen müssen innerhalb der Aktion eindeutig sein."
 
-#: ui/config_action_dialogs.py:369
+#: src/refacdir/ui/config_action_dialogs.py:372
 msgid "Validation failed: {0}"
 msgstr "Validierung fehlgeschlagen: {0}"
 
-#: ui/config_action_dialogs.py:378
+#: src/refacdir/ui/config_action_dialogs.py:381
 msgid "Backup mappings may include backup_mappings list and options."
 msgstr ""
-"Backup-Zuordnungen können die backup_mappings-Liste und Optionen enthalten."
+"Sicherungszuordnungen können die Liste backup_mappings und Optionen "
+"enthalten."
 
-#: ui/config_action_dialogs.py:395
+#: src/refacdir/ui/config_action_dialogs.py:398
 msgid ""
 "Each mapping defines function, locations, rename rules, and optional flags."
 msgstr ""
 "Jede Zuordnung definiert Funktion, Orte, Umbenennungsregeln und optionale "
-"Flags."
+"Schalter."
 
-#: ui/config_action_dialogs.py:399
+#: src/refacdir/ui/config_action_dialogs.py:402
 msgid "New renamer mapping"
 msgstr "Neue Umbenennungszuordnung"
 
-#: ui/config_action_dialogs.py:423
+#: src/refacdir/ui/config_action_dialogs.py:426
 msgid "Function"
 msgstr "Funktion"
 
-#: ui/config_action_dialogs.py:426 ui/renamer_rule_suggester_dialog.py:75
+#: src/refacdir/ui/config_action_dialogs.py:429
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:75
 msgid "Options"
 msgstr "Optionen"
 
-#: ui/config_action_dialogs.py:442
+#: src/refacdir/ui/config_action_dialogs.py:445
 msgid "Locations (one root path per line)"
 msgstr "Orte (ein Stammverzeichnis pro Zeile)"
 
-#: ui/config_action_dialogs.py:449
+#: src/refacdir/ui/config_action_dialogs.py:452
 msgid "Rename Rules"
-msgstr "Regeln umbenennen"
+msgstr "Umbenennungsregeln"
 
-#: ui/config_action_dialogs.py:456
+#: src/refacdir/ui/config_action_dialogs.py:459
 msgid "Add / Update Rule"
 msgstr "Regel hinzufügen / aktualisieren"
 
-#: ui/config_action_dialogs.py:459
+#: src/refacdir/ui/config_action_dialogs.py:462
 msgid "Remove Rule"
 msgstr "Regel entfernen"
 
-#: ui/config_action_dialogs.py:462
+#: src/refacdir/ui/config_action_dialogs.py:465
 msgid "New Rule Draft"
 msgstr "Neuer Regelentwurf"
 
-#: ui/config_action_dialogs.py:465
+#: src/refacdir/ui/config_action_dialogs.py:468
 msgid "Suggest Rules..."
 msgstr "Regeln vorschlagen..."
 
-#: ui/config_action_dialogs.py:472
+#: src/refacdir/ui/config_action_dialogs.py:475
 msgid "pattern or comma-separated patterns"
 msgstr "Muster oder kommagetrennte Muster"
 
-#: ui/config_action_dialogs.py:475
+#: src/refacdir/ui/config_action_dialogs.py:478
 msgid "optional; one glob per line"
-msgstr "optional; ein Glob pro Zeile"
+msgstr "optional; ein Platzhaltermuster pro Zeile"
 
-#: ui/config_action_dialogs.py:479
+#: src/refacdir/ui/config_action_dialogs.py:482
 msgid "also match OS/browser duplicate-download copies, e.g. \"name (1).ext\""
-msgstr "auch OS/Browser‑Duplikat‑Downloads abgleichen, z. B. \"name (1).ext\""
+msgstr ""
+"auch Kopien erfassen, die Betriebssystem oder Browser bei mehrfachem "
+"Herunterladen anlegen, z. B. \"name (1).ext\""
 
-#: ui/config_action_dialogs.py:536
+#: src/refacdir/ui/config_action_dialogs.py:539
 msgid "At least one location root is required."
-msgstr "Mindestens ein Location-Root ist erforderlich."
+msgstr "Mindestens ein Stammverzeichnis ist erforderlich."
 
-#: ui/config_action_dialogs.py:543
+#: src/refacdir/ui/config_action_dialogs.py:546
 msgid "At least one rename rule is required."
 msgstr "Mindestens eine Umbenennungsregel ist erforderlich."
 
-#: ui/config_action_dialogs.py:576
+#: src/refacdir/ui/config_action_dialogs.py:579
 msgid "{0} pattern(s)"
 msgstr "{0} Muster"
 
-#: ui/config_action_dialogs.py:579
+#: src/refacdir/ui/config_action_dialogs.py:582
 msgid "(auto per-pattern)"
 msgstr "(automatisch pro Muster)"
 
-#: ui/config_action_dialogs.py:585
+#: src/refacdir/ui/config_action_dialogs.py:588
 msgid "{0} exclude(s)"
 msgstr "{0} Ausschluss(e)"
 
-#: ui/config_action_dialogs.py:634
+#: src/refacdir/ui/config_action_dialogs.py:637
 msgid "search_patterns is required."
 msgstr "search_patterns ist erforderlich."
 
-#: ui/config_action_dialogs.py:653
+#: src/refacdir/ui/config_action_dialogs.py:656
 msgid ""
 "rename_tag is required when a search pattern uses a \"{{...}}\" template or "
 "custom function reference."
@@ -1508,19 +2049,19 @@ msgstr ""
 "rename_tag ist erforderlich, wenn ein Suchmuster eine \"{{...}}\"‑Vorlage "
 "oder eine benutzerdefinierte Funktionsreferenz verwendet."
 
-#: ui/config_action_dialogs.py:686
+#: src/refacdir/ui/config_action_dialogs.py:689
 msgid "Invalid Rule"
 msgstr "Ungültige Regel"
 
-#: ui/config_action_dialogs.py:752
+#: src/refacdir/ui/config_action_dialogs.py:755
 msgid ""
 "Duplicate remover mappings usually contain source dirs and exclusion "
 "settings."
 msgstr ""
-"Duplikatentferner‑Zuordnungen enthalten in der Regel Quellverzeichnisse und "
-"Ausschlusseinstellungen."
+"Duplikat-Entferner-Zuordnungen enthalten in der Regel Quellverzeichnisse "
+"und Ausschlusseinstellungen."
 
-#: ui/config_action_dialogs.py:768
+#: src/refacdir/ui/config_action_dialogs.py:771
 msgid ""
 "Directory observer mappings usually contain sortable/extra/parent dirs and "
 "file_types."
@@ -1528,20 +2069,20 @@ msgstr ""
 "Verzeichnisbeobachter‑Zuordnungen enthalten normalerweise "
 "sortierbare/zusätzliche/übergeordnete Verzeichnisse und file_types."
 
-#: ui/config_action_dialogs.py:783
+#: src/refacdir/ui/config_action_dialogs.py:786
 msgid ""
 "Directory flattener mappings usually include location and search_patterns."
 msgstr ""
-"Verzeichnisverflacher‑Zuordnungen enthalten normalerweise Standort und "
+"Verzeichnisverflacher‑Zuordnungen enthalten normalerweise Ort und "
 "search_patterns."
 
-#: ui/config_action_dialogs.py:797
+#: src/refacdir/ui/config_action_dialogs.py:800
 msgid ""
 "Image categorizer mappings include source_dir, categories, and filters."
 msgstr ""
 "Bildkategorisierer‑Zuordnungen umfassen source_dir, categories und filters."
 
-#: ui/config_action_dialogs.py:815
+#: src/refacdir/ui/config_action_dialogs.py:818
 msgid ""
 "Collects files from nested folders whose basename is in subdir_names into "
 "root/<name>/. For subdir_names use comma-separated folder names in this "
@@ -1550,19 +2091,19 @@ msgid ""
 "level-child>/<label>/; larger values allow more intermediate folders; -1 "
 "means any depth."
 msgstr ""
-"Sammelt Dateien aus verschachtelten Ordnern, deren Basisname in subdir_names"
-" vorkommt, in root/<name>/. Für subdir_names verwenden Sie durch Kommas "
-"getrennte Ordnernamen in diesem Dialog (empfohlen). root: zu durchsuchender "
-"Verzeichnisbaum. clear_sources: nach dem Verschieben leere verschachtelte "
-"Ordner entfernen. subdir_depth (Standard 1): nur root/<top-level-"
-"child>/<label>/; höhere Werte erlauben mehr Zwischenelemente; -1 bedeutet "
-"beliebige Tiefe."
+"Sammelt Dateien aus verschachtelten Ordnern, deren Basisname in "
+"subdir_names vorkommt, in root/<name>/. Für subdir_names verwenden Sie "
+"durch Kommas getrennte Ordnernamen in diesem Dialog (empfohlen). root: zu "
+"durchsuchender Verzeichnisbaum. clear_sources: nach dem Verschieben leer "
+"gewordene verschachtelte Ordner entfernen. subdir_depth (Standard 1): nur "
+"root/<top-level-child>/<label>/; höhere Werte erlauben mehr Zwischenordner; "
+"-1 bedeutet beliebige Tiefe."
 
-#: ui/config_action_dialogs.py:824
+#: src/refacdir/ui/config_action_dialogs.py:827
 msgid "named_subdir_collector mapping"
-msgstr "Zuordnung des benannten Unterordnersammlers"
+msgstr "named_subdir_collector-Zuordnung"
 
-#: ui/config_action_dialogs.py:836
+#: src/refacdir/ui/config_action_dialogs.py:839
 msgid ""
 "subdir_names is required and must not be empty (comma-separated names, or "
 "YAML list in the saved file)."
@@ -1570,7 +2111,7 @@ msgstr ""
 "subdir_names ist erforderlich und darf nicht leer sein (kommagetrennte Namen"
 " oder YAML-Liste in der gespeicherten Datei)."
 
-#: ui/config_action_dialogs.py:873
+#: src/refacdir/ui/config_action_dialogs.py:876
 msgid ""
 "Extracts ZIP archives matching pattern under search_dir into target_dir. "
 "target_dir is created if missing and always skipped while searching, so "
@@ -1581,109 +2122,151 @@ msgid ""
 "archive once all of its members extracted; set it false to keep the "
 "archives."
 msgstr ""
-"Extrahiert ZIP-Archive, die dem Muster unter search_dir entsprechen, in "
+"Extrahiert ZIP-Archive, die unter search_dir dem Muster entsprechen, nach "
 "target_dir. target_dir wird bei Bedarf erstellt und beim Durchsuchen immer "
 "ausgelassen, sodass extrahierte Dateien nie erneut verarbeitet werden; es "
 "darf weder search_dir noch ein übergeordnetes Verzeichnis davon sein. "
 "preserve_structure: Bewahrt die Ordner jedes Archivs unter "
-"target_dir/<archive stem>/ (standardmäßig aus werden alle Dateien flach "
-"geschrieben, bei Kollision wird der Archivname angehängt). delete_sources "
-"(standardmäßig an): Das Archiv nach dem Extrahieren aller Mitglieder in den "
-"Papierkorb verschieben; auf false setzen, um die Archive zu behalten."
+"target_dir/<archive stem>/ (standardmäßig aus: alle Dateien werden ohne "
+"Unterordner geschrieben, bei Namenskonflikten wird der Archivname ergänzt). "
+"delete_sources (standardmäßig an): Das Archiv nach dem Extrahieren aller "
+"Elemente in den Papierkorb verschieben; auf false setzen, um die Archive zu "
+"behalten."
 
-#: ui/config_action_dialogs.py:884
+#: src/refacdir/ui/config_action_dialogs.py:887
 msgid "archive_extractor mapping"
-msgstr "archive_extractor Zuordnung"
+msgstr "archive_extractor-Zuordnung"
 
-#: ui/config_editor_window.py:44
+#: src/refacdir/ui/config_action_dialogs.py:911
+msgid ""
+"Empties each directory in directories: its contents are removed, the "
+"directory itself is kept. delete_mode: permanent (default) or system_trash. "
+"remove_subdirectories (default on), older_than_days, patterns (e.g. "
+"[\"*.tmp\"]), max_entries / max_total_size (e.g. 5GB) limit what a run may "
+"remove. empty_system_trash: also empty the operating system's trash. Drive "
+"roots, the home directory, system directories and this application's own "
+"directories are refused."
+msgstr ""
+"Leert jedes Verzeichnis in directories: der Inhalt wird entfernt, das "
+"Verzeichnis selbst bleibt erhalten. delete_mode: permanent (Standard) oder "
+"system_trash. remove_subdirectories (Standard: ein), older_than_days, "
+"patterns (z. B. [\"*.tmp\"]), max_entries / max_total_size (z. B. 5GB) "
+"begrenzen, was ein Durchlauf entfernen darf. empty_system_trash: leert "
+"zusätzlich den Papierkorb des Betriebssystems. Laufwerkswurzeln, das "
+"Benutzerverzeichnis, Systemverzeichnisse und die Verzeichnisse dieser "
+"Anwendung selbst werden abgelehnt."
+
+#: src/refacdir/ui/config_action_dialogs.py:921
+msgid "trash_remover mapping"
+msgstr "trash_remover-Zuordnung"
+
+#: src/refacdir/ui/config_action_dialogs.py:943
+msgid "Add Directory..."
+msgstr "Verzeichnis hinzufügen..."
+
+#: src/refacdir/ui/config_action_dialogs.py:961
+msgid "Directory Not Allowed"
+msgstr "Verzeichnis nicht erlaubt"
+
+#: src/refacdir/ui/config_editor_window.py:45
 msgid "Config Editor"
 msgstr "Konfigurationseditor"
 
-#: ui/config_editor_window.py:61
+#: src/refacdir/ui/config_editor_window.py:67
 msgid "New Config"
 msgstr "Neue Konfiguration"
 
-#: ui/config_editor_window.py:65
+#: src/refacdir/ui/config_editor_window.py:71
 msgid "Open Selected"
 msgstr "Auswahl öffnen"
 
-#: ui/config_editor_window.py:69
+#: src/refacdir/ui/config_editor_window.py:75
 msgid "Reload List"
 msgstr "Liste neu laden"
 
-#: ui/config_editor_window.py:79
+#: src/refacdir/ui/config_editor_window.py:81
+#: src/refacdir/ui/llm_config_chat_dialog.py:115
+msgid "LLM Settings..."
+msgstr "GSM-Einstellungen..."
+
+#: src/refacdir/ui/config_editor_window.py:82
+msgid "Choose the language model server that drafts actions."
+msgstr "Wählen Sie den Sprachmodellserver, der die Aktionen entwirft."
+
+#: src/refacdir/ui/config_editor_window.py:91
 msgid "Config Files"
 msgstr "Konfigurationsdateien"
 
-#: ui/config_editor_window.py:87
+#: src/refacdir/ui/config_editor_window.py:99
 msgid "Config Content"
-msgstr "Konfig-Inhalt"
+msgstr "Inhalt der Konfiguration"
 
-#: ui/config_editor_window.py:93
+#: src/refacdir/ui/config_editor_window.py:105
 msgid "Path"
 msgstr "Pfad"
 
-#: ui/config_editor_window.py:95
+#: src/refacdir/ui/config_editor_window.py:107
 msgid "Will run"
 msgstr "Wird ausgeführt"
 
-#: ui/config_editor_window.py:97
+#: src/refacdir/ui/config_editor_window.py:109
+#: src/refacdir/ui/path_replace_dialog.py:125
 msgid "Status"
 msgstr "Status"
 
-#: ui/config_editor_window.py:100
+#: src/refacdir/ui/config_editor_window.py:112
 msgid "Actions"
 msgstr "Aktionen"
 
-#: ui/config_editor_window.py:107
+#: src/refacdir/ui/config_editor_window.py:119
 msgid "Add Action"
 msgstr "Aktion hinzufügen"
 
-#: ui/config_editor_window.py:111
+#: src/refacdir/ui/config_editor_window.py:123
 msgid "Edit Action"
 msgstr "Aktion bearbeiten"
 
-#: ui/config_editor_window.py:115
+#: src/refacdir/ui/config_editor_window.py:127
 msgid "Remove Action"
 msgstr "Aktion entfernen"
 
-#: ui/config_editor_window.py:119
+#: src/refacdir/ui/config_editor_window.py:131
 msgid "Move Up"
 msgstr "Nach oben"
 
-#: ui/config_editor_window.py:123
+#: src/refacdir/ui/config_editor_window.py:135
 msgid "Move Down"
-msgstr "Nach unten bewegen"
+msgstr "Nach unten"
 
-#: ui/config_editor_window.py:129
+#: src/refacdir/ui/config_editor_window.py:141
 msgid "Global YAML Blocks"
 msgstr "Globale YAML-Blöcke"
 
-#: ui/config_editor_window.py:143
+#: src/refacdir/ui/config_editor_window.py:155
 msgid "Save"
 msgstr "Speichern"
 
-#: ui/config_editor_window.py:146
+#: src/refacdir/ui/config_editor_window.py:158
 msgid "Save As"
 msgstr "Speichern unter"
 
-#: ui/config_editor_window.py:149
+#: src/refacdir/ui/config_editor_window.py:161
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: ui/config_editor_window.py:230
+#: src/refacdir/ui/config_editor_window.py:242
 msgid "Select Config"
 msgstr "Konfiguration auswählen"
 
-#: ui/config_editor_window.py:230
+#: src/refacdir/ui/config_editor_window.py:242
 msgid "Choose a config from the list first."
 msgstr "Wählen Sie zuerst eine Konfiguration aus der Liste aus."
 
-#: ui/config_editor_window.py:237
+#: src/refacdir/ui/config_editor_window.py:249
 msgid "Missing File"
 msgstr "Fehlende Datei"
 
-#: ui/config_editor_window.py:237
+#: src/refacdir/ui/config_editor_window.py:249
 msgid ""
 "Config not found:\n"
 "{0}"
@@ -1691,132 +2274,182 @@ msgstr ""
 "Konfiguration nicht gefunden:\n"
 "{0}"
 
-#: ui/config_editor_window.py:243
+#: src/refacdir/ui/config_editor_window.py:255
 msgid "Top-level YAML must be a dictionary."
-msgstr "Das oberste YAML muss ein Wörterbuch sein."
+msgstr ""
+"Die oberste YAML-Ebene muss eine Zuordnung aus Schlüsseln und Werten sein."
 
-#: ui/config_editor_window.py:249
+#: src/refacdir/ui/config_editor_window.py:262
 msgid "Load Error"
 msgstr "Ladefehler"
 
-#: ui/config_editor_window.py:281
+#: src/refacdir/ui/config_editor_window.py:322
 msgid "{0}. {1} ({2} mapping(s))"
 msgstr "{0}. {1} ({2} Zuordnung(en))"
 
-#: ui/config_editor_window.py:286
+#: src/refacdir/ui/config_editor_window.py:327
 msgid "Choose Action Type"
 msgstr "Aktionstyp auswählen"
 
-#: ui/config_editor_window.py:306 ui/config_editor_window.py:328
+#: src/refacdir/ui/config_editor_window.py:347
+#: src/refacdir/ui/config_editor_window.py:369
 msgid "Select Action"
 msgstr "Aktion auswählen"
 
-#: ui/config_editor_window.py:306
+#: src/refacdir/ui/config_editor_window.py:347
 msgid "Choose an action to edit."
 msgstr "Aktion zum Bearbeiten auswählen."
 
-#: ui/config_editor_window.py:314
+#: src/refacdir/ui/config_editor_window.py:355
 msgid "Invalid Action"
 msgstr "Ungültige Aktion"
 
-#: ui/config_editor_window.py:314
+#: src/refacdir/ui/config_editor_window.py:355
 msgid "Unsupported action type: {0}"
 msgstr "Nicht unterstützter Aktionstyp: {0}"
 
-#: ui/config_editor_window.py:328
+#: src/refacdir/ui/config_editor_window.py:369
 msgid "Choose an action to remove."
 msgstr "Wählen Sie eine Aktion zum Entfernen aus."
 
-#: ui/config_editor_window.py:354
+#: src/refacdir/ui/config_editor_window.py:395
 msgid "filename_mapping_functions must be a list."
 msgstr "filename_mapping_functions muss eine Liste sein."
 
-#: ui/config_editor_window.py:359
+#: src/refacdir/ui/config_editor_window.py:400
 msgid "filetype_definitions must be a list."
 msgstr "filetype_definitions muss eine Liste sein."
 
-#: ui/config_editor_window.py:362
+#: src/refacdir/ui/config_editor_window.py:403
 msgid "Invalid YAML block: {0}"
 msgstr "Ungültiger YAML-Block: {0}"
 
-#: ui/config_editor_window.py:375
+#: src/refacdir/ui/config_editor_window.py:416
 msgid "Save Error"
 msgstr "Speicherfehler"
 
-#: ui/config_editor_window.py:381
+#: src/refacdir/ui/config_editor_window.py:422
 msgid "Validation Error"
 msgstr "Validierungsfehler"
 
-#: ui/config_editor_window.py:387
+#: src/refacdir/ui/config_editor_window.py:428
 msgid "Save Config As"
 msgstr "Konfiguration speichern unter"
 
-#: ui/config_editor_window.py:389
+#: src/refacdir/ui/config_editor_window.py:430
 msgid "YAML Files (*.yaml)"
 msgstr "YAML-Dateien (*.yaml)"
 
-#: ui/config_editor_window.py:403
+#: src/refacdir/ui/config_editor_window.py:444
 msgid "Save As Error"
 msgstr "Fehler beim Speichern unter"
 
-#: ui/config_editor_window.py:409
+#: src/refacdir/ui/config_editor_window.py:451
 msgid "Saved"
 msgstr "Gespeichert"
 
-#: ui/config_editor_window.py:409
+#: src/refacdir/ui/config_editor_window.py:451
 msgid ""
 "Saved config:\n"
 "{0}"
 msgstr ""
-"Gespeicherte Konfiguration:\n"
+"Konfiguration gespeichert:\n"
 "{0}"
 
-#: ui/custom_title_bar.py:100
+#: src/refacdir/ui/custom_title_bar.py:100
 msgid "Minimize"
 msgstr "Minimieren"
 
-#: ui/custom_title_bar.py:105 ui/custom_title_bar.py:126
+#: src/refacdir/ui/custom_title_bar.py:105
+#: src/refacdir/ui/custom_title_bar.py:126
 msgid "Maximize"
 msgstr "Maximieren"
 
-#: ui/custom_title_bar.py:110 ui/llm_config_chat_dialog.py:153
-#: ui/test_results_window.py:197
+#: src/refacdir/ui/custom_title_bar.py:110
+#: src/refacdir/ui/llm_config_chat_dialog.py:157
+#: src/refacdir/ui/path_replace_dialog.py:143
+#: src/refacdir/ui/test_results_window.py:197
 msgid "Close"
 msgstr "Schließen"
 
-#: ui/custom_title_bar.py:123
+#: src/refacdir/ui/custom_title_bar.py:123
 msgid "Restore"
 msgstr "Wiederherstellen"
 
-#: ui/duplicate_review_dialogs.py:35
-msgid "Uncheck any files you do not want to remove."
-msgstr "Deaktivieren Sie alle Dateien, die Sie nicht entfernen möchten."
+#: src/refacdir/ui/path_replace_dialog.py:104
+#: src/refacdir/ui/path_replace_dialog.py:125
+msgid "Config"
+msgstr "Konfiguration"
 
-#: ui/duplicate_review_dialogs.py:44
+#: src/refacdir/ui/llm_settings_dialog.py:97
+msgid "Backend"
+msgstr "Unterbau"
+
+#: src/refacdir/ui/llm_settings_dialog.py:48
+msgid "OpenAI-compatible (Basalt, llama.cpp, LM Studio, vLLM)"
+msgstr "OpenAI-kompatibel (Basalt, llama.cpp, LM Studio, vLLM)"
+
+#: src/refacdir/ui/llm_settings_dialog.py:49
+msgid "Anthropic (Claude, paid)"
+msgstr "Anthropic (Claude, kostenpflichtig)"
+
+#: src/refacdir/ui/llm_settings_dialog.py:142
+msgid "Test Connection"
+msgstr "Verbindung testen"
+
+#: src/refacdir/ui/llm_settings_dialog.py:252
+msgid "Test failed: {0}"
+msgstr "Test fehlgeschlagen: {0}"
+
+#: src/refacdir/ui/llm_settings_dialog.py:258
+#: test/ui/test_llm_settings_dialog.py:118
+msgid "Not reachable: {0}"
+msgstr "Nicht erreichbar: {0}"
+
+#: src/refacdir/ui/llm_settings_dialog.py:271
+msgid "Models: {0}"
+msgstr "Modelle: {0}"
+
+#: src/refacdir/ui/llm_settings_dialog.py:263
+msgid "Could not list models: {0}"
+msgstr "Modelle konnten nicht aufgelistet werden: {0}"
+
+#: src/refacdir/ui/path_replace_dialog.py:95
+msgid "Search"
+msgstr "Suchen"
+
+#: src/refacdir/ui/duplicate_review_dialogs.py:35
+msgid "Uncheck any files you do not want to remove."
+msgstr ""
+"Heben Sie die Auswahl bei allen Dateien auf, die Sie nicht entfernen "
+"möchten."
+
+#: src/refacdir/ui/duplicate_review_dialogs.py:44
 msgid "[Group {0}] Keep: {1} | Obvious: Yes"
 msgstr "[Gruppe {0}] Behalten: {1} | Offensichtlich: Ja"
 
-#: ui/duplicate_review_dialogs.py:46
+#: src/refacdir/ui/duplicate_review_dialogs.py:46
 msgid "[Group {0}] Keep: {1} | Obvious: No"
-msgstr "[Gruppe {0} Behalten: {1} | Offensichtlich: Nein]"
+msgstr "[Gruppe {0}] Behalten: {1} | Offensichtlich: Nein"
 
-#: ui/duplicate_review_dialogs.py:51
+#: src/refacdir/ui/duplicate_review_dialogs.py:51
 msgid "  remove -> {0}"
-msgstr "  Entfernen -> {0}"
+msgstr "  entfernen -> {0}"
 
-#: ui/duplicate_review_dialogs.py:59 ui/test_results_window.py:522
+#: src/refacdir/ui/duplicate_review_dialogs.py:59
+#: src/refacdir/ui/test_results_window.py:522
 msgid "Select All"
 msgstr "Alle auswählen"
 
-#: ui/duplicate_review_dialogs.py:62
+#: src/refacdir/ui/duplicate_review_dialogs.py:62
 msgid "Select None"
 msgstr "Keine auswählen"
 
-#: ui/duplicate_review_dialogs.py:101
+#: src/refacdir/ui/duplicate_review_dialogs.py:101
 msgid "Duplicate Removal Review"
-msgstr "Duplikat-Entfernungsprüfung"
+msgstr "Überprüfung der zu entfernenden Duplikate"
 
-#: ui/duplicate_review_dialogs.py:120
+#: src/refacdir/ui/duplicate_review_dialogs.py:120
 msgid ""
 "Do you want to remove all ({0}) duplicate files?\n"
 "All duplicates appear to be valid."
@@ -1824,192 +2457,340 @@ msgstr ""
 "Möchten Sie alle ({0}) doppelten Dateien entfernen?\n"
 "Alle Duplikate scheinen gültig zu sein."
 
-#: ui/duplicate_review_dialogs.py:125
+#: src/refacdir/ui/duplicate_review_dialogs.py:125
 msgid ""
 "Found {0} duplicate files.\n"
 "- {1} are index-obvious duplicates.\n"
 "- {2} are non-obvious by filename."
 msgstr ""
-"Gefunden {0} doppelte Dateien.\n"
-"- {1} sind im Index offensichtliche Duplikate.\n"
-"- {2} sind nach Dateinamen nicht offensichtlich."
+"Es wurden {0} doppelte Dateien gefunden.\n"
+"- {1} sind anhand der Nummerierung offensichtliche Duplikate.\n"
+"- {2} sind nach dem Dateinamen nicht offensichtlich."
 
-#: ui/duplicate_review_dialogs.py:135
+#: src/refacdir/ui/duplicate_review_dialogs.py:135
 msgid "Remove All ({0})"
 msgstr "Alle entfernen ({0})"
 
-#: ui/duplicate_review_dialogs.py:139
+#: src/refacdir/ui/duplicate_review_dialogs.py:139
 msgid "Review All ({0})"
 msgstr "Alle überprüfen ({0})"
 
-#: ui/duplicate_review_dialogs.py:144
+#: src/refacdir/ui/duplicate_review_dialogs.py:144
 msgid "Review Non-Obvious ({0})"
-msgstr "Nicht Offensichtliches prüfen ({0})"
+msgstr "Nicht offensichtliche überprüfen ({0})"
 
-#: ui/duplicate_review_dialogs.py:167
+#: src/refacdir/ui/duplicate_review_dialogs.py:167
 msgid "Review All Duplicate Files"
-msgstr "Alle Duplikatdateien prüfen"
+msgstr "Alle doppelten Dateien überprüfen"
 
-#: ui/duplicate_review_dialogs.py:174
+#: src/refacdir/ui/duplicate_review_dialogs.py:174
 msgid "Review Non-Obvious Duplicate Files"
-msgstr "Nicht offensichtliche Duplikatdateien überprüfen"
+msgstr "Nicht offensichtliche doppelte Dateien überprüfen"
 
-#: ui/llm_config_chat_dialog.py:76
+#: src/refacdir/ui/llm_config_chat_dialog.py:75
 msgid "Draft {0} Action with AI"
-msgstr "Entwurf {0} Aktion mit KI"
+msgstr "{0}-Aktion mit KI entwerfen"
 
-#: ui/llm_config_chat_dialog.py:92
+#: src/refacdir/ui/llm_config_chat_dialog.py:92
 msgid ""
 "Describe the {0} action you want in plain language. Nothing is written to "
 "the config until you click Apply below."
 msgstr ""
-"Beschreiben Sie die {0}-Aktion, die Sie in einfacher Sprache wünschen. Es "
-"wird nichts in die Konfiguration geschrieben, bis Sie unten auf Anwenden "
+"Beschreiben Sie in einfachen Worten die gewünschte {0}-Aktion. Es wird "
+"nichts in die Konfiguration geschrieben, bis Sie unten auf „Anwenden“ "
 "klicken."
 
-#: ui/llm_config_chat_dialog.py:105
+#: src/refacdir/ui/llm_config_chat_dialog.py:105
 msgid "e.g. \"Move every screenshot in Downloads into a Screenshots folder\""
 msgstr ""
-"Verschiebe jeden Screenshot im Download-Ordner in einen Ordner "
-"\"Screenshots\""
+"z. B. \"Verschiebe jedes Bildschirmfoto aus Downloads in einen Ordner "
+"Bildschirmfotos\""
 
-#: ui/llm_config_chat_dialog.py:112
+#: src/refacdir/ui/llm_settings_dialog.py:104
 msgid "Model"
 msgstr "Modell"
 
-#: ui/llm_config_chat_dialog.py:115
-msgid "Endpoint override"
-msgstr "Endpoint-Überschreibung"
-
-#: ui/llm_config_chat_dialog.py:117
-msgid "blank = default local Ollama endpoint"
-msgstr "leer = Standard‑lokaler Ollama‑Endpunkt"
-
-#: ui/llm_config_chat_dialog.py:121
+#: src/refacdir/ui/llm_config_chat_dialog.py:121
 msgid "Draft"
 msgstr "Entwurf"
 
-#: ui/llm_config_chat_dialog.py:126
+#: src/refacdir/ui/llm_config_chat_dialog.py:130
 msgid "Conversation"
 msgstr "Konversation"
 
-#: ui/llm_config_chat_dialog.py:133
+#: src/refacdir/ui/llm_config_chat_dialog.py:137
 msgid "Current Draft"
 msgstr "Aktueller Entwurf"
 
-#: ui/llm_config_chat_dialog.py:140
+#: src/refacdir/ui/llm_config_chat_dialog.py:144
 msgid "Preview (what this would touch)"
-msgstr "Vorschau (was berührt wird)"
+msgstr "Vorschau (was betroffen wäre)"
 
-#: ui/llm_config_chat_dialog.py:148
+#: src/refacdir/ui/llm_config_chat_dialog.py:175
+msgid ""
+"Server: {0}, {1}\n"
+"Model: {2}"
+msgstr ""
+"Server: {0}, {1}\n"
+"Modell: {2}"
+
+#: src/refacdir/ui/llm_config_chat_dialog.py:177
+msgid "first model the server lists"
+msgstr "erstes Modell, das der Server auflistet"
+
+#: src/refacdir/ui/llm_config_chat_dialog.py:181
+msgid ""
+"This server is on another machine: your description, including any paths in "
+"it, is sent there."
+msgstr ""
+"Dieser Server befindet sich auf einem anderen Rechner: Ihre Beschreibung, "
+"einschließlich aller darin enthaltenen Pfade, wird dorthin gesendet."
+
+#: src/refacdir/ui/llm_config_chat_dialog.py:152
+#: src/refacdir/ui/path_replace_dialog.py:140
 msgid "Apply"
 msgstr "Anwenden"
 
-#: ui/llm_config_chat_dialog.py:165
+#: src/refacdir/ui/llm_config_chat_dialog.py:192
 msgid "Description Required"
 msgstr "Beschreibung erforderlich"
 
-#: ui/llm_config_chat_dialog.py:165
+#: src/refacdir/ui/llm_config_chat_dialog.py:192
 msgid "Describe the action you want first."
 msgstr "Beschreiben Sie zuerst die gewünschte Aktion."
 
-#: ui/llm_config_chat_dialog.py:212
-msgid "Attempt {0}: parse error — {1}"
-msgstr "Versuch {0}: Parse-Fehler — {1}"
+#: src/refacdir/ui/llm_config_chat_dialog.py:222
+msgid "Waiting for the model..."
+msgstr "Warten auf das Modell..."
 
-#: ui/llm_config_chat_dialog.py:216
+#: src/refacdir/ui/llm_config_chat_dialog.py:226
+msgid "Preparing the preview..."
+msgstr "Vorschau wird vorbereitet..."
+
+#: src/refacdir/ui/llm_config_chat_dialog.py:230
+#: test/ui/test_llm_config_chat_dialog.py:125
+msgid "Preparing the preview: {0}"
+msgstr "Vorschau wird vorbereitet: {0}"
+
+#: src/refacdir/ui/llm_config_chat_dialog.py:246
+msgid "Attempt {0}: parse error — {1}"
+msgstr "Versuch {0}: Lesefehler — {1}"
+
+#: src/refacdir/ui/llm_config_chat_dialog.py:250
 msgid "Attempt {0}: validation failed — {1}"
 msgstr "Versuch {0}: Validierung fehlgeschlagen — {1}"
 
-#: ui/llm_config_chat_dialog.py:219
+#: src/refacdir/ui/llm_config_chat_dialog.py:253
 msgid "Attempt {0}: OK"
 msgstr "Versuch {0}: OK"
 
-#: ui/llm_config_chat_dialog.py:224
+#: src/refacdir/ui/llm_config_chat_dialog.py:258
 msgid "Warnings: {0}"
 msgstr "Warnungen: {0}"
 
-#: ui/llm_config_chat_dialog.py:231
+#: src/refacdir/ui/llm_config_chat_dialog.py:265
 msgid "Preview unavailable: {0}"
 msgstr "Vorschau nicht verfügbar: {0}"
 
-#: ui/llm_config_chat_dialog.py:242
+#: src/refacdir/ui/llm_config_chat_dialog.py:277
 msgid "Error: {0}"
 msgstr "Fehler: {0}"
 
-#: ui/llm_config_chat_dialog.py:248
+#: src/refacdir/ui/llm_config_chat_dialog.py:283
 msgid "No Draft"
 msgstr "Kein Entwurf"
 
-#: ui/llm_config_chat_dialog.py:248
+#: src/refacdir/ui/llm_config_chat_dialog.py:283
 msgid "Draft an action first."
-msgstr "Zuerst einen Aktionsentwurf erstellen."
+msgstr "Entwerfen Sie zuerst eine Aktion."
 
-#: ui/llm_config_chat_dialog.py:253
+#: src/refacdir/ui/llm_config_chat_dialog.py:288
 msgid "Applied."
 msgstr "Angewandt."
 
-#: ui/log_panel.py:123
+#: src/refacdir/ui/llm_settings_dialog.py:47
+msgid "Ollama"
+msgstr "Ollama"
+
+#: src/refacdir/ui/llm_settings_dialog.py:83
+#: src/refacdir/ui/llm_settings_dialog.py:283
+#: src/refacdir/ui/llm_settings_dialog.py:291
+msgid "LLM Settings"
+msgstr "GSM-Einstellungen"
+
+#: src/refacdir/ui/llm_settings_dialog.py:100
+msgid "Server URL (blank = default)"
+msgstr "Server-URL (leer = Standard)"
+
+#: src/refacdir/ui/llm_settings_dialog.py:108
+msgid "API key"
+msgstr "API-Schlüssel"
+
+#: src/refacdir/ui/llm_settings_dialog.py:109
+msgid "Delete the stored API key"
+msgstr "Gespeicherten API-Schlüssel löschen"
+
+#: src/refacdir/ui/llm_settings_dialog.py:114
+msgid " s"
+msgstr " s"
+
+#: src/refacdir/ui/llm_settings_dialog.py:115
+msgid "Models that reason before answering get at least 300 seconds."
+msgstr ""
+"Modelle, die vor dem Antworten nachdenken, erhalten mindestens 300 Sekunden."
+
+#: src/refacdir/ui/llm_settings_dialog.py:116
+msgid "Timeout"
+msgstr "Zeitlimit"
+
+#: src/refacdir/ui/llm_settings_dialog.py:121
+msgid "Model default"
+msgstr "Standard des Modells"
+
+#: src/refacdir/ui/llm_settings_dialog.py:122
+msgid "Context size in tokens. Raise it if responses are cut off."
+msgstr ""
+"Kontextgröße in Token. Erhöhen Sie diesen Wert, wenn Antworten "
+"abgeschnitten werden."
+
+#: src/refacdir/ui/llm_settings_dialog.py:123
+msgid "Context size (Ollama)"
+msgstr "Kontextgröße (Ollama)"
+
+#: src/refacdir/ui/llm_settings_dialog.py:126
+msgid "e.g. 10m, or -1 to keep the model loaded"
+msgstr "z. B. 10m oder -1, um das Modell geladen zu halten"
+
+#: src/refacdir/ui/llm_settings_dialog.py:127
+msgid "Keep model loaded (Ollama)"
+msgstr "Modell geladen behalten (Ollama)"
+
+#: src/refacdir/ui/llm_settings_dialog.py:131
+msgid "No limit"
+msgstr "Unbegrenzt"
+
+#: src/refacdir/ui/llm_settings_dialog.py:132
+msgid "Applies to servers on other machines only."
+msgstr "Gilt nur für Server auf anderen Rechnern."
+
+#: src/refacdir/ui/llm_settings_dialog.py:133
+msgid "Requests per day"
+msgstr "Anfragen pro Tag"
+
+#: src/refacdir/ui/llm_settings_dialog.py:137
+msgid ""
+"This server is on another machine: descriptions, including any paths in "
+"them, are sent there."
+msgstr ""
+"Dieser Server befindet sich auf einem anderen Rechner: Beschreibungen, "
+"einschließlich aller darin enthaltenen Pfade, werden dorthin gesendet."
+
+#: src/refacdir/ui/llm_settings_dialog.py:205
+msgid "blank = first model the server lists"
+msgstr "leer = erstes Modell, das der Server auflistet"
+
+#: src/refacdir/ui/llm_settings_dialog.py:217
+msgid "stored for this server; blank keeps it"
+msgstr "für diesen Server gespeichert; leer behält den bestehenden Wert"
+
+#: src/refacdir/ui/llm_settings_dialog.py:217
+msgid "none stored for this server"
+msgstr "für diesen Server ist nichts gespeichert"
+
+#: src/refacdir/ui/llm_settings_dialog.py:235
+msgid "Testing {0}..."
+msgstr "{0} wird getestet..."
+
+#: src/refacdir/ui/llm_settings_dialog.py:260
+msgid "Reachable."
+msgstr "Erreichbar."
+
+#: src/refacdir/ui/llm_settings_dialog.py:260
+msgid "Reachable, but not ready: {0}"
+msgstr "Erreichbar, aber nicht bereit: {0}"
+
+#: src/refacdir/ui/llm_settings_dialog.py:265
+msgid "The server lists no models."
+msgstr "Der Server listet keine Modelle auf."
+
+#: src/refacdir/ui/llm_settings_dialog.py:273
+#: test/ui/test_llm_settings_dialog.py:113
+msgid "The model \"{0}\" is not among them."
+msgstr "Das Modell \"{0}\" ist nicht darunter."
+
+#: src/refacdir/ui/llm_settings_dialog.py:283
+msgid "The settings were not saved: {0}"
+msgstr "Die Einstellungen wurden nicht gespeichert: {0}"
+
+#: src/refacdir/ui/llm_settings_dialog.py:292
+msgid "The settings were saved, but the stored API key could not be changed."
+msgstr ""
+"Die Einstellungen wurden gespeichert, aber der gespeicherte API-Schlüssel "
+"konnte nicht geändert werden."
+
+#: src/refacdir/ui/log_panel.py:123
 msgid "Log"
 msgstr "Protokoll"
 
-#: ui/log_panel.py:127
+#: src/refacdir/ui/log_panel.py:127
 msgid "Level"
 msgstr "Stufe"
 
-#: ui/log_panel.py:130
+#: src/refacdir/ui/log_panel.py:130
 msgid "Debug"
-msgstr "Debuggen"
+msgstr "Fehlersuche"
 
-#: ui/log_panel.py:132
+#: src/refacdir/ui/log_panel.py:132
 msgid "Warning"
 msgstr "Warnung"
 
-#: ui/renamer_rule_suggester_dialog.py:42
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:42
 msgid "Renamer Auto-Rule Suggestions"
-msgstr "Renamer-Auto-Regelvorschläge"
+msgstr "Automatische Regelvorschläge für die Umbenennung"
 
-#: ui/renamer_rule_suggester_dialog.py:53
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:53
 msgid "Common Patterns (no directory needed)"
-msgstr "Allgemeine Muster (kein Verzeichnis nötig)"
+msgstr "Häufige Muster (kein Verzeichnis nötig)"
 
-#: ui/renamer_rule_suggester_dialog.py:61
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:61
 msgid "Detected From Files"
 msgstr "Aus Dateien erkannt"
 
-#: ui/renamer_rule_suggester_dialog.py:68
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:68
 msgid "Browse"
 msgstr "Durchsuchen"
 
-#: ui/renamer_rule_suggester_dialog.py:73
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:73
 msgid "Scan recursively"
-msgstr "Rekursiv scannen"
+msgstr "Rekursiv durchsuchen"
 
-#: ui/renamer_rule_suggester_dialog.py:78
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:78
 msgid "Analyze Filenames"
 msgstr "Dateinamen analysieren"
 
-#: ui/renamer_rule_suggester_dialog.py:87
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:87
 msgid "Pick a suggestion to preview details."
 msgstr "Wählen Sie einen Vorschlag aus, um Details anzuzeigen."
 
-#: ui/renamer_rule_suggester_dialog.py:103
+#: src/refacdir/ui/config_action_dialogs.py:956
+#: src/refacdir/ui/path_replace_dialog.py:159
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:103
 msgid "Select Directory"
 msgstr "Verzeichnis auswählen"
 
-#: ui/renamer_rule_suggester_dialog.py:110
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:110
 msgid "Directory Required"
 msgstr "Verzeichnis erforderlich"
 
-#: ui/renamer_rule_suggester_dialog.py:110
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:110
 msgid "Please choose a directory first."
 msgstr "Bitte wählen Sie zuerst ein Verzeichnis aus."
 
-#: ui/renamer_rule_suggester_dialog.py:113
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:113
 msgid "Invalid Directory"
 msgstr "Ungültiges Verzeichnis"
 
-#: ui/renamer_rule_suggester_dialog.py:113
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:113
 msgid ""
 "Not a valid directory:\n"
 "{0}"
@@ -2017,262 +2798,263 @@ msgstr ""
 "Kein gültiges Verzeichnis:\n"
 "{0}"
 
-#: ui/renamer_rule_suggester_dialog.py:123
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:123
 msgid "No strong filename patterns detected."
-msgstr "Keine starken Dateinamensmuster gefunden."
+msgstr "Keine eindeutigen Dateinamensmuster erkannt."
 
-#: ui/renamer_rule_suggester_dialog.py:132
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:132
 msgid "{0}. [{1}%] {2}  ({3} files, {4}%)"
 msgstr "{0}. [{1}%] {2}  ({3} Dateien, {4}%)"
 
-#: ui/renamer_rule_suggester_dialog.py:149
-#: ui/renamer_rule_suggester_dialog.py:180
-#: ui/renamer_rule_suggester_dialog.py:219
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:149
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:180
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:219
 msgid "n/a"
-msgstr "k.A"
+msgstr "k. A."
 
-#: ui/renamer_rule_suggester_dialog.py:151
-#: ui/renamer_rule_suggester_dialog.py:180
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:151
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:180
 msgid "Reason: {0}"
 msgstr "Grund: {0}"
 
-#: ui/renamer_rule_suggester_dialog.py:152
-#: ui/renamer_rule_suggester_dialog.py:185
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:152
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:185
 msgid "Pattern: {0}"
 msgstr "Muster: {0}"
 
-#: ui/renamer_rule_suggester_dialog.py:155
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:155
 msgid "Suggested rename_tag: {0}"
 msgstr "Vorgeschlagener rename_tag: {0}"
 
-#: ui/renamer_rule_suggester_dialog.py:157
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:157
 msgid ""
 "rename_tag: auto-derived per pattern (each literal pattern becomes its own "
 "tag)"
 msgstr ""
-"rename_tag: automatisch nach Muster abgeleitet (jedes wörtliche Muster wird "
-"zu einem eigenen Tag)"
+"rename_tag: wird je Muster automatisch abgeleitet (jedes wörtliche Muster "
+"wird zu einer eigenen Kennzeichnung)"
 
-#: ui/renamer_rule_suggester_dialog.py:160
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:160
 msgid ""
 "Suggested function: {0} (set this yourself in the Function dropdown; it's "
 "not applied automatically)"
 msgstr ""
-"Vorgeschlagene Funktion: {0} (stellen Sie diese selbst im Funktions‑Dropdown"
-" ein; sie wird nicht automatisch angewendet)"
+"Vorgeschlagene Funktion: {0} (stellen Sie diese selbst in der Auswahlliste "
+"„Funktion“ ein; sie wird nicht automatisch angewendet)"
 
-#: ui/renamer_rule_suggester_dialog.py:165
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:165
 msgid "Also matches OS/browser duplicate-download copies, e.g. \"R (1).png\"."
 msgstr ""
-"Erkennt auch von OS/Browser erstellte Duplikat‑Download‑Kopien, z. B. \"R "
-"(1).png\"."
+"Erfasst auch Kopien, die Betriebssystem oder Browser bei mehrfachem "
+"Herunterladen anlegen, z. B. \"R (1).png\"."
 
-#: ui/renamer_rule_suggester_dialog.py:181
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:181
 msgid "Confidence: {0}%"
-msgstr "Vertrauen: {0}%"
+msgstr "Treffsicherheit: {0}%"
 
-#: ui/renamer_rule_suggester_dialog.py:182
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:182
 msgid "Affected: {0} files ({1}%)"
-msgstr "Betroffene: {0} Dateien ({1}%)"
+msgstr "Betroffen: {0} Dateien ({1}%)"
 
-#: ui/renamer_rule_suggester_dialog.py:186
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:186
 msgid "Top subdirs: {0}"
-msgstr "Top‑Unterverzeichnisse: {0}"
+msgstr "Häufigste Unterverzeichnisse: {0}"
 
-#: ui/renamer_rule_suggester_dialog.py:200
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:200
 msgid "Select Suggestion"
 msgstr "Vorschlag auswählen"
 
-#: ui/renamer_rule_suggester_dialog.py:200
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:200
 msgid "Pick a suggestion first."
 msgstr "Wählen Sie zuerst einen Vorschlag."
 
-#: ui/renamer_rule_suggester_dialog.py:204
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:204
 msgid "Invalid Suggestion"
 msgstr "Ungültiger Vorschlag"
 
-#: ui/renamer_rule_suggester_dialog.py:204
+#: src/refacdir/ui/renamer_rule_suggester_dialog.py:204
 msgid "Selected suggestion has no usable pattern."
 msgstr "Ausgewählter Vorschlag hat kein nutzbares Muster."
 
-#: ui/test_results_window.py:81
+#: src/refacdir/ui/test_results_window.py:81
 msgid "Verification tests"
 msgstr "Verifizierungstests"
 
-#: ui/test_results_window.py:114
+#: src/refacdir/ui/test_results_window.py:114
 msgid "Verification test results"
-msgstr "Verifikationstestergebnisse"
+msgstr "Ergebnisse der Verifizierungstests"
 
-#: ui/test_results_window.py:121
+#: src/refacdir/ui/test_results_window.py:121
 msgid "Suite directory"
-msgstr "Suite‑Verzeichnis"
+msgstr "Verzeichnis der Testreihe"
 
-#: ui/test_results_window.py:126
+#: src/refacdir/ui/test_results_window.py:126
 msgid "All suites"
-msgstr "Alle Suiten"
+msgstr "Alle Testreihen"
 
-#: ui/test_results_window.py:137
+#: src/refacdir/ui/test_results_window.py:137
 msgid "Click Run suite to start."
-msgstr "Klicken Sie auf „Suite ausführen“, um zu starten."
+msgstr "Klicken Sie auf „Testreihe ausführen“, um zu starten."
 
-#: ui/test_results_window.py:173
+#: src/refacdir/ui/test_results_window.py:173
 msgid "Total Tests: 0"
-msgstr "Gesamttests: 0"
+msgstr "Gesamtzahl der Tests: 0"
 
-#: ui/test_results_window.py:176
+#: src/refacdir/ui/test_results_window.py:176
 msgid "Passed: 0"
 msgstr "Bestanden: 0"
 
-#: ui/test_results_window.py:180
+#: src/refacdir/ui/test_results_window.py:180
 msgid "Failed: 0"
 msgstr "Fehlgeschlagen: 0"
 
-#: ui/test_results_window.py:184
+#: src/refacdir/ui/test_results_window.py:184
 msgid "Time: 0:00"
-msgstr "Zeit: 0:00"
+msgstr "Dauer: 0:00"
 
-#: ui/test_results_window.py:193
+#: src/refacdir/ui/test_results_window.py:193
 msgid "Run suite"
-msgstr "Suite ausführen"
+msgstr "Testreihe ausführen"
 
-#: ui/test_results_window.py:201
+#: src/refacdir/ui/test_results_window.py:201
 msgid "Save Results"
 msgstr "Ergebnisse speichern"
 
-#: ui/test_results_window.py:218
+#: src/refacdir/ui/test_results_window.py:218
 msgid "Running tests..."
 msgstr "Tests werden ausgeführt..."
 
-#: ui/test_results_window.py:260
+#: src/refacdir/ui/test_results_window.py:260
 msgid "Test tree not found: {0}"
-msgstr "Testbaum nicht gefunden: {0}"
+msgstr "Testverzeichnisbaum nicht gefunden: {0}"
 
-#: ui/test_results_window.py:268
+#: src/refacdir/ui/test_results_window.py:268
 msgid ""
 "Excluding Qt UI tests (marker \"ui\") from All suites: they drive real "
 "widgets via the app's own QApplication and would hang running inside it."
 msgstr ""
-"Qt-UI-Tests (Marker „ui“) aus allen Testreihen ausschließen: Sie steuern "
-"echte Widgets über die eigene QApplication der Anwendung und würden beim "
-"Ausführen darin hängen bleiben."
+"Qt-Oberflächentests (Kennzeichnung \"ui\") werden aus „Alle Testreihen“ "
+"ausgeschlossen: Sie steuern echte Bedienelemente über die QApplication der "
+"Anwendung und würden hängen bleiben, wenn sie darin ausgeführt werden."
 
-#: ui/test_results_window.py:280
+#: src/refacdir/ui/test_results_window.py:280
 msgid "Test suite directory not found: {0}"
-msgstr "Test‑Suite‑Verzeichnis nicht gefunden: {0}"
+msgstr "Verzeichnis der Testreihe nicht gefunden: {0}"
 
-#: ui/test_results_window.py:299
+#: src/refacdir/ui/test_results_window.py:299
 msgid "Backup test directory not found (required for fixtures): {0}"
 msgstr ""
-"Backup-Testverzeichnis nicht gefunden (erforderlich für Fixtures): {0}"
+"Testverzeichnis der Sicherung nicht gefunden (für Testdaten erforderlich): "
+"{0}"
 
-#: ui/test_results_window.py:313
+#: src/refacdir/ui/test_results_window.py:313
 msgid "Base directory: "
 msgstr "Basisverzeichnis: "
 
-#: ui/test_results_window.py:315
+#: src/refacdir/ui/test_results_window.py:315
 msgid "Pytest targets: "
 msgstr "Pytest-Ziele: "
 
-#: ui/test_results_window.py:319
+#: src/refacdir/ui/test_results_window.py:319
 msgid "Backup fixtures directory: "
-msgstr "Backup‑Fixture‑Verzeichnis: "
+msgstr "Verzeichnis der Sicherungstestdaten: "
 
-#: ui/test_results_window.py:321
+#: src/refacdir/ui/test_results_window.py:321
 msgid "Python path: "
 msgstr "Python-Pfad: "
 
-#: ui/test_results_window.py:326
+#: src/refacdir/ui/test_results_window.py:326
 msgid "Test target not found: {0}"
 msgstr "Testziel nicht gefunden: {0}"
 
-#: ui/test_results_window.py:334
+#: src/refacdir/ui/test_results_window.py:334
 msgid "Found test target: "
 msgstr "Testziel gefunden: "
 
-#: ui/test_results_window.py:338
+#: src/refacdir/ui/test_results_window.py:338
 msgid "No test targets remain to run."
-msgstr "Keine Testziele mehr zum Ausführen."
+msgstr "Keine Testziele mehr auszuführen."
 
-#: ui/test_results_window.py:350
+#: src/refacdir/ui/test_results_window.py:350
 msgid "Analyzing test suite..."
-msgstr "Testsuite wird analysiert..."
+msgstr "Testreihe wird analysiert..."
 
-#: ui/test_results_window.py:369
+#: src/refacdir/ui/test_results_window.py:369
 msgid "Found {0} tests in {1}"
 msgstr "{0} Tests in {1} gefunden"
 
-#: ui/test_results_window.py:375
+#: src/refacdir/ui/test_results_window.py:375
 msgid "Error collecting tests from {0}: {1}"
-msgstr "Fehler sammeln von {0}: {1}"
+msgstr "Fehler beim Sammeln von Tests aus {0}: {1}"
 
-#: ui/test_results_window.py:395
+#: src/refacdir/ui/test_results_window.py:395
 msgid "Running tests from {0}..."
-msgstr "Tests von {0} werden ausgeführt..."
+msgstr "Tests aus {0} werden ausgeführt..."
 
-#: ui/test_results_window.py:399
+#: src/refacdir/ui/test_results_window.py:399
 msgid "Running tests from {0}:"
-msgstr "Tests aus {0}:"
+msgstr "Tests aus {0} werden ausgeführt:"
 
-#: ui/test_results_window.py:426
+#: src/refacdir/ui/test_results_window.py:426
 msgid "Error in {0}:"
 msgstr "Fehler in {0}:"
 
-#: ui/test_results_window.py:444
+#: src/refacdir/ui/test_results_window.py:444
 msgid "Error running tests in {0}: {1}"
-msgstr "Fehler beim Testen in {0}: {1}"
+msgstr "Fehler beim Ausführen der Tests in {0}: {1}"
 
-#: ui/test_results_window.py:459
+#: src/refacdir/ui/test_results_window.py:459
 msgid "Unexpected error running tests: {0}"
 msgstr "Unerwarteter Fehler beim Ausführen der Tests: {0}"
 
-#: ui/test_results_window.py:487
+#: src/refacdir/ui/test_results_window.py:487
 msgid "Save Test Results"
 msgstr "Testergebnisse speichern"
 
-#: ui/test_results_window.py:489
+#: src/refacdir/ui/test_results_window.py:489
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Textdateien (*.txt);;Alle Dateien (*)"
 
-#: ui/test_results_window.py:519
+#: src/refacdir/ui/test_results_window.py:519
 msgid "Copy"
 msgstr "Kopieren"
 
-#: ui/test_results_window.py:568
+#: src/refacdir/ui/test_results_window.py:568
 msgid "Total Tests: {0}"
-msgstr "Gesamtzahl der Prüfungen: {0}"
+msgstr "Gesamtzahl der Tests: {0}"
 
-#: ui/test_results_window.py:569
+#: src/refacdir/ui/test_results_window.py:569
 msgid "Passed: {0}"
 msgstr "Bestanden: {0}"
 
-#: ui/test_results_window.py:570
+#: src/refacdir/ui/test_results_window.py:570
 msgid "Failed: {0}"
 msgstr "Fehlgeschlagen: {0}"
 
-#: ui/test_results_window.py:576
+#: src/refacdir/ui/test_results_window.py:576
 msgid "Time: {0}:{1:02d}"
-msgstr "Verstrichene Zeit: {0}:{1:02d}"
+msgstr "Dauer: {0}:{1:02d}"
 
-#: ui/test_results_window.py:586
+#: src/refacdir/ui/test_results_window.py:586
 msgid "Test Run Complete - "
 msgstr "Testlauf abgeschlossen – "
 
-#: ui/test_results_window.py:587
+#: src/refacdir/ui/test_results_window.py:587
 msgid "Total Tests: "
-msgstr "Gesamttests: "
+msgstr "Gesamtzahl der Tests: "
 
-#: ui/test_results_window.py:588
+#: src/refacdir/ui/test_results_window.py:588
 msgid "Passed: "
 msgstr "Bestanden: "
 
-#: ui/test_results_window.py:589
+#: src/refacdir/ui/test_results_window.py:589
 msgid "Failed: "
 msgstr "Fehlgeschlagen: "
 
-#: ui/test_results_window.py:592
+#: src/refacdir/ui/test_results_window.py:592
 msgid "All tests passed successfully!"
-msgstr "Alle Tests sind erfolgreich bestanden!"
+msgstr "Alle Tests erfolgreich bestanden!"
 
-#: ui/test_results_window.py:592
+#: src/refacdir/ui/test_results_window.py:592
 msgid "Some tests failed - check results"
-msgstr "Einige Tests haben versagt - Prüfergebnisse"
+msgstr "Einige Tests sind fehlgeschlagen - Ergebnisse prüfen"

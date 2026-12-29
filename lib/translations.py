@@ -79,7 +79,7 @@ class I18N:
     r'''
     NOTE when gathering the translation strings, set _() == to gettext.gettext() instead of the above, and run:
 
-        ```python C:\Python310\Tools\i18n\pygettext.py -d base -k LocalizedText -o locale\base.pot .```
+        ```python C:\Python310\Tools\i18n\pygettext.py -d base -k LocalizedText -o locale\base.pot src lib extensions app.py app_headless.py run.py```
 
     ``-k LocalizedText`` also extracts the templates passed to LocalizedText (below).
 

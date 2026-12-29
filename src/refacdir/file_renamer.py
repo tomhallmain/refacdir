@@ -3,6 +3,7 @@ import os
 import re
 import sys
 from refacdir.filename_ops import FilenameMappingDefinition
+from refacdir.utils.confirm import ask_yes_no
 from lib.logger import setup_logger
 from lib.translations import LocalizedText, _
 from lib.utils import Utils
@@ -378,11 +379,11 @@ def main():
         logger.info("Recursive option set")
 
     if glob_exp == "*.*":
-        confirm = input(_("Rename all files in {0}? Confirm (y/n): ").format(wd))
+        confirmed = ask_yes_no(_("Rename all files in {0}? Confirm (y/n): ").format(wd))
     else:
-        confirm = input(_("Rename files according to glob pattern {0} in {1}? Confirm (y/n): ").format(glob_exp, wd))
+        confirmed = ask_yes_no(_("Rename files according to glob pattern {0} in {1}? Confirm (y/n): ").format(glob_exp, wd))
 
-    if confirm.lower() != "y":
+    if not confirmed:
         logger.info("No action taken.")
         sys.exit(0)
 

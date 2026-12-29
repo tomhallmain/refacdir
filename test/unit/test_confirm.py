@@ -7,7 +7,7 @@ import io
 import pytest
 
 import refacdir.utils.confirm as confirm_module
-from refacdir.utils.confirm import confirm_action
+from refacdir.utils.confirm import ask_yes_no, confirm_action
 
 
 class _Actions:
@@ -57,6 +57,30 @@ def test_interactive_yes(tty_answers):
 def test_interactive_no(tty_answers):
     tty_answers("n")
     assert confirm_action(None, "T", "Proceed?") is False
+
+
+@pytest.mark.parametrize("prompt, answer, expected", [
+    ("Weiter? (j/n): ", "j", True),
+    ("Weiter? (j/n): ", " J ", True),
+    ("Weiter? (j/n): ", "y", True),
+    ("Weiter? (j/n): ", "n", False),
+    ("Weiter? (j/n): ", "", False),
+    ("Continuer ? (o/n): ", "o", True),
+    ("¿Continuar? (s/n): ", "s", True),
+    ("继续？ (y/n)： ", "y", True),
+    ("Proceed? (y/n): ", "j", False),
+    ("Rename (a/b)? (y/n): ", "a", False),
+])
+def test_accepted_letter_is_the_one_shown(tty_answers, prompt, answer, expected):
+    tty_answers(answer)
+    assert ask_yes_no(prompt) is expected
+
+
+def test_confirm_action_accepts_the_translated_letter(tty_answers, monkeypatch):
+    monkeypatch.setattr(confirm_module, "_", lambda text: text.replace("(y/n)", "(j/n)"))
+    asked = tty_answers("j")
+    assert confirm_action(None, "T", "Weiter?") is True
+    assert asked == ["Weiter? (j/n): "]
 
 
 def test_acknowledgement_is_a_second_question(tty_answers):

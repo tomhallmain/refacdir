@@ -6,6 +6,7 @@ declined when stdin is not an interactive terminal -- a GUI started without a
 console has nothing to read from.
 """
 
+import re
 import sys
 from typing import Optional
 
@@ -13,6 +14,10 @@ from lib.logger import setup_logger
 from lib.translations import _
 
 logger = setup_logger("confirm")
+
+# The "(y/n)" that ends a prompt, in whichever letters the locale uses. zh and
+# ja catalogs may end it with a full-width colon.
+_CHOICES_PATTERN = re.compile(r"\((\w)/\w\)\s*[:\uff1a]?\s*$")
 
 
 def confirm_action(
@@ -53,4 +58,18 @@ def _stdin_is_interactive() -> bool:
 
 
 def _ask(question: str) -> bool:
-    return input(_("{0} (y/n): ").format(question)).strip().lower() == "y"
+    return ask_yes_no(_("{0} (y/n): ").format(question))
+
+
+def ask_yes_no(prompt: str) -> bool:
+    """Ask on stdin and return True for yes.
+
+    *prompt* is translated and ends in its choices, e.g. "(j/n): ". The first
+    of them means yes, so the accepted letter is the one shown; "y" is accepted
+    in every locale.
+    """
+    accepted = {"y"}
+    choices = _CHOICES_PATTERN.search(prompt)
+    if choices:
+        accepted.add(choices.group(1).lower())
+    return input(prompt).strip().lower() in accepted
