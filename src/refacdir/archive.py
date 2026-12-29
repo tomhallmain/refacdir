@@ -1,6 +1,7 @@
 """
 List and search the contents of archives under a directory without extracting
-them, through 7-Zip. Run as ``python -m refacdir.archive <dir> [search_term]``.
+them, through 7-Zip. Run as ``python -m refacdir.archive <dir> [search_term]``
+with ``src`` on ``PYTHONPATH``.
 
 It covers what ARCHIVE_EXTRACTOR (``refacdir/archive_extractor.py``) does not,
 and could later be folded into it or into an action of its own:

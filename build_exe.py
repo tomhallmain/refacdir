@@ -74,7 +74,10 @@ DIST_DIR = os.path.join(REPO_ROOT, "dist")
 # Nuitka's {CACHE_DIR} is %LOCALAPPDATA%, the base app_data_dir() uses there.
 APP_DATA_SPEC = "{CACHE_DIR}/refacdir" if sys.platform == "win32" else "{HOME}/.local/share/refacdir"
 VERSION_FILE = "VERSION"
-VERSION_MODULE = os.path.join("refacdir", "utils", "version.py")
+# On the import path beside the repo root. A build has no such folder: its
+# modules and the package's data files sit at the resource root.
+SOURCE_DIR = "src"
+VERSION_MODULE = os.path.join(SOURCE_DIR, "refacdir", "utils", "version.py")
 BUILD_INFO_PATH = os.path.join(BUILD_DIR, "build_info.json")
 LOCK_PATH = os.path.join(BUILD_DIR, "build-requirements.lock.txt")
 LOG_DIR = os.path.join(REPO_ROOT, "build", "logs")
@@ -89,14 +92,14 @@ RECORDED_DISTRIBUTIONS = (
 )
 # What the built app imports at runtime; every entry must be installed in the build interpreter.
 RUNTIME_REQUIREMENTS = os.path.join(REPO_ROOT, "requirements.txt")
-ICON_SVG = os.path.join("refacdir", "ui", "assets", "refacdir_icon.svg")
+ICON_SVG = os.path.join("refacdir", "ui", "assets", "refacdir_icon.svg")  # below SOURCE_DIR
 ICON_ICO = os.path.join(BUILD_DIR, "refacdir_icon.ico")
 
 # Shipped files, at the same relative paths lib.app_paths.resource_path() and
 # refacdir.utils.package_files.package_path() resolve them under.
 DATA_DIRS = ("locale", "examples")
 DATA_FILES = (VERSION_FILE,)
-GUI_DATA_FILES = (ICON_SVG, "pytest.ini")
+GUI_DATA_FILES = ("pytest.ini",)
 TEST_DIR = "test"
 # math is also promised, but built into the interpreter.
 USER_FILE_STDLIB_MODULES = (
@@ -293,7 +296,7 @@ def _write_lock_file(python: str) -> None:
 
 
 def _version_module() -> dict:
-    """refacdir/utils/version.py's globals, loaded without importing the app."""
+    """version.py's globals, loaded without importing the app."""
     return runpy.run_path(os.path.join(REPO_ROOT, VERSION_MODULE))
 
 
@@ -374,7 +377,7 @@ def _write_windows_icon(python: str) -> None:
         "sys.exit(0 if image.save(sys.argv[2], 'ICO') else 1)\n"
     )
     env = dict(os.environ, QT_QPA_PLATFORM="offscreen")
-    subprocess.run([python, "-c", script, os.path.join(REPO_ROOT, ICON_SVG), ICON_ICO], env=env, check=True)
+    subprocess.run([python, "-c", script, os.path.join(REPO_ROOT, SOURCE_DIR, ICON_SVG), ICON_ICO], env=env, check=True)
 
 
 def _memory_wait_plugin():
@@ -457,6 +460,7 @@ def _gui_args() -> list:
         # Test modules import it; the app itself never does.
         "--include-module=refacdir.headless",
     ]
+    args.append(f"--include-data-files={os.path.join(SOURCE_DIR, ICON_SVG)}={ICON_SVG}")
     args += [f"--include-data-files={f}={f}" for f in GUI_DATA_FILES]
     args += [f"--include-data-files={f}={f}" for f in _test_tree_files()]
     if sys.platform == "win32":
@@ -501,6 +505,12 @@ def _oqs_args(python: str, with_oqs: bool) -> list:
 
 def _nuitka_env(min_free_memory=None) -> dict:
     env = dict(os.environ)
+    # Nuitka resolves imports at build time and does not follow the sys.path
+    # change in the entry scripts.
+    paths = [REPO_ROOT, os.path.join(REPO_ROOT, SOURCE_DIR)]
+    if env.get("PYTHONPATH"):
+        paths.append(env["PYTHONPATH"])
+    env["PYTHONPATH"] = os.pathsep.join(paths)
     if min_free_memory is not None:
         env[MIN_FREE_MEMORY_ENV] = min_free_memory
     return env

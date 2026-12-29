@@ -5,6 +5,7 @@ Reads the imports from the source, so an import inside a function counts too.
 
 import ast
 import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -57,9 +58,24 @@ def test_the_package_imports_no_entry_point():
 ])
 def test_a_launcher_imports_only_its_module(launcher, module):
     """Anything else it held would be a second copy of a name tests patch."""
-    imported = list(_imports(Path(REPO_ROOT) / launcher))
+    imported = [name for name in _imports(Path(REPO_ROOT) / launcher)
+                if name.split(".")[0] not in sys.stdlib_module_names]
     assert imported
     assert [name for name in imported if not _within(name, module)] == []
+
+
+def test_src_holds_only_the_package():
+    """It is on the import path, so anything else in it could hide a module."""
+    names = {p.name for p in _PACKAGE.parent.iterdir()} - {"__pycache__", ".DS_Store"}
+    assert names == {"refacdir"}
+
+
+def test_nothing_imports_through_src():
+    """``import src.refacdir`` would load second copies of the singletons."""
+    root = Path(REPO_ROOT)
+    paths = [p for tree in ("src", "lib", "extensions", "scripts", "test") for p in (root / tree).rglob("*.py")]
+    paths += [root / name for name in ("app.py", "app_headless.py", "run.py", "build_exe.py")]
+    assert _offenders(paths, lambda name: _within(name, "src")) == []
 
 
 def test_extensions_import_nothing_from_the_package():

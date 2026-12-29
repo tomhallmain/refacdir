@@ -88,6 +88,19 @@ def test_gui_target_bundles_the_test_tree(build_exe):
     assert not any("__pycache__" in a for a in args)
 
 
+def test_gui_target_bundles_the_icon_where_the_package_looks(build_exe):
+    source = os.path.join(build_exe.SOURCE_DIR, build_exe.ICON_SVG)
+    assert os.path.isfile(os.path.join(build_exe.REPO_ROOT, source))
+    assert f"--include-data-files={source}={build_exe.ICON_SVG}" in build_exe._gui_args()
+
+
+def test_nuitka_finds_the_package(build_exe, monkeypatch):
+    monkeypatch.setenv("PYTHONPATH", "from-the-shell")
+    paths = build_exe._nuitka_env()["PYTHONPATH"].split(os.pathsep)
+    assert os.path.join(build_exe.REPO_ROOT, "src") in paths
+    assert paths[-1] == "from-the-shell"
+
+
 def test_build_without_oqs_leaves_it_out(build_exe):
     assert build_exe._oqs_args(sys.executable, with_oqs=False) == ["--nofollow-import-to=oqs"]
 

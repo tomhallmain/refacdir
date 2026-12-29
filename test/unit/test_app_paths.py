@@ -175,7 +175,6 @@ def test_resource_root_is_the_repo_root():
 
 
 def test_shipped_resources_exist():
-    for parts in (("locale",), ("refacdir", "ui", "assets", "refacdir_icon.svg"),
-                  ("examples", "config_example.json"), ("test",), ("pytest.ini",)):
+    for parts in (("locale",), ("examples", "config_example.json"), ("test",), ("pytest.ini",)):
         assert os.path.exists(app_paths.resource_path(*parts)), parts
     assert os.path.isfile(package_path("ui", "assets", "refacdir_icon.svg"))
