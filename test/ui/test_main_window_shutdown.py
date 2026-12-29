@@ -9,7 +9,7 @@ from PySide6.QtWidgets import QApplication, QWidget
 
 import app_qt
 import refacdir.utils.persistent_pattern_cache as pattern_cache_module
-from ui.inactivity_shutdown import InactivityShutdown
+from refacdir.ui.inactivity_shutdown import InactivityShutdown
 
 pytestmark = pytest.mark.ui
 

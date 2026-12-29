@@ -9,7 +9,7 @@ from __future__ import annotations
 import pytest
 
 from refacdir.batch import ActionType
-from ui.config_action_dialogs import RenamerActionDialog
+from refacdir.ui.config_action_dialogs import RenamerActionDialog
 
 pytestmark = pytest.mark.ui
 

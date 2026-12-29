@@ -1,11 +1,11 @@
-"""ui/qt_message_log.py: Qt's messages reach Python logging."""
+"""refacdir/ui/qt_message_log.py: Qt's messages reach Python logging."""
 
 import logging
 
 import pytest
 from PySide6 import QtCore
 
-from ui import qt_message_log
+from refacdir.ui import qt_message_log
 
 
 class _Context:

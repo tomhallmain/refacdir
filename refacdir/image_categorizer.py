@@ -16,9 +16,8 @@ if config.weidr_loc is not None:
     try:
         # Weidr keeps its first-party packages under src/ and imports them
         # unprefixed internally (``from compare.base_compare import ...``), so
-        # src/ is the entry that goes on the path. Appended, not prepended:
-        # Weidr's src/ui would otherwise shadow this project's own top-level
-        # ui package, which app_qt.py imports after this module is loaded.
+        # src/ is the entry that goes on the path. Appended, not prepended, so
+        # that nothing in it can shadow a module of this project.
         sys.path.append(os.path.join(config.weidr_loc, "src"))
         from compare.compare_embeddings_clip import CompareEmbeddingClip
         weidr_imported = True

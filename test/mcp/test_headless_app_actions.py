@@ -96,15 +96,16 @@ def test_module_imports_no_qt():
     import refacdir.utils.headless_app_actions as module
 
     tree = ast.parse(open(module.__file__, encoding="utf-8").read())
-    roots = set()
+    modules = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
-            roots.update(alias.name.split(".")[0] for alias in node.names)
+            modules.update(alias.name for alias in node.names)
         elif isinstance(node, ast.ImportFrom) and node.module:
-            roots.add(node.module.split(".")[0])
+            modules.add(node.module)
+            modules.update(f"{node.module}.{alias.name}" for alias in node.names)
 
-    assert "PySide6" not in roots
-    assert "ui" not in roots
+    assert not [m for m in modules if m.split(".")[0] == "PySide6"]
+    assert not [m for m in modules if m.split(".")[:2] == ["refacdir", "ui"]]
 
 
 def test_confirm_declines_instead_of_blocking():

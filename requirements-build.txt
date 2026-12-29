@@ -10,5 +10,5 @@ PySide6==6.11.2
 zstandard
 # Lets the memory-wait plugin (shipped with app-release) read free memory off Windows.
 psutil
-# Both executables serve MCP (extensions/mcp_server.py).
+# Both executables serve MCP (refacdir/server/mcp_server.py).
 mcp

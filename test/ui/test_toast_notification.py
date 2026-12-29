@@ -15,7 +15,7 @@ import pytest
 from PySide6.QtCore import QRect
 from PySide6.QtWidgets import QApplication
 
-from ui.toast_notification import ToastNotification
+from refacdir.ui.toast_notification import ToastNotification
 
 pytestmark = pytest.mark.ui
 

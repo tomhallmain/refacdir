@@ -12,7 +12,7 @@ touches a config file directly.
 
 Runs the draft + preview work (a real LLM call can take seconds to
 minutes) on a background thread, using the same ``threading.Thread`` +
-Qt-signal pattern already used by ``ui/test_results_window.py``, so the UI
+Qt-signal pattern already used by ``refacdir/ui/test_results_window.py``, so the UI
 never freezes while waiting on the model. Qt signals are safe to emit from a
 non-GUI thread; the connected slot below still runs on the GUI thread.
 

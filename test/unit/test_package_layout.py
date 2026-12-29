@@ -1,0 +1,54 @@
+"""Which parts of the code may import which.
+
+Reads the imports from the source, so an import inside a function counts too.
+"""
+
+import ast
+import os
+from pathlib import Path
+
+import pytest
+
+from refacdir.utils.app_paths import IS_BUILD, PACKAGE_ROOT, REPO_ROOT
+
+pytestmark = pytest.mark.skipif(IS_BUILD, reason="a compiled build has no source files to read")
+
+_PACKAGE = Path(PACKAGE_ROOT)
+_EXTENSIONS = Path(REPO_ROOT) / "extensions"
+_UTILS_FOR_EXTENSIONS = ("refacdir.utils.logger", "refacdir.utils.translations")
+
+
+def _imports(path):
+    """Every absolute name *path* imports, each ``from a import b`` as ``a.b``."""
+    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.Import):
+            yield from (alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and not node.level:
+            yield from (f"{node.module}.{alias.name}" for alias in node.names)
+
+
+def _within(name, package):
+    return name == package or name.startswith(package + ".")
+
+
+def _offenders(paths, is_forbidden):
+    return [f"{os.path.relpath(path, REPO_ROOT)}: {name}"
+            for path in paths for name in _imports(path) if is_forbidden(name)]
+
+
+def test_only_the_ui_package_imports_the_ui():
+    paths = [p for p in _PACKAGE.rglob("*.py") if p.relative_to(_PACKAGE).parts[0] != "ui"]
+    assert len(paths) > 50
+    assert _offenders(paths, lambda name: _within(name, "refacdir.ui")) == []
+
+
+def test_headless_entry_point_does_not_import_the_ui():
+    paths = [Path(REPO_ROOT) / "app_headless.py"]
+    assert _offenders(paths, lambda name: _within(name, "refacdir.ui")) == []
+
+
+def test_extensions_import_only_logging_and_translations_from_the_app():
+    paths = list(_EXTENSIONS.rglob("*.py"))
+    assert paths
+    assert _offenders(paths, lambda name: _within(name, "refacdir") and not any(
+        _within(name, allowed) for allowed in _UTILS_FOR_EXTENSIONS)) == []

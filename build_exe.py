@@ -89,11 +89,11 @@ RECORDED_DISTRIBUTIONS = (
 )
 # What the built app imports at runtime; every entry must be installed in the build interpreter.
 RUNTIME_REQUIREMENTS = os.path.join(REPO_ROOT, "requirements.txt")
-ICON_SVG = os.path.join("ui", "assets", "refacdir_icon.svg")
+ICON_SVG = os.path.join("refacdir", "ui", "assets", "refacdir_icon.svg")
 ICON_ICO = os.path.join(BUILD_DIR, "refacdir_icon.ico")
 
-# Shipped files, at the same relative paths refacdir.utils.app_paths.resource_path()
-# resolves them under.
+# Shipped files, at the same relative paths resource_path() and package_path() in
+# refacdir.utils.app_paths resolve them under.
 DATA_DIRS = ("locale", "examples")
 DATA_FILES = (VERSION_FILE,)
 GUI_DATA_FILES = (ICON_SVG, "pytest.ini")

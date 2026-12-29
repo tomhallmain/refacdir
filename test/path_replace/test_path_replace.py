@@ -307,7 +307,7 @@ actions:
 
 
 def test_mcp_preview_matches_the_plan_and_writes_nothing(configs_dir, dirs):
-    from extensions.mcp_server import MCPServerExtension
+    from refacdir.server.mcp_server import MCPServerExtension
 
     text = renamer_and_dups(dirs)
     path = write(configs_dir, "a.yaml", text)
@@ -326,7 +326,7 @@ def test_mcp_preview_matches_the_plan_and_writes_nothing(configs_dir, dirs):
 def test_missing_ruamel_is_a_clear_error_not_zero_hits(configs_dir, dirs, monkeypatch):
     import sys
 
-    from extensions.mcp_server import MCPServerExtension, MCPToolError
+    from refacdir.server.mcp_server import MCPServerExtension, MCPToolError
 
     write(configs_dir, "a.yaml", renamer_and_dups(dirs))
     monkeypatch.setitem(sys.modules, "ruamel.yaml", None)  # makes the import fail

@@ -13,7 +13,7 @@ import yaml
 
 from refacdir.config import Config
 from refacdir.job_queue import JobQueue
-from ui.mcp_session_qt import JOB_OPERATION_SAMPLE, QtMainWindowMCPSession
+from refacdir.ui.mcp_session_qt import JOB_OPERATION_SAMPLE, QtMainWindowMCPSession
 
 
 class FakeCheckbox:

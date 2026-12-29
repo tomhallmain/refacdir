@@ -9,8 +9,8 @@ from __future__ import annotations
 import pytest
 
 from refacdir.batch import ActionType
-from ui.config_action_dialogs import DuplicateRemoverActionDialog, ImageCategorizerActionDialog, RenamerActionDialog
-from ui.llm_config_chat_dialog import LLMConfigChatDialog
+from refacdir.ui.config_action_dialogs import DuplicateRemoverActionDialog, ImageCategorizerActionDialog, RenamerActionDialog
+from refacdir.ui.llm_config_chat_dialog import LLMConfigChatDialog
 
 pytestmark = pytest.mark.ui
 

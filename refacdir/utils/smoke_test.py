@@ -79,8 +79,8 @@ class SmokeTest:
         """The MCP SDK and the HTTP transport the server runs on."""
         with self.guarded("MCP SDK"):
             try:
-                # What extensions/mcp_server.py's _serve and _register_tools import.
-                from extensions.mcp_server import sdk_context_class
+                # What refacdir/server/mcp_server.py's _serve and _register_tools import.
+                from refacdir.server.mcp_server import sdk_context_class
                 from mcp.server import MCPServer  # noqa: F401
 
                 sdk_context_class()

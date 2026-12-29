@@ -9,7 +9,7 @@ this is the rest.
 
 import pytest
 
-from extensions.mcp_server import (
+from refacdir.server.mcp_server import (
     APPROVED,
     CANNOT_ASK,
     DECLINED,
@@ -522,7 +522,7 @@ def test_sdk_context_class_is_the_one_mcp_server_recognizes():
     """MCPServer finds a tool's context parameter by this class (SDK 2.3:
     mcp.server.mcpserver.utilities.context_injection.find_context_parameter)."""
     pytest.importorskip("mcp")
-    from extensions.mcp_server import sdk_context_class
+    from refacdir.server.mcp_server import sdk_context_class
 
     context_class = sdk_context_class()
     try:

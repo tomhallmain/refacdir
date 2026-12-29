@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import pytest
 
-from ui.renamer_rule_suggester_dialog import RenamerRuleSuggesterDialog
+from refacdir.ui.renamer_rule_suggester_dialog import RenamerRuleSuggesterDialog
 
 pytestmark = pytest.mark.ui
 

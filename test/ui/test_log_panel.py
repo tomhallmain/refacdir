@@ -1,4 +1,4 @@
-"""ui/log_panel.py: the main window's live log view. Panel tests attach to a
+"""refacdir/ui/log_panel.py: the main window's live log view. Panel tests attach to a
 private logger, so the root logger's handlers are untouched."""
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ import pytest
 
 from refacdir.utils.translations import _
 from test.ui.conftest import destroy_widget
-from ui.log_panel import LogPanel, QueueingLogHandler
+from refacdir.ui.log_panel import LogPanel, QueueingLogHandler
 
 pytestmark = pytest.mark.ui
 
@@ -162,13 +162,13 @@ def test_the_chosen_level_is_stored_with_the_operation_settings(main_window, mon
 
 
 def test_view_keeps_the_configured_number_of_lines(panel):
-    from ui import log_panel
+    from refacdir.ui import log_panel
 
     assert panel.view.maximumBlockCount() == log_panel.MAX_VIEW_LINES == 2500
 
 
 def test_view_uses_the_preferred_monospace_faces(panel):
-    from ui import log_panel
+    from refacdir.ui import log_panel
 
     font = panel.view.font()
     assert list(font.families()) == list(log_panel.LOG_FONT_FAMILIES)

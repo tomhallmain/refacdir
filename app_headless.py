@@ -2,10 +2,10 @@
 """RefacDir -- persistent headless entry point.
 
 No QApplication, no window: this process holds one set of configs open for its
-lifetime and serves it over MCP (extensions/mcp_server.py), for an agent to
+lifetime and serves it over MCP (refacdir/server/mcp_server.py), for an agent to
 drive with no GUI involved.
 
-It implements the same session interface ui/mcp_session_qt.py does for a live
+It implements the same session interface refacdir/ui/mcp_session_qt.py does for a live
 window, so the server is unchanged between the two. The differences are all
 below the interface: there is no GUI thread to marshal onto, so nothing is, and
 the AppActions behind a run is the Qt-free build -- which logs instead of
@@ -30,7 +30,7 @@ from typing import Optional
 
 import yaml
 
-from extensions.mcp_server import MCPServerExtension
+from refacdir.server.mcp_server import MCPServerExtension
 from refacdir.batch import BatchArgs, BatchJob
 from refacdir.batch_job_history import (
     JOB_OPERATION_SAMPLE,

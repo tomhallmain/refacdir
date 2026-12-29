@@ -6,15 +6,15 @@ import pytest
 from PySide6.QtWidgets import QMessageBox
 
 import refacdir.config as config_module
-import ui.llm_settings_dialog as settings_dialog_module
+import refacdir.ui.llm_settings_dialog as settings_dialog_module
 from extensions.llm import HealthStatus
 from refacdir.batch import ActionType
 from refacdir.config import Config
 from refacdir.llm.api_key import get_api_key, set_api_key
 from refacdir.utils.translations import _
-from ui.config_editor_window import ConfigEditorWindow
-from ui.llm_config_chat_dialog import LLMConfigChatDialog
-from ui.llm_settings_dialog import LLMSettingsDialog, server_lists_model
+from refacdir.ui.config_editor_window import ConfigEditorWindow
+from refacdir.ui.llm_config_chat_dialog import LLMConfigChatDialog
+from refacdir.ui.llm_settings_dialog import LLMSettingsDialog, server_lists_model
 
 pytestmark = pytest.mark.ui
 

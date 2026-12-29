@@ -15,14 +15,14 @@ from PySide6.QtCore import Qt, QTimer, Signal, Slot, QThread
 from PySide6.QtGui import QFont, QPalette, QColor, QIcon
 
 from run import main
-from extensions.refacdir_server import RefacDirServer
+from refacdir.server.refacdir_server import RefacDirServer
 from refacdir.batch import BatchArgs
 from refacdir.config import config as _config
 from refacdir.job_queue import JobQueue
 from refacdir.lib.multi_display import SmartMainWindow
 from refacdir.running_tasks_registry import start_thread, periodic, RecurringActionConfig
 from refacdir.utils.app_info_cache import app_info_cache
-from refacdir.utils.app_paths import resource_path
+from refacdir.utils.app_paths import package_path, resource_path
 from refacdir.utils.logger import setup_logger
 from refacdir.utils.translations import _, localized_str
 from refacdir.utils.utils import Utils
@@ -30,7 +30,7 @@ from refacdir.utils.build_maintenance import start_build_maintenance
 from refacdir.utils.crash_log import enable_fault_log
 from refacdir.utils.unpack_cleanup import UNPACK_DIR_PREFIX
 from refacdir.utils.version import describe
-from ui import (
+from refacdir.ui import (
     AppActions,
     ThemeManager,
     ThemeColors,
@@ -43,10 +43,10 @@ from ui import (
     ConfigEditorWindow,
     run_duplicate_review_dialog,
 )
-from ui.inactivity_shutdown import DEFAULT_INACTIVITY_TIMEOUT_MINUTES, InactivityShutdown
-from ui.log_panel import LogPanel
-from ui.path_replace_dialog import PathReplaceDialog
-from ui.qt_message_log import install_qt_message_handler, qt_message_reaches_logging
+from refacdir.ui.inactivity_shutdown import DEFAULT_INACTIVITY_TIMEOUT_MINUTES, InactivityShutdown
+from refacdir.ui.log_panel import LogPanel
+from refacdir.ui.path_replace_dialog import PathReplaceDialog
+from refacdir.ui.qt_message_log import install_qt_message_handler, qt_message_reaches_logging
 
 # Set up logger for UI
 logger = setup_logger('ui')
@@ -1157,8 +1157,8 @@ def _start_mcp_server(window):
     the window can be closed while this thread is still alive, and a captured
     reference would go on answering for something that no longer exists.
     """
-    from extensions.mcp_server import MCPServerExtension
-    from ui.mcp_session_qt import QtMainWindowMCPSession
+    from refacdir.server.mcp_server import MCPServerExtension
+    from refacdir.ui.mcp_session_qt import QtMainWindowMCPSession
 
     def resolve_session():
         return QtMainWindowMCPSession(window) if window is not None else None
@@ -1189,7 +1189,7 @@ def _smoke_test(expect_oqs: bool = False) -> int:
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     install_qt_message_handler()
     qt_app = QApplication([])
-    reader = QImageReader(resource_path("ui", "assets", "refacdir_icon.svg"))
+    reader = QImageReader(package_path("ui", "assets", "refacdir_icon.svg"))
     can_read = reader.canRead()
     smoke.check("window icon (SVG image plugin)", can_read, "" if can_read else reader.errorString())
     with smoke.guarded("Qt messages logged"):
@@ -1236,7 +1236,7 @@ if __name__ == "__main__":
         
         # Create and run application
         app = QApplication([])
-        _icon_path = resource_path("ui", "assets", "refacdir_icon.svg")
+        _icon_path = package_path("ui", "assets", "refacdir_icon.svg")
         if os.path.exists(_icon_path):
             app.setWindowIcon(QIcon(_icon_path))
         window = MainWindow()

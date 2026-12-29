@@ -1,4 +1,4 @@
-"""Adapts a live MainWindow to the session interface extensions/mcp_server.py
+"""Adapts a live MainWindow to the session interface refacdir/server/mcp_server.py
 calls through.
 
 Kept out of that module so it stays free of any Qt dependency; the headless

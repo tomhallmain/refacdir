@@ -3,7 +3,7 @@ Tests for ``LLMConfigChatDialog``.
 
 The draft/preview work itself (``_run_draft``) is tested directly, without any
 real threading, by monkeypatching the module-level ``draft_action``/
-``preview_action``/``LLM`` names ``ui.llm_config_chat_dialog`` imported —
+``preview_action``/``LLM`` names ``refacdir.ui.llm_config_chat_dialog`` imported —
 matching the test file's own import pattern, this is a fast, deterministic
 way to exercise the dialog's logic without a real Ollama instance and without
 timing-dependent thread/signal waits. One end-to-end test at the bottom
@@ -20,8 +20,8 @@ from refacdir.llm.validation import ValidationResult
 from refacdir.llm.conversation import DraftResult
 from refacdir.llm.preview import PreviewResult
 from refacdir.utils.translations import _
-import ui.llm_config_chat_dialog as llm_config_chat_dialog
-from ui.llm_config_chat_dialog import LLMConfigChatDialog
+import refacdir.ui.llm_config_chat_dialog as llm_config_chat_dialog
+from refacdir.ui.llm_config_chat_dialog import LLMConfigChatDialog
 
 pytestmark = pytest.mark.ui
 
